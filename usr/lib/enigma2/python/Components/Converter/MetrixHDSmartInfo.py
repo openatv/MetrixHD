@@ -50,7 +50,7 @@ class MetrixHDSmartInfo(Poll, Converter, object):
 					#Ret_Text = "HD     "
 				#else:
 					#Ret_Text = "SD     "
-				frontendData = (feinfo and feinfo.getAll(True))
+				frontendData = (feinfo and feinfo.getTransponderData(True))
 				if (frontendData is not None):
 					if ((frontendData.get("tuner_type") == "DVB-S") or (frontendData.get("tuner_type") == "DVB-C")):
 						frequency = (str((frontendData.get("frequency") / 1000)) + " MHz")
