@@ -935,8 +935,8 @@ class ActivateSkinSettings:
 			w = 5
 			wt = 50
 			if self.EHDenabled:
-				w *= self.EHDfactor
-				wt *= self.EHDfactor
+				w = int(w * self.EHDfactor)
+				wt = int(wt * self.EHDfactor)
 			width = f"{w}px"
 			width_top = f"{wt}px"
 
