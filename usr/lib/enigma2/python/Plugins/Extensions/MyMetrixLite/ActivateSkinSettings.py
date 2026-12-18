@@ -931,52 +931,22 @@ class ActivateSkinSettings:
 
 			skinSearchAndReplace.append(['name="epg-background_gradient" value="#1A0F0F0F"', f'name="epg-background_gradient" value="{color}"'])
 
-			# Borderset screens
-			width = f"{int(5 * self.EHDfactor)}px"
-			width_top = f"{int(50 * self.EHDfactor)}px"
+			# Borderset screens and listbox
+			def borderColor(x):
+				return "#FF000000" if x == "trans" else f"#00{x}"
 
-			color = config.plugins.MyMetrixLiteColors.windowborder_top.value
-			if exists(f"/usr/share/enigma2/MetrixHD/border/{width_top}/{color}.png"):
-				newline = f"<pixmap pos=\"bpTop\" filename=\"MetrixHD/border/{width_top}/{color}.png\" />"
-				skinSearchAndReplace.append(['<pixmap pos="bpTop" filename="MetrixHD/border/50px/0F0F0F.png" />', newline])
-			color = config.plugins.MyMetrixLiteColors.windowborder_bottom.value
-			if exists(f"/usr/share/enigma2/MetrixHD/border/{width}/{color}.png"):
-				newline = f"<pixmap pos=\"bpBottom\" filename=\"MetrixHD/border/{width}/{color}.png\" />"
-				skinSearchAndReplace.append(['<pixmap pos="bpBottom" filename="MetrixHD/border/5px/0F0F0F.png" />', newline])
-			color = config.plugins.MyMetrixLiteColors.windowborder_left.value
-			if exists(f"/usr/share/enigma2/MetrixHD/border/{width}/{color}.png"):
-				newline = f"<pixmap pos=\"bpLeft\" filename=\"MetrixHD/border/{width}/{color}.png\" />"
-				skinSearchAndReplace.append(['<pixmap pos="bpLeft" filename="MetrixHD/border/5px/0F0F0F.png" />', newline])
-			color = config.plugins.MyMetrixLiteColors.windowborder_right.value
-			if exists(f"/usr/share/enigma2/MetrixHD/border/{width}/{color}.png"):
-				newline = f"<pixmap pos=\"bpRight\" filename=\"MetrixHD/border/{width}/{color}.png\" />"
-				skinSearchAndReplace.append(['<pixmap pos="bpRight" filename="MetrixHD/border/5px/0F0F0F.png" />', newline])
+			colors = config.plugins.MyMetrixLiteColors
+			width = int(5 * self.EHDfactor)
+			for pos, thickness, default in (("bpTop", int(50 * self.EHDfactor), 50), ("bpBottom", width, 5), ("bpLeft", width, 5), ("bpRight", width, 5)):
+				color = getattr(colors, f"windowborder_{pos[2:].lower()}").value
+				skinSearchAndReplace.append([f'<color pos="{pos}" color="#000F0F0F" thickness="{default}" />', f'<color pos="{pos}" color="{borderColor(color)}" thickness="{thickness}" />'])
 
-			# Border listbox
-			width = config.plugins.MyMetrixLiteColors.listboxborder_topwidth.value
-			if width != "no":
-				color = config.plugins.MyMetrixLiteColors.listboxborder_top.value
-				if exists(f"/usr/share/enigma2/MetrixHD/border/{width}/{color}.png"):
-					newline = f"<pixmap pos=\"bpTop\" filename=\"MetrixHD/border/{width}/{color}.png\" />"
-					skinSearchAndReplace.append(['<!--lb pixmap pos="bpTop" filename="MetrixHD/border/1px/FFFFFF.png" /-->', newline])
-			width = config.plugins.MyMetrixLiteColors.listboxborder_bottomwidth.value
-			if width != "no":
-				color = config.plugins.MyMetrixLiteColors.listboxborder_bottom.value
-				if exists(f"/usr/share/enigma2/MetrixHD/border/{width}/{color}.png"):
-					newline = f"<pixmap pos=\"bpBottom\" filename=\"MetrixHD/border/{width}/{color}.png\" />"
-					skinSearchAndReplace.append(['<!--lb pixmap pos="bpBottom" filename="MetrixHD/border/1px/FFFFFF.png" /-->', newline])
-			width = config.plugins.MyMetrixLiteColors.listboxborder_leftwidth.value
-			if width != "no":
-				color = config.plugins.MyMetrixLiteColors.listboxborder_left.value
-				if exists(f"/usr/share/enigma2/MetrixHD/border/{width}/{color}.png"):
-					newline = f"<pixmap pos=\"bpLeft\" filename=\"MetrixHD/border/{width}/{color}.png\" />"
-					skinSearchAndReplace.append(['<!--lb pixmap pos="bpLeft" filename="MetrixHD/border/1px/FFFFFF.png" /-->', newline])
-			width = config.plugins.MyMetrixLiteColors.listboxborder_rightwidth.value
-			if width != "no":
-				color = config.plugins.MyMetrixLiteColors.listboxborder_right.value
-				if exists(f"/usr/share/enigma2/MetrixHD/border/{width}/{color}.png"):
-					newline = f"<pixmap pos=\"bpRight\" filename=\"MetrixHD/border/{width}/{color}.png\" />"
-					skinSearchAndReplace.append(['<!--lb pixmap pos="bpRight" filename="MetrixHD/border/1px/FFFFFF.png" /-->', newline])
+			for pos in ("bpTop", "bpBottom", "bpLeft", "bpRight"):
+				side = pos[2:].lower()
+				thickness = getattr(colors, f"listboxborder_{side}width").value
+				if thickness != "no":
+					color = getattr(colors, f"listboxborder_{side}").value
+					skinSearchAndReplace.append([f'<!--lb color pos="{pos}" color="#00FFFFFF" thickness="1" /-->', f'<color pos="{pos}" color="{borderColor(color)}" thickness="{thickness[:-2]}" />'])
 
 			# fonts system
 			type = config.plugins.MyMetrixLiteFonts.Lcd_type.value
