@@ -286,7 +286,7 @@ class MetrixHDCaidDisplay(Poll, Converter, object):
 			frontendInfo = service.frontendInfo()
 			if frontendInfo:
 				try:
-					ecmpath = f"/tmp/ecm{frontendInfo.getAll(False).get('tuner_number')}.info"
+					ecmpath = f"/tmp/ecm{frontendInfo.getFrontendData().get('tuner_number')}.info"
 					ecm = open(ecmpath, "rb").readlines()
 				except:
 					try:

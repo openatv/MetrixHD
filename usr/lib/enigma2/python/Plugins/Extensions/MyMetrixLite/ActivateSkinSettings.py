@@ -932,13 +932,8 @@ class ActivateSkinSettings:
 			skinSearchAndReplace.append(['name="epg-background_gradient" value="#1A0F0F0F"', f'name="epg-background_gradient" value="{color}"'])
 
 			# Borderset screens
-			w = 5
-			wt = 50
-			if self.EHDenabled:
-				w *= self.EHDfactor
-				wt *= self.EHDfactor
-			width = f"{w}px"
-			width_top = f"{wt}px"
+			width = f"{int(5 * self.EHDfactor)}px"
+			width_top = f"{int(50 * self.EHDfactor)}px"
 
 			color = config.plugins.MyMetrixLiteColors.windowborder_top.value
 			if exists(f"/usr/share/enigma2/MetrixHD/border/{width_top}/{color}.png"):
