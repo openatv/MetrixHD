@@ -1759,6 +1759,92 @@ if len(listitems.list) &gt; 2:
 			<convert type="ConditionalShowHide" />
 		</widget>
 	</screen>
+	<!-- DAB radio layout and artwork contributed by jpuigs (openatv/enigma2#4161). -->
+	<screen name="DabRdsDisplay" position="0,0" size="1280,720" zPosition="-2" flags="wfNoBorder" backgroundColor="black">
+		<ePixmap pixmap="dab_back.png" position="0,0" size="1280,720" scale="scale" zPosition="-1" />
+		<eLabel text="Source &amp; Frequency" position="246,68" size="154,21" font="Regular;17" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00dddddd" backgroundColor="#00333333" />
+		<widget source="session.CurrentService" render="Label" position="246,91" size="154,22" font="Fixed;17" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00eeeeee" transparent="1">
+			<convert type="ServiceInfo">DABSource</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="246,114" size="154,22" font="Fixed;17" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00eeeeee" transparent="1">
+			<convert type="ServiceInfo">DABFrequency</convert>
+		</widget>
+		<eLabel text="SNR &amp; Quality" position="246,165" size="154,21" font="Regular;17" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00dddddd" backgroundColor="#00333333" />
+		<widget source="session.FrontendStatus" render="Label" position="246,188" size="154,22" font="Fixed;17" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00eeeeee" transparent="1">
+			<convert type="FrontendInfo">SNRdB</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="246,210" size="154,22" font="Fixed;17" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00eeeeee" transparent="1">
+			<convert type="ServiceInfo">DABMSCQuality</convert>
+		</widget>
+		<eLabel text="Ensemble ID" position="246,257" size="101,21" font="Regular;16" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00dddddd" backgroundColor="#00333333" />
+		<widget source="session.CurrentService" render="Label" position="348,257" size="52,21" font="Fixed;17" halign="right" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00eeeeee" transparent="1">
+			<convert type="ServiceInfo">DABEnsembleId</convert>
+		</widget>
+		<eLabel text="Service ID" position="246,280" size="101,21" font="Regular;16" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00dddddd" backgroundColor="#00333333" />
+		<widget source="session.CurrentService" render="Label" position="348,280" size="52,21" font="Fixed;17" halign="right" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00eeeeee" transparent="1">
+			<convert type="ServiceInfo">Sid</convert>
+		</widget>
+		<eLabel text="SubCh ID" position="246,303" size="101,21" font="Regular;16" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00dddddd" backgroundColor="#00333333" />
+		<widget source="session.CurrentService" render="Label" position="348,303" size="52,21" font="Fixed;17" halign="right" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00eeeeee" transparent="1">
+			<convert type="ServiceInfo">DABSubChId</convert>
+		</widget>
+		<eLabel text="Ensemble Label" position="246,350" size="154,21" font="Regular;17" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00dddddd" backgroundColor="#00333333" />
+		<widget source="session.CurrentService" render="Label" position="246,373" size="154,23" font="Fixed;16" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00eeeeee" transparent="1">
+			<convert type="ServiceInfo">DABEnsemble</convert>
+		</widget>
+		<eLabel text="Ensemble Services" position="246,420" size="154,21" font="Regular;17" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00dddddd" backgroundColor="#00333333" />
+		<widget source="session.CurrentService" render="Label" position="246,444" size="154,23" font="Fixed;17" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00eeeeee" transparent="1">
+			<convert type="ServiceInfo">DABServiceCount</convert>
+		</widget>
+		<widget name="DabImage" position="428,66" size="424,318" alphatest="blend" scaleFlags="centerScaled" />
+		<widget name="RassLogo" pixmap="skin_default/icons/rass_logo.png" position="434,72" size="50,21" alphatest="blend" zPosition="1" />
+		<eLabel text="Service Name" position="430,410" size="420,21" font="Regular;17" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00dddddd" backgroundColor="#00333333" />
+		<widget source="session.CurrentService" render="Label" position="430,431" size="420,37" font="Fixed;34" halign="center" valign="center" noWrap="1" fontScale="size;20" foregroundColor="#00eeeeee" transparent="1">
+			<convert type="ServiceInfo">DABServiceName</convert>
+		</widget>
+		<eLabel text="Date &amp; Time" position="880,68" size="154,21" font="Regular;17" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00dddddd" backgroundColor="#00333333" />
+		<widget source="global.CurrentTime" render="Label" position="880,90" size="154,22" font="Fixed;17" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00eeeeee" transparent="1">
+			<convert type="ClockToText">DateNoDayShortMonth</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="880,112" size="154,27" font="Fixed;23" halign="center" valign="center" noWrap="1" fontScale="size;13" foregroundColor="#00eeeeee" transparent="1">
+			<convert type="ClockToText">Time</convert>
+		</widget>
+		<eLabel text="Codec &amp; Bitrate" position="880,165" size="154,21" font="Regular;17" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00dddddd" backgroundColor="#00333333" />
+		<widget source="session.CurrentService" render="Label" position="880,188" size="154,22" font="Fixed;17" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00eeeeee" transparent="1">
+			<convert type="ServiceInfo">DABCodecShort</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="880,210" size="154,22" font="Fixed;17" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00eeeeee" transparent="1">
+			<convert type="ServiceInfo">DABBitrate</convert>
+		</widget>
+		<eLabel text="Sample Rate &amp; Mode" position="880,257" size="154,21" font="Regular;17" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00dddddd" backgroundColor="#00333333" />
+		<widget source="session.CurrentService" render="Label" position="880,280" size="154,22" font="Fixed;17" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00eeeeee" transparent="1">
+			<convert type="ServiceInfo">DABSampleRate</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="880,302" size="154,22" font="Fixed;17" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00eeeeee" transparent="1">
+			<convert type="ServiceInfo">DABChannelMode</convert>
+		</widget>
+		<eLabel text="Protection" position="880,350" size="154,21" font="Regular;17" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00dddddd" backgroundColor="#00333333" />
+		<widget source="session.CurrentService" render="Label" position="880,373" size="154,23" font="Fixed;17" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00eeeeee" transparent="1">
+			<convert type="ServiceInfo">DABProtection</convert>
+		</widget>
+		<eLabel text="Capacity Units" position="880,420" size="115,21" font="Regular;16" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00dddddd" backgroundColor="#00333333" />
+		<widget source="session.CurrentService" render="Label" position="996,420" size="38,21" font="Fixed;17" halign="right" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00eeeeee" transparent="1">
+			<convert type="ServiceInfo">DABCuSize</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="880,444" size="154,23" font="Fixed;17" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00eeeeee" transparent="1">
+			<convert type="ServiceInfo">DABCuRange</convert>
+		</widget>
+		<eLabel text="Program Type" position="246,495" size="150,21" font="Regular;17" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00dddddd" backgroundColor="#00333333" />
+		<widget source="session.CurrentService" render="Label" position="251,518" size="381,23" font="Fixed;17" halign="left" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00eeeeee" transparent="1">
+			<convert type="ServiceInfo">DABPTY</convert>
+		</widget>
+		<eLabel text="Language" position="884,495" size="150,21" font="Regular;17" halign="center" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00dddddd" backgroundColor="#00333333" />
+		<widget source="session.CurrentService" render="Label" position="648,518" size="381,23" font="Fixed;17" halign="right" valign="center" noWrap="1" fontScale="size;11" foregroundColor="#00eeeeee" transparent="1">
+			<convert type="ServiceInfo">DABLanguage</convert>
+		</widget>
+		<widget name="RadioText" position="80,570" size="1120,39" font="Regular;32" foregroundColor="#00eeeeee" transparent="1" halign="center" valign="center" noWrap="1" />
+		<widget name="RtpText" position="80,609" size="1120,23" font="Regular;18" foregroundColor="#00bbbbbb" transparent="1" halign="center" valign="center" noWrap="1" />
+	</screen>
 	<screen name="RdsInfoDisplay" position="0,610" size="1280,110" zPosition="-8" flags="wfNoBorder" backgroundColor="transparent">
 		<widget name="RassLogo" pixmap="skin_default/icons/rass_logo.png" position="1230,79" size="50,21" alphatest="blend" zPosition="1"/>
 		<widget name="RadioText" position="0,0" size="1280,50" font="LCD;50" halign="center" valign="center" noWrap="1" backgroundColor="transpBlack" foregroundColor="layer-a-foreground" shadowOffset="-2,-2" shadowColor="black" transparent="0" zPosition="1"/>
