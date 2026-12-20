@@ -2455,6 +2455,12 @@ if len(listitems.list) &gt; 2:
 		<eLabel text="Channel Selection Context Menu" position="5,555" size="1280,180" font="global_large_menu;90" noWrap="0" backgroundColor="text-background" transparent="1" foregroundColor="background-text" valign="bottom" zPosition="-50" />
 		<panel name="T_Img_Logo_305" />
 	</screen>
+	<!-- MovieSelection Contextmenu -->
+	<screen name="MovieSelectionContextMenu" position="0,0" size="1280,720" title="Movie Selection Context Menu" flags="wfNoBorder" backgroundColor="transparent">
+		<panel name="CONTEXTMENU2_textTitle_template" />
+		<eLabel text="Movie Selection Context Menu" position="5,555" size="1280,180" font="global_large_menu;90" noWrap="0" backgroundColor="text-background" transparent="1" foregroundColor="background-text" valign="bottom" zPosition="-50" />
+		<panel name="T_Img_Logo_305" />
+	</screen>
 	<!-- Subtitle -->
 	<screen name="SubtitleDisplay" position="fill" zPosition="-1" flags="wfNoBorder" backgroundColor="transparent" ignoreWidgets="subtitles"/>
 	<screen name="QuickSubtitlesConfigMenu" position="265,150" size="750,350" title="Subtitle settings" backgroundColor="transparent" flags="wfNoBorder">
@@ -4532,7 +4538,7 @@ if len(listitems.list) &gt; 2:
 		<screen keys="PackageFeedEditor,PackageFeedSelection,IPKGSource,Opkg,IpkgInstaller,IPKGMenu,PacketManager" image="&#xE9C3;" />
 
 		<!-- "icons/movie.png" -->
-		<screen keys="CutListContextMenu,MovieMenu,DownloadMovieInfo,MovieInfoPreview,MovieInfoTMDb,EMCPlaylist,EMCPlaylistSetup" image="&#xE9C4;" />
+		<screen keys="CutListContextMenu,MovieMenu,MovieSelectionContextMenu,DownloadMovieInfo,MovieInfoPreview,MovieInfoTMDb,EMCPlaylist,EMCPlaylistSetup" image="&#xE9C4;" />
 		
 		<!-- "icons/audio.png" -->
 		<screen key="AudioSelection" image="&#xE901;" />
