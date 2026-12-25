@@ -20,6 +20,7 @@ class MetrixHDWeatherPixmap(Renderer):
 		self.pixdelay = 100
 		self.pixdelay_overwrite = False
 		self.slideicon = None
+		self.picsicon = []
 		self.winddiricon = None
 		self.iconpath = config.plugins.MetrixWeather.iconpath.value
 		if not exists(self.iconpath) or config.plugins.MetrixWeather.icontype.value != "2":
@@ -41,6 +42,23 @@ class MetrixHDWeatherPixmap(Renderer):
 
 	GUI_WIDGET = ePixmap
 
+	def postWidgetCreate(self, instance):
+		self.timericon = eTimer()
+		self.timericon.callback.append(self.timerEvent)
+
+	def preWidgetRemove(self, instance):
+		self.timericon.stop()
+		self.timericon.callback.remove(self.timerEvent)
+
+	def onShow(self):
+		Renderer.onShow(self)
+		if self.picsicon:
+			self.timerEvent()
+
+	def onHide(self):
+		Renderer.onHide(self)
+		self.timericon.stop()
+
 	def changed(self, what):
 		if self.instance:
 			sname = ''
@@ -61,7 +79,6 @@ class MetrixHDWeatherPixmap(Renderer):
 						break
 
 	def runAnim(self, id):
-		global total
 		animokicon = False
 		sname = id
 		for path in self.searchPaths:
@@ -76,8 +93,7 @@ class MetrixHDWeatherPixmap(Renderer):
 				pathanimicon = f'{path % self.path}{sname}/a'
 				path2 = f'{path % self.path}{sname}'
 				dir_work = listdir(path2)
-				total = len(dir_work)
-				self.slideicon = total
+				self.slideicon = len(dir_work)
 				animokicon = True
 				break
 		if animokicon is True:
@@ -87,16 +103,11 @@ class MetrixHDWeatherPixmap(Renderer):
 
 			if not self.pixdelay_overwrite:
 				self.pixdelay = int(config.plugins.MetrixWeather.animationspeed.value)
-			self.timericon = eTimer()
-			self.timericon.callback.append(self.timerEvent)
 			self.timerEvent()
-			# self.timericon.start(self.pixdelay, True)
 
 	def timerEvent(self):
 		if self.slideicon == 0:
-			self.slideicon = total
-		if self.slideicon > total:
-			self.slideicon = total
+			self.slideicon = len(self.picsicon)
 		self.timericon.stop()
 		try:
 			self.instance.setScale(1)
@@ -107,5 +118,5 @@ class MetrixHDWeatherPixmap(Renderer):
 		except Exception:
 			pass
 		self.slideicon = self.slideicon - 1
-		if self.pixdelay:
+		if self.pixdelay and not self.suspended:  # Nobody sees the animation while the screen is hidden.
 			self.timericon.start(self.pixdelay, True)
