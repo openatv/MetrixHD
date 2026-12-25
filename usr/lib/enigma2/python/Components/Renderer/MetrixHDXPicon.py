@@ -20,7 +20,7 @@ class MetrixHDXPicon(Renderer):
 	def __init__(self):
 		Renderer.__init__(self)
 		self.path = "picon"
-		self.nameCache = {}
+		self.defaultPicon = ""
 		self.pngname = ""
 		if not hasattr(config.plugins, "MyMetrixLiteOther"):  # This is for other skins
 			initOtherConfig()
@@ -55,20 +55,12 @@ class MetrixHDXPicon(Renderer):
 			if what[0] != self.CHANGED_CLEAR:
 				self.instance.show()
 				sname = self.source.text
-				pngname = self.getDABImage(sname)
-				if not pngname and sname.count(":") > 9:
-					snameN = "_".join(sname.split(":")[0:10])
-					pngname = self.nameCache.get(snameN, "")
-				if not pngname or not exists(pngname):
-					pngname = getPiconName(sname)
-					if pngname != "" and sname.split("_", 1)[0] == "1":
-						self.nameCache[sname] = pngname
+				pngname = self.getDABImage(sname) or getPiconName(sname)
 				if not pngname:			# no picon for service found
-					pngname = self.nameCache.get("default", "")
-					if not pngname:		# no default yet in cache...
+					if not self.defaultPicon:
 						tmp = resolveFilename(SCOPE_CURRENT_SKIN, "picon_default.png")
-						pngname = tmp if exists(tmp) else resolveFilename(SCOPE_SKIN_IMAGE, "skin_default/picon_default.png")
-						self.nameCache["default"] = pngname
+						self.defaultPicon = tmp if exists(tmp) else resolveFilename(SCOPE_SKIN_IMAGE, "skin_default/picon_default.png")
+					pngname = self.defaultPicon
 				pngkey = (pngname, getmtime(pngname), getsize(pngname)) if pngname and exists(pngname) else pngname
 				if self.pngname != pngkey:
 					if config.plugins.MyMetrixLiteOther.piconresize_experimental.value:
