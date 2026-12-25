@@ -3300,17 +3300,162 @@ if len(listitems.list) &gt; 2:
 		<widget name="titellabel" position="70,105" size="700,35" font="screen_info;25" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
 		<widget name="starsbg" position="562,110" size="210,21" pixmap="imdb/starsbar_empty.png" zPosition="2" alphatest="blend" />
 		<widget name="stars" position="562,110" size="210,21" pixmap="imdb/starsbar_filled.png" zPosition="3" transparent="1" />
+		<widget name="ring" conditional="ring" position="967,120" size="100,100" orientation="orCircular" foregroundColor="unf0b400" borderColor="layer-b-accent2" zPosition="2" transparent="1" />
+		<widget name="ringtext" conditional="ringtext" position="967,120" size="100,100" font="screen_text;34" halign="center" valign="center" foregroundColor="layer-b-foreground" backgroundColor="layer-b-background" zPosition="3" transparent="1" />
 		<widget name="ratinglabel" position="470,135" size="300,30" font="screen_info;20" halign="right" backgroundColor="layer-a-background" foregroundColor="unf0b400" transparent="1" />
 		<widget name="poster" position="70,150" size="160,230" alphatest="blend" />
-		<widget name="detailslabel" position="270,170" size="500,210" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
-		<widget name="castlabel" position="70,395" size="700,220" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
-		<widget name="extralabel" position="70,150" size="700,480" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
+		<widget name="detailslabel" position="270,170" size="500,210" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
+		<widget name="castlabel" position="70,395" size="700,220" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
+		<widget name="extralabel" position="70,150" size="700,480" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
 		<widget name="statusbar" position="810,415" size="415,190" font="screen_info;20" foregroundColor="layer-b-foreground" halign="center" backgroundColor="layer-b-background" valign="center" transparent="1"/>
 		<panel name="ScreenTemplateAllColorButtons_template1" />
 		<panel name="template1_2layer" />
 		<panel name="moe-buttons_template1" />
 		<panel name="T_Img_Logo" />
-	</screen>	
+	</screen>
+	<screen name="IMDbText" position="0,0" size="1280,720" title="IMDb text" flags="wfNoBorder" backgroundColor="transparent">
+		<panel name="T_Title" />
+		<widget name="text" position="70,100" size="700,510" font="screen_text;20" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
+		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="template1_2layer" />
+		<panel name="_oe-buttons_template1" />
+		<panel name="T_Img_Logo" />
+	</screen>
+	<screen name="IMDbPerson" position="0,0" size="1280,720" title="IMDb person" flags="wfNoBorder" backgroundColor="transparent">
+		<panel name="T_Title" />
+		<widget name="name" position="70,96" size="700,36" font="screen_text;25" noWrap="1" valign="center" backgroundColor="layer-a-background" foregroundColor="unf0b400" transparent="1" />
+		<widget name="details" position="70,134" size="700,75" font="screen_text;18" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
+		<widget name="bio" position="70,214" size="700,175" font="screen_text;18" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
+		<widget name="knownlabel" position="70,394" size="700,30" font="screen_text;20" noWrap="1" valign="center" backgroundColor="layer-a-background" foregroundColor="unf0b400" transparent="1" />
+		<widget name="list" position="70,428" size="700,180" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
+		<widget name="photo" position="907,90" size="220,330" alphatest="blend" />
+		<widget name="statusbar" position="810,430" size="415,160" font="screen_info;20" foregroundColor="layer-b-foreground" backgroundColor="layer-b-background" halign="center" valign="center" transparent="1" />
+		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="template1_2layer" />
+		<panel name="_oe-buttons_template1" />
+	</screen>
+	<screen name="IMDbEpisodes" position="0,0" size="1280,720" title="IMDb episodes" flags="wfNoBorder" backgroundColor="transparent">
+		<panel name="T_Title" />
+		<widget name="season" position="70,96" size="700,34" font="screen_text;22" noWrap="1" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="unf0b400" transparent="1" />
+		<widget name="list" position="70,134" size="700,330" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
+		<widget name="plot" position="70,474" size="700,140" font="screen_text;18" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
+		<widget name="statusbar" position="810,430" size="415,160" font="screen_info;20" foregroundColor="layer-b-foreground" backgroundColor="layer-b-background" halign="center" valign="center" transparent="1" />
+		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="template1_2layer" />
+		<panel name="_oe-buttons_template1" />
+		<panel name="T_Img_Logo" />
+	</screen>
+	<screen name="IMDbChart" position="0,0" size="1280,720" title="IMDb charts" flags="wfNoBorder" backgroundColor="transparent">
+		<panel name="T_Title" />
+		<widget name="list" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
+		<widget name="statusbar" position="810,430" size="415,160" font="screen_info;20" foregroundColor="layer-b-foreground" backgroundColor="layer-b-background" halign="center" valign="center" transparent="1" />
+		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="template1_2layer" />
+		<panel name="_oe-buttons_template1" />
+		<panel name="T_Img_Logo" />
+	</screen>
+	<screen name="IMDbImageGallery" position="0,0" size="1280,720" title="IMDb image gallery" flags="wfNoBorder" backgroundColor="transparent">
+		<widget source="Title" render="Label" position="58,36" size="880,50" noWrap="1" valign="bottom" font="global_title;34" foregroundColor="layer-a-title-foreground" backgroundColor="layer-a-background" halign="left" transparent="1" />
+		<widget name="sel0" position="60,98" size="380,244" backgroundColor="layer-a-selection-background" zPosition="1" />
+		<widget name="thumb0" position="68,106" size="364,228" alphatest="on" zPosition="2" />
+		<widget name="sel1" position="450,98" size="380,244" backgroundColor="layer-a-selection-background" zPosition="1" />
+		<widget name="thumb1" position="458,106" size="364,228" alphatest="on" zPosition="2" />
+		<widget name="sel2" position="840,98" size="380,244" backgroundColor="layer-a-selection-background" zPosition="1" />
+		<widget name="thumb2" position="848,106" size="364,228" alphatest="on" zPosition="2" />
+		<widget name="sel3" position="60,350" size="380,244" backgroundColor="layer-a-selection-background" zPosition="1" />
+		<widget name="thumb3" position="68,358" size="364,228" alphatest="on" zPosition="2" />
+		<widget name="sel4" position="450,350" size="380,244" backgroundColor="layer-a-selection-background" zPosition="1" />
+		<widget name="thumb4" position="458,358" size="364,228" alphatest="on" zPosition="2" />
+		<widget name="sel5" position="840,350" size="380,244" backgroundColor="layer-a-selection-background" zPosition="1" />
+		<widget name="thumb5" position="848,358" size="364,228" alphatest="on" zPosition="2" />
+		<widget name="empty" position="60,310" size="1160,50" font="screen_text;24" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="statusbar" position="70,598" size="950,28" noWrap="1" font="screen_text;18" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="1" />
+		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="template1_1layer" />
+		<panel name="_oe-buttons_template1" />
+	</screen>
+	<screen name="IMDbVideoGallery" position="0,0" size="1280,720" title="IMDb video gallery" flags="wfNoBorder" backgroundColor="transparent">
+		<widget source="Title" render="Label" position="58,36" size="880,50" noWrap="1" valign="bottom" font="global_title;34" foregroundColor="layer-a-title-foreground" backgroundColor="layer-a-background" halign="left" transparent="1" />
+		<widget name="sel0" position="60,98" size="380,244" backgroundColor="layer-a-selection-background" zPosition="1" />
+		<widget name="thumb0" position="68,106" size="364,198" alphatest="on" zPosition="2" />
+		<widget name="caption0" position="65,306" size="370,30" noWrap="1" font="screen_text;18" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sel1" position="450,98" size="380,244" backgroundColor="layer-a-selection-background" zPosition="1" />
+		<widget name="thumb1" position="458,106" size="364,198" alphatest="on" zPosition="2" />
+		<widget name="caption1" position="455,306" size="370,30" noWrap="1" font="screen_text;18" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sel2" position="840,98" size="380,244" backgroundColor="layer-a-selection-background" zPosition="1" />
+		<widget name="thumb2" position="848,106" size="364,198" alphatest="on" zPosition="2" />
+		<widget name="caption2" position="845,306" size="370,30" noWrap="1" font="screen_text;18" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sel3" position="60,350" size="380,244" backgroundColor="layer-a-selection-background" zPosition="1" />
+		<widget name="thumb3" position="68,358" size="364,198" alphatest="on" zPosition="2" />
+		<widget name="caption3" position="65,558" size="370,30" noWrap="1" font="screen_text;18" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sel4" position="450,350" size="380,244" backgroundColor="layer-a-selection-background" zPosition="1" />
+		<widget name="thumb4" position="458,358" size="364,198" alphatest="on" zPosition="2" />
+		<widget name="caption4" position="455,558" size="370,30" noWrap="1" font="screen_text;18" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sel5" position="840,350" size="380,244" backgroundColor="layer-a-selection-background" zPosition="1" />
+		<widget name="thumb5" position="848,358" size="364,198" alphatest="on" zPosition="2" />
+		<widget name="caption5" position="845,558" size="370,30" noWrap="1" font="screen_text;18" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="empty" position="60,310" size="1160,50" font="screen_text;24" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="statusbar" position="70,598" size="950,28" noWrap="1" font="screen_text;18" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="1" />
+		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="template1_1layer" />
+		<panel name="_oe-buttons_template1" />
+	</screen>
+	<screen name="IMDbCastGrid" position="0,0" size="1280,720" title="IMDb cast" flags="wfNoBorder" backgroundColor="transparent">
+		<widget source="Title" render="Label" position="58,36" size="880,50" noWrap="1" valign="bottom" font="global_title;34" foregroundColor="layer-a-title-foreground" backgroundColor="layer-a-background" halign="left" transparent="1" />
+		<widget name="sel0" position="60,98" size="190,244" backgroundColor="layer-a-selection-background" zPosition="1" />
+		<widget name="thumb0" position="68,106" size="174,184" alphatest="on" zPosition="2" />
+		<widget name="caption0" position="65,292" size="180,24" noWrap="1" font="screen_text;16" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sub0" position="65,316" size="180,20" noWrap="1" font="screen_text;14" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sel1" position="254,98" size="190,244" backgroundColor="layer-a-selection-background" zPosition="1" />
+		<widget name="thumb1" position="262,106" size="174,184" alphatest="on" zPosition="2" />
+		<widget name="caption1" position="259,292" size="180,24" noWrap="1" font="screen_text;16" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sub1" position="259,316" size="180,20" noWrap="1" font="screen_text;14" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sel2" position="448,98" size="190,244" backgroundColor="layer-a-selection-background" zPosition="1" />
+		<widget name="thumb2" position="456,106" size="174,184" alphatest="on" zPosition="2" />
+		<widget name="caption2" position="453,292" size="180,24" noWrap="1" font="screen_text;16" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sub2" position="453,316" size="180,20" noWrap="1" font="screen_text;14" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sel3" position="642,98" size="190,244" backgroundColor="layer-a-selection-background" zPosition="1" />
+		<widget name="thumb3" position="650,106" size="174,184" alphatest="on" zPosition="2" />
+		<widget name="caption3" position="647,292" size="180,24" noWrap="1" font="screen_text;16" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sub3" position="647,316" size="180,20" noWrap="1" font="screen_text;14" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sel4" position="836,98" size="190,244" backgroundColor="layer-a-selection-background" zPosition="1" />
+		<widget name="thumb4" position="844,106" size="174,184" alphatest="on" zPosition="2" />
+		<widget name="caption4" position="841,292" size="180,24" noWrap="1" font="screen_text;16" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sub4" position="841,316" size="180,20" noWrap="1" font="screen_text;14" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sel5" position="1030,98" size="190,244" backgroundColor="layer-a-selection-background" zPosition="1" />
+		<widget name="thumb5" position="1038,106" size="174,184" alphatest="on" zPosition="2" />
+		<widget name="caption5" position="1035,292" size="180,24" noWrap="1" font="screen_text;16" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sub5" position="1035,316" size="180,20" noWrap="1" font="screen_text;14" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sel6" position="60,350" size="190,244" backgroundColor="layer-a-selection-background" zPosition="1" />
+		<widget name="thumb6" position="68,358" size="174,184" alphatest="on" zPosition="2" />
+		<widget name="caption6" position="65,544" size="180,24" noWrap="1" font="screen_text;16" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sub6" position="65,568" size="180,20" noWrap="1" font="screen_text;14" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sel7" position="254,350" size="190,244" backgroundColor="layer-a-selection-background" zPosition="1" />
+		<widget name="thumb7" position="262,358" size="174,184" alphatest="on" zPosition="2" />
+		<widget name="caption7" position="259,544" size="180,24" noWrap="1" font="screen_text;16" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sub7" position="259,568" size="180,20" noWrap="1" font="screen_text;14" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sel8" position="448,350" size="190,244" backgroundColor="layer-a-selection-background" zPosition="1" />
+		<widget name="thumb8" position="456,358" size="174,184" alphatest="on" zPosition="2" />
+		<widget name="caption8" position="453,544" size="180,24" noWrap="1" font="screen_text;16" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sub8" position="453,568" size="180,20" noWrap="1" font="screen_text;14" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sel9" position="642,350" size="190,244" backgroundColor="layer-a-selection-background" zPosition="1" />
+		<widget name="thumb9" position="650,358" size="174,184" alphatest="on" zPosition="2" />
+		<widget name="caption9" position="647,544" size="180,24" noWrap="1" font="screen_text;16" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sub9" position="647,568" size="180,20" noWrap="1" font="screen_text;14" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sel10" position="836,350" size="190,244" backgroundColor="layer-a-selection-background" zPosition="1" />
+		<widget name="thumb10" position="844,358" size="174,184" alphatest="on" zPosition="2" />
+		<widget name="caption10" position="841,544" size="180,24" noWrap="1" font="screen_text;16" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sub10" position="841,568" size="180,20" noWrap="1" font="screen_text;14" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sel11" position="1030,350" size="190,244" backgroundColor="layer-a-selection-background" zPosition="1" />
+		<widget name="thumb11" position="1038,358" size="174,184" alphatest="on" zPosition="2" />
+		<widget name="caption11" position="1035,544" size="180,24" noWrap="1" font="screen_text;16" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="sub11" position="1035,568" size="180,20" noWrap="1" font="screen_text;14" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="empty" position="60,310" size="1160,50" font="screen_text;24" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="3" />
+		<widget name="statusbar" position="70,598" size="950,28" noWrap="1" font="screen_text;18" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="1" />
+		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="template1_1layer" />
+		<panel name="_oe-buttons_template1" />
+	</screen>
 	<!-- E2 Bookmarks -->
 	<screen name="LocationBox" position="0,0" size="1280,720" title="Location Box" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="T_Title" />
@@ -3798,7 +3943,7 @@ if len(listitems.list) &gt; 2:
 	<!-- DVDPlayer -->
 	<screen name="FileBrowser" position="0,0" size="1280,720" title="DVD File Browser" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="template1_2layer" />
-		<eLabel text="DVD File Browser" position="58,36" size="525,50" valign="bottom" font="global_title;34" foregroundColor="layer-a-title-foreground" backgroundColor="layer-a-background" transparent="1" />
+		<panel name="T_Title" />
 		<widget name="filelist" position="70,100" size="700,480" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
 		<panel name="ScreenTemplateAllColorButtons_template1" />
 		<panel name="_oe-buttons_template1" />
@@ -4537,6 +4682,8 @@ if len(listitems.list) &gt; 2:
 		<setup key="WeatherSettings" image="&#xE9D2;" /> <!-- "MyMetrixLiteWeather.png.png" -->
 		<setup key="DNS" image="&#xE9A7;" /> <!-- "icons/net.png" -->
 		<menu key="SecParameterSettings" image="&#xE97F;" /> <!-- "icons/menu_scan_satfinder.png" -->
+		<setup key="ShootYourScreen" image="&#xE9C7;" /> <!-- "icons/camera.png" -->
+		<setup key="specialjump" image="&#xE9B1;" /> <!-- "icons/remotecontrol.png" -->
 	</setups>
 
 	<screens>
@@ -4565,7 +4712,7 @@ if len(listitems.list) &gt; 2:
 
 
 		<!-- "icons/menu_scan_autobouquetsmakermaker.png" -->
-		<screen keys="AutoBouquetsMaker_Menu,AutoBouquetsMaker_Setup,AutoBouquetsMaker_MenuSummary,AutoBouquetsMaker_Ordering,AutoBouquetsMaker_KeepBouquets,AutoBouquetsMaker_HideSections,AutoBouquetsMaker_ProvidersSetup,AutoBouquetsMaker_About,LogManager,LogManagerFb,Programmlisten_Updater,PU_Restore,PU_History,PUMainScreen,PURestoreScreen,PUHistoryScreen" image="&#xE97A;" />
+		<screen keys="AutoBouquetsMaker_Menu,AutoBouquetsMaker_Setup,AutoBouquetsMaker_MenuSummary,AutoBouquetsMaker_Ordering,AutoBouquetsMaker_KeepBouquets,AutoBouquetsMaker_HideSections,AutoBouquetsMaker_ProvidersSetup,AutoBouquetsMaker_Log,AutoBouquetsMaker_About,E2m3u2b_Menu,E2m3u2b_Config,E2m3u2b_Status,E2m3u2b_Log,E2m3u2b_Update,E2m3u2b_About,E2m3u2b_Providers,E2m3u2b_Providers_Config,E2m3u2b_Groups,E2m3u2b_Channels,E2m3u2b_Archive,E2m3u2b_File,E2m3u2b_WebInput,LogManager,LogManagerFb,Programmlisten_Updater,PU_Restore,PU_History,PUMainScreen,PURestoreScreen,PUHistoryScreen" image="&#xE97A;" />
 		
 		<screen key="FastScanScreen" image="&#xE97C;" /> <!-- "icons/menu_scan_fast_scan.png" -->
 
@@ -4612,7 +4759,7 @@ if len(listitems.list) &gt; 2:
 		<screen keys="WeatherPluginEntriesListConfigScreen,WeatherPluginEntryConfigScreen,WeatherPlugin" image="&#xE9BB;" />
 		
 		<!-- "icons/youtube.png" -->
-		<screen keys="MyTubePlayerMainScreen,MyTubeSettingsScreen,MyTubeTasksScreen,MyTubeVideoHelpScreen,MyTubeVideoInfoScreen,YoutubeTVSettings,YoutubeTVWindow,YouTubeSearch,YouTubeMain,YouTubeInfo" image="&#xE9BE;" />
+		<screen keys="MyTubePlayerMainScreen,MyTubeSettingsScreen,MyTubeTasksScreen,MyTubeVideoHelpScreen,MyTubeVideoInfoScreen,YoutubeTVSettings,YoutubeTVWindow,YouTubeSearch,YouTubeMain,YouTubeInfo,YouTubeSetup,YouTubeDirBrowser,YouTubeDownloadList" image="&#xE9BE;" />
 
 		<!-- "icons/paket.png" -->
 		<screen keys="PackageFeedEditor,PackageFeedSelection,IPKGSource,Opkg,IpkgInstaller,IPKGMenu,PacketManager" image="&#xE9C3;" />
@@ -4689,6 +4836,7 @@ if len(listitems.list) &gt; 2:
 		<screen keys="CreateQuadPipChannelEntry,QuadPiPChannelSelection" image="&#xE976;" /> <!-- "icons/menu_quadpip.png" -->
 
 		<screen keys="IPTVImporter,TelerisingSetup" image="&#xE913;" /> <!-- "icons/iptvimport.png" -->
+		<screen keys="ConfigMenu,ConfigHostsMenu,ConfigHostMenu,ConfigGroupsMenu,ConfigGroupFolderMenu,E2iVKQuickSettings" image="&#xE9B6;" /> <!-- "icons/setup.png" - E2iPlayer settings (ConfigBaseWidgetScreen) -->
 
 		<screen key="StalkerEdit" image="&#xE9A9;" /> <!-- "icons/portal.png" -->
 
@@ -4742,7 +4890,7 @@ if len(listitems.list) &gt; 2:
 
 		<screen keys="RemoteControlCode,RCUSelect,SpecialJump_SpecialJumpConfiguration" image="&#xE9B1;" /> <!-- "icons/remotecontrol.png" -->
 
-		<screen key="IMDB" image="&#xE9D1;" /> <!-- "icons/imdb.png" -->
+		<screen keys="IMDB,IMDbText,IMDbEpisodes,IMDbChart" image="&#xE9D1;" /> <!-- "icons/imdb.png" -->
 
 		<screen key="FileCommanderContextMenu" image="&#xE90D;"/> <!-- "icons/filecom.png" -->
 
