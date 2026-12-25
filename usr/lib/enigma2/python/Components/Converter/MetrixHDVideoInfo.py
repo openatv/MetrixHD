@@ -90,8 +90,8 @@ class MetrixHDVideoInfo(Poll, Converter, object):
 			if width > 0 and height > 0:
 				text = f"{width}x{height}"
 		elif self.type == self.VIDEOCODEC:
-			from Components.Converter.PliExtraInfo import codec_data
-			text = codec_data.get(self.info.getInfo(iServiceInformation.sVideoType), "N/A")
+			from Components.SystemInfo import VideoCodec
+			text = VideoCodec.getName(info.getInfo(iServiceInformation.sVideoType), "N/A")
 		elif self.type == self.VIDEOFORMAT:
 			if width > 0 and height > 0:
 				text = info.getInfo(iServiceInformation.sAspect)
