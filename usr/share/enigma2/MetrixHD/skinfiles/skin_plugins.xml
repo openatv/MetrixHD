@@ -1400,73 +1400,6 @@
 		<panel name="T_Img_Logo" />
 	</screen>
 	<!--WebradioFS -->
-	<!-- PiconManager -->
-<!-- cf#_#rename -->
-	<screen name="picon_manager">
-		<eLabel position="808,94" size="402,242" backgroundColor="layer-a-accent1" />
-		<eLabel position="809,95" size="400,240" backgroundColor="layer-a-background" />
-		<widget name="picon" position="809,95" size="400,240" zPosition="4" transparent="0" borderWidth="0" borderColor="layer-a-background" alphatest="blend" />
-	</screen>
-<!-- cf#_#rename -->
-	<screen name="picon_manager#_FHDscreen">
-		<eLabel position="1250,200" size="404,244" backgroundColor="layer-a-accent1" />
-		<eLabel position="1252,202" size="400,240" backgroundColor="layer-a-background" />
-		<widget name="picon" position="1252,202" size="400,240" zPosition="4" transparent="0" borderWidth="0" borderColor="layer-a-background" alphatest="blend" />
-	</screen>
-<!-- cf#_#rename -->
-	<screen name="picon_manager#_WQHDscreen">
-		<eLabel position="1667,267" size="539,325" backgroundColor="layer-a-accent1" />
-		<eLabel position="1669,269" size="533,320" backgroundColor="layer-a-background" />
-		<widget name="picon" position="1669,269" size="533,320" zPosition="4" transparent="0" borderWidth="0" borderColor="layer-a-background" alphatest="blend" />
-	</screen>
-<!-- cf#_#start -->
-	<screen name="PiconManagerScreen" title="PiconManager" position="0,0" size="1280,720" backgroundColor="transparent" flags="wfNoBorder">
-		<panel name="T_Title_L" />
-		<panel name="picon_manager"/>
-		<widget name="piconpath" position="70,100" size="340,30" font="screen_label;22" foregroundColor="#00fba207" backgroundColor="layer-a-background" transparent="1" zPosition="1" halign="left" />
-		<widget name="piconpath2" position="410,100" size="400,30" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1" zPosition="1" halign="left" />
-		<widget name="spiconname" position="70,130" size="340,30" font="screen_label;22" foregroundColor="#00fba207" backgroundColor="layer-a-background" transparent="1" zPosition="1" halign="left" />
-		<widget name="spicon" position="410,130" size="400,30" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1" zPosition="1" halign="left" />
-		<widget name="selectedname" position="70,160" size="340,30" font="screen_label;22" foregroundColor="#00fba207" backgroundColor="layer-a-background" transparent="1" zPosition="1" halign="left" />
-		<widget name="selected" position="410,160" size="400,30" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1" zPosition="1" halign="left" />
-		<widget name="creatorname" position="70,190" size="340,30" font="screen_label;22" foregroundColor="#00fba207" backgroundColor="layer-a-background" transparent="1" zPosition="1" halign="left" />
-		<widget name="creator" position="410,190" size="400,30" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1" zPosition="1" halign="left" />
-		<widget name="sizename" position="70,220" size="340,30" font="screen_label;22" foregroundColor="#00fba207" backgroundColor="layer-a-background" transparent="1" zPosition="1" halign="left" />
-		<widget name="size" position="410,220" size="400,30" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1" zPosition="1" halign="left" />
-		<widget name="bitname" position="70,250" size="340,30" font="screen_label;22" foregroundColor="#00fba207" backgroundColor="layer-a-background" transparent="1" zPosition="1" halign="left" />
-		<widget name="bit" position="410,250" size="400,30" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1" zPosition="1" halign="left" />
-		<widget name="piconspace" position="70,286" size="340,30" font="screen_text;20" foregroundColor="#00fff000" backgroundColor="layer-a-background" transparent="1" zPosition="1" halign="left" />
-		<widget name="piconcount" position="410,286" size="340,30" font="screen_text;20" foregroundColor="#00fff000" backgroundColor="layer-a-background" transparent="1" zPosition="1" halign="left" />
-		<widget name="picondownload" position="70,316" size="340,30" font="screen_text;20" foregroundColor="#00fff000" backgroundColor="layer-a-background" transparent="1" zPosition="1" halign="left" />
-		<widget name="piconerror" position="410,316" size="340,30" font="screen_text;20" foregroundColor="#00fff000" backgroundColor="layer-a-background" transparent="1" zPosition="1" halign="left" />
-		<widget name="piconslidername" position="70,350" size="0,0" font="screen_text;20" foregroundColor="#00fff000" backgroundColor="layer-a-background" transparent="1" zPosition="1" halign="left" />
-		<widget name="piconslider" position="70,345" size="1140,5" zPosition="2" borderWidth="0" foregroundColor="layer-a-progress" borderColor="layer-a-accent1" transparent="1" />
-		<eLabel position="70,347" size="1140,1" backgroundColor="layer-a-accent1" zPosition="1"/>
-		<widget name="list" position="70,360" size="1140,270" zPosition="1" itemHeight="30" font="screen_text;20" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" scrollbarMode="showOnDemand" enableWrapAround="1"/>
-		<panel name="template1_1layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
-		<ePixmap position="1045,635" size="81,40" zPosition="10" pixmap="buttons/key_help.png" transparent="1" alphatest="blend" />
-		<ePixmap position="1140,635" size="81,40" zPosition="10" pixmap="buttons/info.png" transparent="1" alphatest="blend" />
-	</screen>
-	<screen name="pm_conf" position="0,0" size="1280,720" title="" backgroundColor="transparent" flags="wfNoBorder">
-		<panel name="T_Title" />
-		<widget name="config" position="70,100" size="700,510" zPosition="3" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
-		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
-		<panel name="_oe-buttons_template1" />
-		<panel name="T_Img_Logo" />
-	</screen>
-	<screen name="PiconManagerFolderScreen" position="0,0" size="1280,720" title="" backgroundColor="transparent" flags="wfNoBorder">
-		<panel name="T_Title" />
-		<widget name="media" position="70,100" size="700,33" font="screen_info;23" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
-		<eLabel position="70,155" size="700,2" backgroundColor="layer-a-accent1" />
-		<widget name="folderlist" position="70,165" size="700,450" zPosition="3" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
-		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
-		<panel name="_oe-buttons_template1" />
-		<panel name="T_Img_Logo" />
-	</screen>	
-	<!-- PiconManager -->
 	<!-- Infobar Tunerstate IBTS -->
 	<screen name="TunerState" title="Tuner State" flags="wfNoBorder" position="0,50" size="1000,32" zPosition="5" padding="20" spacing="15" backgroundColor="transparent">
 		<!--<eLabel position="0,0" size="1000,32" zPosition="-1" backgroundColor="layer-a-background" transparent="1"/>-->
@@ -1613,14 +1546,6 @@
 	</screen>
 	<!-- ShootYourScreen -->
 	<!--SpecialJump Plugin -->
-	<screen name="SpecialJump_SpecialJumpConfiguration" position="0,0" size="1280,720" flags="wfNoBorder" title="SpecialJump Configuration" backgroundColor="transparent">
-		<panel name="T_Title" /> 
-		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;18" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" /> 
-		<panel name="template1_2layer" /> 
-		<panel name="ScreenTemplateAllColorButtons_template1" />
-		<panel name="_oe-buttons_template1" /> 
-		<panel name="T_Img_Logo" />
-	</screen>
 	<screen name="SpecialJump_AudioSubsInfobox_Audio" title="SpecialJump AudioSubsInfobox Audio" flags="wfNoBorder" position="center,center" size="350,20" zPosition="1" backgroundColor="layer-b-background">
 		<widget name="number" position="1,1" size="39,18"  zPosition="1" font="screen_text;16" valign="center" halign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="0" />
 		<widget name="description" position="40,1" size="309,18" zPosition="1" font="screen_text;16" valign="center" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="0" />
@@ -1702,11 +1627,11 @@
 			<convert type="TemplatedMultiContent">
 				{"templates":
 					{"default": (68,[
-							MultiContentEntryText(pos = (20, 0), size = (200, 28), font=0, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 0),
-							MultiContentEntryText(pos = (50, 28), size = (140, 20), font=1, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 1),
-							MultiContentEntryText(pos = (210, 28), size = (140, 20), font=1, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 2),
-							MultiContentEntryText(pos = (370, 28), size = (140, 20), font=1, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 3),
-							MultiContentEntryText(pos = (50, 48), size = (490, 20), font=1, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 4),
+							MultiContentEntryText(pos = (20, 0), size = (680, 28), font=0, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 0),
+							MultiContentEntryText(pos = (50, 28), size = (155, 20), font=1, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 1),
+							MultiContentEntryText(pos = (210, 28), size = (155, 20), font=1, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 2),
+							MultiContentEntryText(pos = (370, 28), size = (330, 20), font=1, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 3),
+							MultiContentEntryText(pos = (50, 48), size = (650, 20), font=1, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 4),
 					]),
 					},
 					"fonts": [gFont("Regular", 24),gFont("Regular", 16)],
@@ -1717,17 +1642,17 @@
 		<widget source="description" render="Label" position="810,415" size="415,190" font="SetrixHD;20" foregroundColor="layer-b-foreground" halign="center" backgroundColor="layer-b-background" valign="center" transparent="1"/>
 		<panel name="template1_2layer" />
 		<panel name="ScreenTemplateAllColorButtons_template1" />
-		<panel name="__e-buttons_template1" />
+		<panel name="_ie-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
 	<screen name="SATIPTuner" position="center,center" size="1280,720" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="T_Title" />
-		<widget name="config" zPosition="2" position="70,100" size="700,100" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" transparent="1" />
+		<widget name="config" zPosition="2" position="70,100" size="700,270" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" transparent="1" />
 		<widget source="choices" render="Label"  position="810,415" size="415,190" font="SetrixHD;20" foregroundColor="layer-b-foreground" halign="center" backgroundColor="layer-b-background" valign="center" transparent="1"/>
-		<widget source="description" render="Label" position="70,270" size="700,210" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" font="screen_text;20" transparent="1" />
+		<widget source="description" render="Label" position="70,390" size="700,210" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" font="screen_text;20" transparent="1" />
 		<panel name="template1_2layer" />
 		<panel name="ScreenTemplateAllColorButtons_template1" /> 
-		<panel name="__e-buttons_template1" />
+		<panel name="_me-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
 	<!--Satip Client -->
@@ -3107,16 +3032,6 @@
 		<panel name="T_Img_Logo" />
 	</screen>
 	<!-- Chromium Browser -->
-	<!-- ShootYourScreen -->
-	<screen name="ShootYourScreenConfig" position="center,center" size="1280,720" title="ShootYourScreen" flags="wfNoBorder" backgroundColor="transparent">
-		<panel name="T_Title" />
-		<widget name="config" position="70,110" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
-		<panel name="template1_2layer" />
-		<panel name="_oe-buttons_template1" />
-		<panel name="T_Img_Logo" />
-	</screen>
-	<!-- ShootYourScreen -->
 	<!-- Series2Folder -->
 	<screen name="Series2FolderConfig" position="0,0" size="1280,720" title="Configure Series To Folder" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="T_Title" />
@@ -3208,85 +3123,6 @@
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
-	<!-- TMDb - The Movie Database -->
-	<screen name="tmdbScreen" position="0,0" size="1280,720" title="TMDb - The Movie Database" flags="wfNoBorder" backgroundColor="transparent">
-		<panel name="T_Title_L" />
-		<widget name="searchinfo" position="58,95" size="930,30" font="screen_text;22" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="list" position="58,145" size="800,480" itemHeight="30" scrollbarMode="showOnDemand" transparent="1"/>
-		<widget name="cover" position="890,145" size="320,480" alphatest="blend"/>
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/tmdb/pic/backdrop_dark.png" position="0,0" size="1280,720" zPosition="-4" alphatest="blend" />
-		<widget name="backdrop" position="0,0" size="1280,720" zPosition="-5" alphatest="blend"/>
-		<panel name="template1_1layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
-	</screen>
-	<screen name="tmdbScreenMovie" position="0,0" size="1280,720" title="TMDb - The Movie Database" flags="wfNoBorder" backgroundColor="transparent">
-		<panel name="T_Title_L" />
-		<widget name="searchinfo" position="58,95" size="930,30" font="screen_text;22" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="fulldescription" position="58,145" size="620,490" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/tmdb/pic/backdrop_dark.png" position="0,0" size="1280,720" zPosition="-4" alphatest="blend" />
-		<widget name="cover" position="980,115" size="220,330" alphatest="blend"/>
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/tmdb/pic/backdrop.jpg" position="0,0" size="1280,720" zPosition="-6" scale="1" alphatest="blend" />
-		<widget name="backdrop" position="0,0" size="1280,720" zPosition="-5" alphatest="blend"/>
-		<widget name="rating" position="688,230" size="150,25" zPosition="2" font="screen_text;22" halign="center" foregroundColor="black" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="votes_brackets" position="688,290" size="150,25" zPosition="2" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" halign="center" transparent="1"/>
-		<ePixmap position="713,190" size="100,100" zPosition="0" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/tmdb/pic/star.png" transparent="1" scale="1" alphatest="blend"/>
-		<widget name="fsk" position="0,0" size="0,0" zPosition="2" font="screen_text;20" halign="center" transparent="1"/>
-		<widget name="fsklogo" position="845,191" size="100,100" zPosition="2" scale="1" alphatest="blend"/>
-		<widget name="year_txt" position="698,394" size="400,28" zPosition="2" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="year" position="828,394" size="400,28" zPosition="2" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="country_txt" position="698,422" size="400,28" zPosition="2" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="country" position="828,422" size="400,28" zPosition="2" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="runtime_txt" position="698,450" size="400,28" zPosition="2" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="runtime" position="828,450" size="400,28" zPosition="2" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="votes_txt" position="698,478" size="400,28" zPosition="2" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="votes" position="828,478" size="400,28" zPosition="2" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="director_txt" position="698,506" size="400,28" zPosition="2" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="director" position="828,506" size="400,28" zPosition="2" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="author_txt" position="698,534" size="400,28" zPosition="2" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="author" position="828,534" size="400,28" zPosition="2" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="genre_txt" position="698,562" size="100,30" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="genre" position="828,562" size="400,28" zPosition="2" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="studio_txt" position="698,590" size="100,30" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="studio" position="828,590" size="400,28" zPosition="2" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="subtitle" position="0,0" size="0,0" zPosition="2" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="description" position="0,0" size="0,0" zPosition="2" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<panel name="template1_1layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
-	</screen>
-	<screen name="tmdbScreenPeople" position="0,0" size="1280,720" title="TMDb - The Movie Database" flags="wfNoBorder" backgroundColor="transparent">
-		<panel name="T_Title_L" />
-		<widget name="searchinfo" position="58,95" size="930,30" font="screen_text;22" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="list" position="58,145" size="800,480" itemHeight="30" scrollbarMode="showOnDemand" transparent="1"/>
-		<widget name="cover" position="890,145" size="320,480" alphatest="blend"/>
-		<widget name="data" position="0,0" size="0,0" font="screen_text;20" />
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/tmdb/pic/backdrop_dark.png" position="0,0" size="1280,720" zPosition="-4" alphatest="blend" />
-		<widget name="backdrop" position="0,0" size="1280,720" zPosition="-5" alphatest="blend"/>
-		<panel name="template1_1layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
-	</screen>
-	<screen name="tmdbScreenPerson" position="0,0" size="1280,720" title="TMDb - The Movie Database" flags="wfNoBorder" backgroundColor="transparent">
-		<panel name="T_Title_L" />
-		<widget name="searchinfo" position="58,95" size="930,30" font="screen_text;22" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="fulldescription" position="58,145" size="800,480" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="cover" position="890,145" size="320,480" alphatest="blend"/>
-		<widget name="data" position="0,0" size="0,0" font="screen_text;20" />
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/tmdb/pic/backdrop_dark.png" position="0,0" size="1280,720" zPosition="-4" alphatest="blend" />
-		<widget name="backdrop" position="0,0" size="1280,720" zPosition="-5" alphatest="blend"/>
-		<panel name="template1_1layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
-	</screen>
-	<screen name="tmdbScreenSeason" position="0,0" size="1280,720" title="TMDb - The Movie Database" flags="wfNoBorder" backgroundColor="transparent">
-		<panel name="T_Title_L" />
-		<widget name="searchinfo" position="58,95" size="930,30" font="screen_text;22" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="list" position="58,145" size="800,240" itemHeight="30" scrollbarMode="showOnDemand" transparent="1"/>
-		<widget name="cover" position="890,145" size="320,240" alphatest="blend"/>
-		<widget name="data" position="58,387" size="1170,260" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1"/>
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/tmdb/pic/backdrop_dark.png" position="0,0" size="1280,720" zPosition="-4" alphatest="blend" />
-		<widget name="backdrop" position="0,0" size="1280,720" zPosition="-5" alphatest="blend"/>
-		<panel name="template1_1layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
-	</screen>
-
 <!-- E2iPlayer  -->
 	<screen name="ConfigBaseWidgetScreen"  position="0,0" size="1280,720"  title="IPTV Player - settings" flags="wfNoBorder"  backgroundColor="transparent">
 		<panel name="template1_2layer" />
