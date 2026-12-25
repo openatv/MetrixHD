@@ -391,6 +391,7 @@
 	<screen name="AutoBouquetsMaker_Log" position="0,0" size="1280,720" title="AutoBouquetsMaker Log" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="T_Title" />
 		<widget name="list" font="Regular;18" position="70,100" size="700,515" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
+		<panel name="ScreenTemplateAllColorButtons_template1" />
 		<panel name="template1_2layer" />
 		<panel name="_me-buttons_template1" />
 		<panel name="T_Img_Logo" />
@@ -405,6 +406,81 @@
 		<panel name="T_Img_Logo" />
 	</screen>
 	<!-- AutoBouquetsMaker -->
+	<!-- IPTV Bouquet Maker (e2m3u2bouquet), the other windows use the screens of AutoBouquetsMaker -->
+	<screen name="E2m3u2b_Groups" position="0,0" size="1280,720" title="Select bouquets" flags="wfNoBorder" backgroundColor="transparent">
+		<panel name="T_Title" />
+		<widget source="list" render="Listbox" position="70,100" size="700,510" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1">
+			<convert type="TemplatedMultiContent">
+				{"template": [
+					MultiContentEntryPixmapAlphaTest(pos = (10, 0), size = (30, 30), png = 0, flags = BT_SCALE),
+					MultiContentEntryText(pos = (50, 0), size = (640, 30), font=0, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 1),
+					],
+					"fonts": [gFont("Regular", 20)],
+					"itemHeight": 30
+				}
+			</convert>
+		</widget>
+		<widget name="status" position="810,430" size="415,160" font="screen_info;20" foregroundColor="layer-b-foreground" backgroundColor="layer-b-background" halign="center" valign="center" transparent="1" />
+		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="template1_2layer" />
+		<panel name="_oe-buttons_template1" />
+		<panel name="T_Img_Logo" />
+	</screen>
+	<screen name="E2m3u2b_Channels" position="0,0" size="1280,720" title="Assign the EPG" flags="wfNoBorder" backgroundColor="transparent">
+		<panel name="T_Title" />
+		<widget source="list" render="Listbox" position="70,100" size="700,510" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1">
+			<convert type="TemplatedMultiContent">
+				{"template": [
+					MultiContentEntryText(pos = (10, 0), size = (370, 30), font=0, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 0),
+					MultiContentEntryText(pos = (390, 0), size = (300, 30), font=0, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 1),
+					],
+					"fonts": [gFont("Regular", 20)],
+					"itemHeight": 30
+				}
+			</convert>
+		</widget>
+		<widget name="status" position="810,430" size="415,160" font="screen_info;20" foregroundColor="layer-b-foreground" backgroundColor="layer-b-background" halign="center" valign="center" transparent="1" />
+		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="template1_2layer" />
+		<panel name="_oe-buttons_template1" />
+		<panel name="T_Img_Logo" />
+	</screen>
+	<screen name="E2m3u2b_Archive" position="0,0" size="1280,720" title="TV archive" flags="wfNoBorder" backgroundColor="transparent">
+		<panel name="T_Title" />
+		<widget source="list" render="Listbox" position="70,100" size="700,510" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1">
+			<convert type="TemplatedMultiContent">
+				{"template": [
+					MultiContentEntryText(pos = (10, 0), size = (230, 30), font=0, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 0),
+					MultiContentEntryText(pos = (245, 0), size = (445, 30), font=0, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 1),
+					],
+					"fonts": [gFont("Regular", 20)],
+					"itemHeight": 30
+				}
+			</convert>
+		</widget>
+		<widget name="status" position="810,420" size="415,175" font="screen_info;18" foregroundColor="layer-b-foreground" backgroundColor="layer-b-background" halign="center" valign="center" transparent="1" />
+		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="template1_2layer" />
+		<panel name="_oe-buttons_template1" />
+		<panel name="T_Img_Logo" />
+	</screen>
+	<screen name="E2m3u2b_File" position="0,0" size="1280,720" title="Select a playlist" flags="wfNoBorder" backgroundColor="transparent">
+		<panel name="T_Title" />
+		<widget name="list" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
+		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="template1_2layer" />
+		<panel name="_oe-buttons_template1" />
+		<panel name="T_Img_Logo" />
+	</screen>
+	<screen name="E2m3u2b_WebInput" position="0,0" size="1280,720" title="Enter a provider with the browser" flags="wfNoBorder" backgroundColor="transparent">
+		<panel name="T_Title" />
+		<widget name="text" position="70,100" size="700,510" font="screen_text;22" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
+		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="template1_2layer" />
+		<panel name="__e-buttons_template1" />
+		<panel name="T_Img_Logo" />
+	</screen>
+	<!-- IPTV Bouquet Maker -->
 	<!--* VPS -->
 	<screen name="VPS_Setup" title="VPS-Plugin" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="transparent">	
 		<panel name="T_Title" />
@@ -1513,6 +1589,29 @@
 		<widget source="TextTest" render="Label" position="25,65" size="550,30" halign="center" valign="center" font="screen_text;20" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1"/> 
 	</screen> 
 	<!--Elektro Plugin -->
+	<!-- ShootYourScreen -->
+	<screen name="ScreenshotGallery" position="0,0" size="1280,720" title="Screenshots" flags="wfNoBorder" backgroundColor="transparent">
+		<panel name="T_Title" />
+		<widget name="list" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
+		<widget name="picture" position="826,84" size="384,216" alphatest="blend" />
+		<widget name="info" position="810,330" size="415,250" font="screen_info;20" foregroundColor="layer-b-foreground" backgroundColor="layer-b-background" halign="center" valign="center" transparent="1" />
+		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="template1_2layer" />
+		<panel name="moe-buttons_template1" />
+	</screen>
+	<screen name="ScreenshotEditor" position="0,0" size="1280,720" title="Edit screenshot" flags="wfNoBorder" backgroundColor="transparent">
+		<widget source="Title" render="Label" position="58,36" size="880,50" noWrap="1" valign="bottom" font="global_title;34" foregroundColor="layer-a-title-foreground" backgroundColor="layer-a-background" halign="left" transparent="1" />
+		<widget name="canvas" position="60,95" size="1160,490" />
+		<widget name="top" position="0,0" size="1,1" backgroundColor="#0000ff00" zPosition="2" />
+		<widget name="bottom" position="0,0" size="1,1" backgroundColor="#0000ff00" zPosition="2" />
+		<widget name="left" position="0,0" size="1,1" backgroundColor="#0000ff00" zPosition="2" />
+		<widget name="right" position="0,0" size="1,1" backgroundColor="#0000ff00" zPosition="2" />
+		<widget source="info" render="Label" position="70,588" size="870,44" font="screen_text;16" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
+		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="template1_1layer" />
+		<panel name="moe-buttons_template1" />
+	</screen>
+	<!-- ShootYourScreen -->
 	<!--SpecialJump Plugin -->
 	<screen name="SpecialJump_SpecialJumpConfiguration" position="0,0" size="1280,720" flags="wfNoBorder" title="SpecialJump Configuration" backgroundColor="transparent">
 		<panel name="T_Title" /> 
@@ -1546,10 +1645,10 @@
 		<widget name="language" position="120,1" size="100,18" zPosition="2" font="screen_text;16" valign="center" halign="right" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="0" />
 		<widget name="selected" position="290,1" size="39,18" zPosition="2" font="screen_text;16" valign="center" halign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="0" />
 	</screen>
-	<screen name="SpecialJump_ZapMessage" title="SpecialJump" flags="wfNoBorder" position="440,330" size="400,60" zPosition="1" backgroundColor="transparent">
+	<screen name="SpecialJump_ZapMessage" title="SpecialJump" flags="wfNoBorder" position="440,330" size="400,60" zPosition="10" backgroundColor="transparent">
 		<eLabel name="b" position="0,0" size="400,60" backgroundColor="layer-b-background" zPosition="-10" /> 
-		<eLabel name="a" position="1,1" size="498,58" backgroundColor="layer-a-background" zPosition="-9" /> 
-		<widget name="ZapMessageText" font="screen_info;28" position="25,10" size="380,40" backgroundColor="layer-a-background" foregroundColor="layer-a-accent1" halign="center" valign="center" transparent="1" />
+		<eLabel name="a" position="1,1" size="398,58" backgroundColor="layer-a-background" zPosition="-9" /> 
+		<widget name="ZapMessageText" font="screen_info;28" position="10,10" size="380,40" backgroundColor="layer-a-background" foregroundColor="layer-a-accent1" halign="center" valign="center" transparent="1" />
 	</screen>
 	<!--__PLUGIN SETTINGS FOR SpecialJumpInfoBar=TimshiftState POSITION__ position="190,398" -->
 	<screen name="SpecialJump_SpecialJumpInfoBar" title="SpecialJump InfoBar" position="190,398" zPosition="2" size="900,59" backgroundColor="transparent" flags="wfNoBorder">
