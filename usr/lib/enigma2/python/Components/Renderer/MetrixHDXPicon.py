@@ -3,16 +3,17 @@
 ## XPicon mod by iMaxxx
 ##
 from os.path import exists, getmtime, getsize
-from enigma import ePixmap, eServiceReference, iServiceInformation
+from tempfile import NamedTemporaryFile
+from PIL import Image, ImageEnhance, ImageFile
 
-from PIL import Image, ImageFile, ImageEnhance
+from enigma import ePixmap, eServiceReference, getDesktop, iServiceInformation
 
 from Components.config import config
 from Components.Renderer.Picon import getPiconName
 from Components.Renderer.Renderer import Renderer
-import NavigationInstance
-from Tools.Directories import SCOPE_SKIN_IMAGE, SCOPE_CURRENT_SKIN, resolveFilename
 from Plugins.Extensions.MyMetrixLite.__init__ import initOtherConfig
+from Tools.Directories import SCOPE_CURRENT_SKIN, SCOPE_SKIN_IMAGE, resolveFilename
+from Tools.LoadPixmap import LoadPixmap
 
 
 class MetrixHDXPicon(Renderer):
@@ -38,13 +39,14 @@ class MetrixHDXPicon(Renderer):
 	GUI_WIDGET = ePixmap
 
 	def getDABImage(self, serviceRef):
+		from NavigationInstance import instance  # Navigation is initialized after the renderer is imported.
 		ref = eServiceReference(serviceRef or "")
-		if ref.type != eServiceReference.idServiceDAB or NavigationInstance.instance is None:
+		if ref.type != eServiceReference.idServiceDAB or instance is None:
 			return ""
-		playingRef = NavigationInstance.instance.getCurrentlyPlayingServiceReference()
+		playingRef = instance.getCurrentlyPlayingServiceReference()
 		if not playingRef or playingRef.toString().split(":", 10)[:10] != ref.toString().split(":", 10)[:10]:
 			return ""
-		service = NavigationInstance.instance.getCurrentService()
+		service = instance.getCurrentService()
 		info = service and service.info()
 		image = info and info.getInfoString(iServiceInformation.sTagImage) or ""
 		return image if image and exists(image) else ""
@@ -63,6 +65,7 @@ class MetrixHDXPicon(Renderer):
 					pngname = self.defaultPicon
 				pngkey = (pngname, getmtime(pngname), getsize(pngname)) if pngname and exists(pngname) else pngname
 				if self.pngname != pngkey:
+					pixmap = None
 					if config.plugins.MyMetrixLiteOther.piconresize_experimental.value:
 						try:
 							ImageFile.LOAD_TRUNCATED_IMAGES = True
@@ -79,11 +82,15 @@ class MetrixHDXPicon(Renderer):
 							im = im.resize((int(imw * sf), int(imh * sf)), Image.Resampling.LANCZOS)
 							ims = ImageEnhance.Sharpness(im)
 							im = ims.enhance(float(config.plugins.MyMetrixLiteOther.piconsharpness_experimental.value))
-							tempfile = "/tmp/picon.png"
-							im.save(tempfile)
-							self.instance.setPixmapFromFile(tempfile)
-						else:
-							self.instance.setPixmapFromFile(pngname)
+							try:
+								with NamedTemporaryFile(dir="/tmp", suffix=".png") as piconFile:
+									im.save(piconFile, "PNG")
+									piconFile.flush()
+									pixmap = LoadPixmap(piconFile.name, desktop=getDesktop(0), cached=False)
+							except OSError as err:
+								print(f"[MetrixHDXPicon] Cannot create scaled picon, using original ({err}).")
+					if pixmap:
+						self.instance.setPixmap(pixmap)
 					else:
 						self.instance.setPixmapFromFile(pngname)
 					self.instance.setScale(1)
