@@ -287,23 +287,15 @@ class ActivateSkinSettings:
 			infobarSkinSearchAndReplace.append(['<panel name="CHANNELNAME" />', channelNameXML])
 
 			# SecondInfoBar
-			skin_lines = appendSkinFile(SKIN_SECOND_INFOBAR_SOURCE, infobarSkinSearchAndReplace)
-
-			xFile = open(SKIN_SECOND_INFOBAR_TARGET_TMP, "w")
-			for xx in skin_lines:
-				xFile.writelines(xx)
-			xFile.close()
+			with open(SKIN_SECOND_INFOBAR_TARGET_TMP, "w") as fd:
+				fd.write(appendSkinFile(SKIN_SECOND_INFOBAR_SOURCE, infobarSkinSearchAndReplace))
 
 			# InfoBar
 			if config.plugins.MyMetrixLiteOther.showExtendedinfo.getValue() is True:
 				infobarSkinSearchAndReplace.append(['<!--panel name="INFOBAREXTENDEDINFO" /-->', '<panel name="INFOBAREXTENDEDINFO" />'])
 
-			skin_lines = appendSkinFile(SKIN_INFOBAR_SOURCE, infobarSkinSearchAndReplace)
-
-			xFile = open(SKIN_INFOBAR_TARGET_TMP, "w")
-			for xx in skin_lines:
-				xFile.writelines(xx)
-			xFile.close()
+			with open(SKIN_INFOBAR_TARGET_TMP, "w") as fd:
+				fd.write(appendSkinFile(SKIN_INFOBAR_SOURCE, infobarSkinSearchAndReplace))
 
 			################
 			# ChannelSelection
@@ -316,12 +308,8 @@ class ActivateSkinSettings:
 				primetime = "P"
 			channelSelectionSkinSearchAndReplace.append(['<panel name="CHANNELSELECTION-1" />', f'<panel name="{config.plugins.MyMetrixLiteOther.channelSelectionStyle.getValue()}{primetime}" />'])
 
-			skin_lines = appendSkinFile(SKIN_CHANNEL_SELECTION_SOURCE, channelSelectionSkinSearchAndReplace)
-
-			xFile = open(SKIN_CHANNEL_SELECTION_TARGET_TMP, "w")
-			for xx in skin_lines:
-				xFile.writelines(xx)
-			xFile.close()
+			with open(SKIN_CHANNEL_SELECTION_TARGET_TMP, "w") as fd:
+				fd.write(appendSkinFile(SKIN_CHANNEL_SELECTION_SOURCE, channelSelectionSkinSearchAndReplace))
 
 			################
 			# MoviePlayer
@@ -381,12 +369,8 @@ class ActivateSkinSettings:
 				moviePlayerSkinSearchAndReplace.append(['<panel name="MovieSelection_left"/>', '<panel name="MovieSelection_right"/>'])
 				moviePlayerSkinSearchAndReplace.append(['<panel name="MovieSelectionAdvanced" />', '<panel name="MovieSelectionClassicLeft" />'])
 
-			skin_lines = appendSkinFile(SKIN_MOVIEPLAYER_SOURCE, moviePlayerSkinSearchAndReplace)
-
-			xFile = open(SKIN_MOVIEPLAYER_TARGET_TMP, "w")
-			for xx in skin_lines:
-				xFile.writelines(xx)
-			xFile.close()
+			with open(SKIN_MOVIEPLAYER_TARGET_TMP, "w") as fd:
+				fd.write(appendSkinFile(SKIN_MOVIEPLAYER_SOURCE, moviePlayerSkinSearchAndReplace))
 
 			################
 			# EMC
@@ -583,12 +567,8 @@ class ActivateSkinSettings:
 				EMCSkinSearchAndReplace.append(['movetype=none,startdelay=600,steptime=60', f'movetype=running,startdelay={delay},steptime={speed}'])
 				# EMCSkinSearchAndReplace.append(['direction=none,startDelay=600,stepDelay=60', f'direction=top,startdelay={delay},steptime={speed}'])
 
-			skin_lines = appendSkinFile(SKIN_EMC_SOURCE, EMCSkinSearchAndReplace)
-
-			xFile = open(SKIN_EMC_TARGET_TMP, "w")
-			for xx in skin_lines:
-				xFile.writelines(xx)
-			xFile.close()
+			with open(SKIN_EMC_TARGET_TMP, "w") as fd:
+				fd.write(appendSkinFile(SKIN_EMC_SOURCE, EMCSkinSearchAndReplace))
 
 			################
 			# Design
@@ -784,14 +764,11 @@ class ActivateSkinSettings:
 			if not config.plugins.MyMetrixLiteOther.SkinDesignMenuButtons.value:
 				DESIGNSkinSearchAndReplace.append(['<panel name="MenuButtons_template"/>', '<!--panel name="MenuButtons_template"/-->'])
 
-			skin_lines = appendSkinFile(SKIN_DESIGN_SOURCE, DESIGNSkinSearchAndReplace)
-
-			xFile = open(SKIN_DESIGN_TARGET_TMP, "w")
-			for xx in skin_lines:
-				if '<eLabel name="underline"' in xx:
-					xx = sub(r'(name="underline" +position=" *)(\d+)( *, *)(\d+)(" +size=" *)(\d+)( *, *)(\d+)', self.linereplacer, xx)
-				xFile.writelines(xx)
-			xFile.close()
+			with open(SKIN_DESIGN_TARGET_TMP, "w") as fd:
+				for line in appendSkinFile(SKIN_DESIGN_SOURCE, DESIGNSkinSearchAndReplace).splitlines(keepends=True):
+					if '<eLabel name="underline"' in line:
+						line = sub(r'(name="underline" +position=" *)(\d+)( *, *)(\d+)(" +size=" *)(\d+)( *, *)(\d+)', self.linereplacer, line)
+					fd.write(line)
 
 			################
 			# Skin
@@ -1173,13 +1150,10 @@ class ActivateSkinSettings:
 			rootContent = f"<skin>\n<include filename=\"{SKIN_TARGET}\" />\n</skin>\n"
 
 			# make skin file
-			skin_lines = appendSkinFile(SKIN_SOURCE, skinSearchAndReplace)
-
 			# skin_base.MySkin.xml.tmp: Zwischendatei mit Search&Replace-Ergebnis,
 			# wird später durch optionEHD in skin_base.MySkin.xml (SKIN_TARGET) überführt.
 			with open(SKIN_TARGET_TMP, "w") as fd:
-				for xx in skin_lines:
-					fd.writelines(xx)
+				fd.write(appendSkinFile(SKIN_SOURCE, skinSearchAndReplace))
 
 			ROOT_SKIN_SOURCE = "/usr/share/enigma2/MetrixHD/skin.xml"
 			ROOT_SKIN_TARGET = "/usr/share/enigma2/MetrixHD/skin.MySkin.xml"  # This is only for compat
@@ -1677,7 +1651,7 @@ class ActivateSkinSettings:
 			return ''.join(ret)
 		i = 0
 		for x in ret:
-			if match(r'[0-9]\d{%d,}' % (len(x) - 1), x):
+			if x.isdigit():
 				if ret[0].startswith('size="') and (self.xpos or self.ypos):
 					x = int(round_half_up(int(x) * self.picon_zoom, self.round_par))
 				else:

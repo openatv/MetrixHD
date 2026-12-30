@@ -680,22 +680,16 @@ def getTunerPositionList():
 
 def appendSkinFile(appendFileName, skinPartSearchAndReplace):
 	"""
-	add skin file to main skin content
+	Read a skin file, apply all replacements and return the result as one string.
 
 	appendFileName:
-		xml skin-part to add
+		XML skin part to read.
 
 	skinPartSearchAndReplace:
-		(optional) a list of search and replace arrays. first element, search, second for replace
+		List of [search, replace] pairs. They are applied in order.
 	"""
-	rsSkinLines = []
-
 	with open(appendFileName) as fd:
-		file_lines = fd.readlines()
-
-	for skinLine in file_lines:
-		for item in skinPartSearchAndReplace:
-			skinLine = skinLine.replace(item[0], item[1])
-		rsSkinLines.append(skinLine)
-
-	return rsSkinLines
+		skin = fd.read()
+	for search, replace in skinPartSearchAndReplace:
+		skin = skin.replace(search, replace)
+	return skin
