@@ -1867,19 +1867,19 @@ class ActivateSkinSettings:
 			fontSize = "40"
 
 		if showChannelNumber and showChannelName:
-			channelRenderer = "ServiceNumberAndName"
+			channelFormat = "%n %N"
 		elif showChannelNumber:
-			channelRenderer = "ServiceNumber"
+			channelFormat = "Number"
 		elif showChannelName:
-			channelRenderer = "ServiceName"
+			channelFormat = "%N"
 		else:
-			channelRenderer = None
+			channelFormat = None
 
-		if channelRenderer is not None:
+		if channelFormat is not None:
 			return '''<widget font="global_large;''' + fontSize + '''" backgroundColor="text-background" foregroundColor="background-text" noWrap="1" position="''' \
 				+ widgetPosition \
 				+ '''" render="Label" size="1252,105" source="session.CurrentService" transparent="1" valign="bottom" zPosition="-30">
-				<convert type="MetrixHDExtServiceInfo">''' + channelRenderer + '''</convert>
+				<convert type="ServiceName2">''' + channelFormat + '''</convert>
 			</widget>'''
 
 		return ""
