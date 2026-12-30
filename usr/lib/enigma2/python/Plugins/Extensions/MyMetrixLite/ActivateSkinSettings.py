@@ -22,22 +22,18 @@ from __future__ import division
 
 from datetime import datetime
 from math import floor, sqrt
-from os import remove, statvfs, listdir, mkdir, unlink, symlink, rename
-from os.path import exists, getsize, isdir, isfile, islink, join as pathjoin, realpath
-from re import sub, match, findall
-from shutil import move, copy, rmtree
+from os import listdir, mkdir, remove, rename, statvfs, symlink, unlink
+from os.path import exists, getsize, isdir, isfile, islink, join, realpath
+from re import findall, match, sub
+from shutil import copy, move, rmtree
 from time import time
-
-from PIL import Image, ImageFont, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 from Components.config import config, configfile
 from Components.NimManager import nimmanager
 
-from enigma import getDesktop
-from Components.SystemInfo import BoxInfo
-from skin import colors, reloadWindowStyles, parseColor, parameters
-
-from . import _, initColorsConfig, initWeatherConfig, initOtherConfig, initFontsConfig, appendSkinFile
+from . import _, appendSkinFile
+from .SkinConfig import initConfigs
 
 
 #############################################################
@@ -81,7 +77,7 @@ class ActivateSkinSettings:
 #				print('MetrixHD is not the primary skin or runs with default settings. No restore action needed!')
 #				return 0
 			from Components.PluginComponent import plugins  # need for fast restore in skin.py
-		self.initConfigs()
+		initConfigs()
 		self.CheckSettings()
 		if self.ErrorCode is None:
 			if self.silent:
@@ -90,12 +86,6 @@ class ActivateSkinSettings:
 				self.ErrorCode = 'unknown', _('Error, unknown Result!')
 		print("WriteSkin:", self.ErrorCode)
 		return self.ErrorCode
-
-	def initConfigs(self):
-		initOtherConfig()
-		initColorsConfig()
-		initWeatherConfig()
-		initFontsConfig()
 
 	def getEHDSettings(self, onlyCheck=False):
 		EHDtested = True
@@ -183,6 +173,12 @@ class ActivateSkinSettings:
 			SKIN_DESIGN_TARGET = ROOTPATH + "skin_design.mySkin.xml"
 			SKIN_DESIGN_TARGET_TMP = SKIN_DESIGN_TARGET + ".tmp"
 
+			# Screens with fixed values for each resolution. skin_base.xml always includes the HD file.
+			SKIN_RESOLUTION_HD_SOURCE = ROOTPATH + "skin_resolution_HD.xml"
+			SKIN_RESOLUTION_SOURCE = ROOTPATH + f"skin_resolution_{self.EHDres}.xml"
+			SKIN_RESOLUTION_TARGET = ROOTPATH + "skin_resolution.mySkin.xml"
+			SKIN_RESOLUTION_TARGET_TMP = SKIN_RESOLUTION_TARGET + ".tmp"
+
 			skinfiles = [(SKIN_SOURCE, SKIN_TARGET, SKIN_TARGET_TMP),
 						(SKIN_TEMPLATES_SOURCE, SKIN_TEMPLATES_TARGET, SKIN_TEMPLATES_TARGET_TMP),
 						(SKIN_INFOBAR_SOURCE, SKIN_INFOBAR_TARGET, SKIN_INFOBAR_TARGET_TMP),
@@ -195,7 +191,8 @@ class ActivateSkinSettings:
 						(SKIN_OPENATV_SOURCE, SKIN_OPENATV_TARGET, SKIN_OPENATV_TARGET_TMP),
 						(SKIN_PLUGINS_SOURCE, SKIN_PLUGINS_TARGET, SKIN_PLUGINS_TARGET_TMP),
 						(SKIN_UNCHECKED_SOURCE, SKIN_UNCHECKED_TARGET, SKIN_UNCHECKED_TARGET_TMP),
-						(SKIN_DESIGN_SOURCE, SKIN_DESIGN_TARGET, SKIN_DESIGN_TARGET_TMP)]
+						(SKIN_DESIGN_SOURCE, SKIN_DESIGN_TARGET, SKIN_DESIGN_TARGET_TMP),
+						(SKIN_RESOLUTION_SOURCE, SKIN_RESOLUTION_TARGET, SKIN_RESOLUTION_TARGET_TMP)]
 			buttons = [
 						('info.png', _('INFO')),
 						('key_audio.png', _('AUDIO')),
@@ -292,23 +289,15 @@ class ActivateSkinSettings:
 			infobarSkinSearchAndReplace.append(['<panel name="CHANNELNAME" />', channelNameXML])
 
 			# SecondInfoBar
-			skin_lines = appendSkinFile(SKIN_SECOND_INFOBAR_SOURCE, infobarSkinSearchAndReplace)
-
-			xFile = open(SKIN_SECOND_INFOBAR_TARGET_TMP, "w")
-			for xx in skin_lines:
-				xFile.writelines(xx)
-			xFile.close()
+			with open(SKIN_SECOND_INFOBAR_TARGET_TMP, "w") as fd:
+				fd.write(appendSkinFile(SKIN_SECOND_INFOBAR_SOURCE, infobarSkinSearchAndReplace))
 
 			# InfoBar
 			if config.plugins.MyMetrixLiteOther.showExtendedinfo.getValue() is True:
 				infobarSkinSearchAndReplace.append(['<!--panel name="INFOBAREXTENDEDINFO" /-->', '<panel name="INFOBAREXTENDEDINFO" />'])
 
-			skin_lines = appendSkinFile(SKIN_INFOBAR_SOURCE, infobarSkinSearchAndReplace)
-
-			xFile = open(SKIN_INFOBAR_TARGET_TMP, "w")
-			for xx in skin_lines:
-				xFile.writelines(xx)
-			xFile.close()
+			with open(SKIN_INFOBAR_TARGET_TMP, "w") as fd:
+				fd.write(appendSkinFile(SKIN_INFOBAR_SOURCE, infobarSkinSearchAndReplace))
 
 			################
 			# ChannelSelection
@@ -321,18 +310,21 @@ class ActivateSkinSettings:
 				primetime = "P"
 			channelSelectionSkinSearchAndReplace.append(['<panel name="CHANNELSELECTION-1" />', f'<panel name="{config.plugins.MyMetrixLiteOther.channelSelectionStyle.getValue()}{primetime}" />'])
 
-			skin_lines = appendSkinFile(SKIN_CHANNEL_SELECTION_SOURCE, channelSelectionSkinSearchAndReplace)
-
-			xFile = open(SKIN_CHANNEL_SELECTION_TARGET_TMP, "w")
-			for xx in skin_lines:
-				xFile.writelines(xx)
-			xFile.close()
+			with open(SKIN_CHANNEL_SELECTION_TARGET_TMP, "w") as fd:
+				fd.write(appendSkinFile(SKIN_CHANNEL_SELECTION_SOURCE, channelSelectionSkinSearchAndReplace))
 
 			################
 			# MoviePlayer
 			################
 
 			moviePlayerSkinSearchAndReplace = []
+			amlShade = config.plugins.MyMetrixLiteOther.amlBackdropShade.value
+			moviePlayerSkinSearchAndReplace.append(['name="AMLBackdropShade" backgroundColor="#66000000,#66000000,horizontal,on"', f'name="AMLBackdropShade" backgroundColor="#{amlShade}000000,#{amlShade}000000,horizontal,on"'])
+			if config.plugins.MyMetrixLiteOther.amlDetailStyle.value == "split":
+				moviePlayerSkinSearchAndReplace.append(['<panel name="AMLDetailsCinema" />', '<panel name="AMLDetailsSplit" />'])
+			if not config.plugins.MyMetrixLiteOther.amlPlayerArtwork.value:
+				moviePlayerSkinSearchAndReplace.append(['<panel name="AMLPlayerArtwork" />', ''])
+				moviePlayerSkinSearchAndReplace.append(['<panel name="AMLNativePlayerArtwork" />', ''])
 
 			if config.plugins.MyMetrixLiteOther.showSTBinfoMoviePlayer.getValue() is True:
 				if config.plugins.MyMetrixLiteOther.InfoBarMoviePlayerDesign.getValue() == "1":
@@ -377,13 +369,10 @@ class ActivateSkinSettings:
 
 			if config.plugins.MyMetrixLiteOther.movielistStyle.value == 'right':
 				moviePlayerSkinSearchAndReplace.append(['<panel name="MovieSelection_left"/>', '<panel name="MovieSelection_right"/>'])
+				moviePlayerSkinSearchAndReplace.append(['<panel name="MovieSelectionAdvanced" />', '<panel name="MovieSelectionClassicLeft" />'])
 
-			skin_lines = appendSkinFile(SKIN_MOVIEPLAYER_SOURCE, moviePlayerSkinSearchAndReplace)
-
-			xFile = open(SKIN_MOVIEPLAYER_TARGET_TMP, "w")
-			for xx in skin_lines:
-				xFile.writelines(xx)
-			xFile.close()
+			with open(SKIN_MOVIEPLAYER_TARGET_TMP, "w") as fd:
+				fd.write(appendSkinFile(SKIN_MOVIEPLAYER_SOURCE, moviePlayerSkinSearchAndReplace))
 
 			################
 			# EMC
@@ -580,12 +569,8 @@ class ActivateSkinSettings:
 				EMCSkinSearchAndReplace.append(['movetype=none,startdelay=600,steptime=60', f'movetype=running,startdelay={delay},steptime={speed}'])
 				# EMCSkinSearchAndReplace.append(['direction=none,startDelay=600,stepDelay=60', f'direction=top,startdelay={delay},steptime={speed}'])
 
-			skin_lines = appendSkinFile(SKIN_EMC_SOURCE, EMCSkinSearchAndReplace)
-
-			xFile = open(SKIN_EMC_TARGET_TMP, "w")
-			for xx in skin_lines:
-				xFile.writelines(xx)
-			xFile.close()
+			with open(SKIN_EMC_TARGET_TMP, "w") as fd:
+				fd.write(appendSkinFile(SKIN_EMC_SOURCE, EMCSkinSearchAndReplace))
 
 			################
 			# Design
@@ -781,14 +766,11 @@ class ActivateSkinSettings:
 			if not config.plugins.MyMetrixLiteOther.SkinDesignMenuButtons.value:
 				DESIGNSkinSearchAndReplace.append(['<panel name="MenuButtons_template"/>', '<!--panel name="MenuButtons_template"/-->'])
 
-			skin_lines = appendSkinFile(SKIN_DESIGN_SOURCE, DESIGNSkinSearchAndReplace)
-
-			xFile = open(SKIN_DESIGN_TARGET_TMP, "w")
-			for xx in skin_lines:
-				if '<eLabel name="underline"' in xx:
-					xx = sub(r'(name="underline" +position=" *)(\d+)( *, *)(\d+)(" +size=" *)(\d+)( *, *)(\d+)', self.linereplacer, xx)
-				xFile.writelines(xx)
-			xFile.close()
+			with open(SKIN_DESIGN_TARGET_TMP, "w") as fd:
+				for line in appendSkinFile(SKIN_DESIGN_SOURCE, DESIGNSkinSearchAndReplace).splitlines(keepends=True):
+					if '<eLabel name="underline"' in line:
+						line = sub(r'(name="underline" +position=" *)(\d+)( *, *)(\d+)(" +size=" *)(\d+)( *, *)(\d+)', self.linereplacer, line)
+					fd.write(line)
 
 			################
 			# Skin
@@ -1161,6 +1143,7 @@ class ActivateSkinSettings:
 			skinSearchAndReplace.append([SKIN_UNCHECKED_SOURCE, SKIN_UNCHECKED_TARGET])
 			skinSearchAndReplace.append([SKIN_TEMPLATES_SOURCE, SKIN_TEMPLATES_TARGET])
 			skinSearchAndReplace.append([SKIN_DESIGN_SOURCE, SKIN_DESIGN_TARGET])
+			skinSearchAndReplace.append([SKIN_RESOLUTION_HD_SOURCE, SKIN_RESOLUTION_TARGET])
 
 			# rootContent: skin.xml und skin.MySkin.xml werden zu dünnen Include-Stubs.
 			# Enigma2 verarbeitet den <include>-Tag in loadSingleSkinData (skin.py) und lädt
@@ -1170,13 +1153,10 @@ class ActivateSkinSettings:
 			rootContent = f"<skin>\n<include filename=\"{SKIN_TARGET}\" />\n</skin>\n"
 
 			# make skin file
-			skin_lines = appendSkinFile(SKIN_SOURCE, skinSearchAndReplace)
-
 			# skin_base.MySkin.xml.tmp: Zwischendatei mit Search&Replace-Ergebnis,
 			# wird später durch optionEHD in skin_base.MySkin.xml (SKIN_TARGET) überführt.
 			with open(SKIN_TARGET_TMP, "w") as fd:
-				for xx in skin_lines:
-					fd.writelines(xx)
+				fd.write(appendSkinFile(SKIN_SOURCE, skinSearchAndReplace))
 
 			ROOT_SKIN_SOURCE = "/usr/share/enigma2/MetrixHD/skin.xml"
 			ROOT_SKIN_TARGET = "/usr/share/enigma2/MetrixHD/skin.MySkin.xml"  # This is only for compat
@@ -1213,7 +1193,7 @@ class ActivateSkinSettings:
 				enabled = False
 				partname = partpath = ''
 				for file in listdir(skinpartdir + skinpart):
-					filepath = pathjoin(skinpartdir + skinpart, file)
+					filepath = join(skinpartdir + skinpart, file)
 					if not isfile(filepath):
 						continue
 					if file == skinpart + '.xml':
@@ -1264,6 +1244,8 @@ class ActivateSkinSettings:
 				self.EHDtxt = 'Standard HD'
 				skinline_error = self.skinline_error
 				self.skinline_error = False
+				# Use the HD values, not the ones of the failed resolution.
+				skinfiles = [(SKIN_RESOLUTION_HD_SOURCE, x[1], x[2]) if x[0] == SKIN_RESOLUTION_SOURCE else x for x in skinfiles]
 				for file in skinfiles:
 					if exists(file[2]):
 						self.optionEHD(file[2], file[1])
@@ -1514,12 +1496,12 @@ class ActivateSkinSettings:
 		if not isdir(dpath):
 			return
 		for x in listdir(dpath):
-			dest = pathjoin(dpath, x)
+			dest = join(dpath, x)
 			if islink(dest):
 				unlink(dest)
 		for x in listdir(dpath):
-			src = pathjoin(dpath, x)
-			dest = pathjoin(dpath, x[1:-3])
+			src = join(dpath, x)
+			dest = join(dpath, x[1:-3])
 			if x.startswith('.') and x.endswith('_hd') and not exists(dest):
 				rename(src, dest)
 
@@ -1529,9 +1511,9 @@ class ActivateSkinSettings:
 		for x in listdir(spath):
 			if x == "Plugins":  # folder is current placeholder for unused icons
 				continue
-			src = pathjoin(spath, x)
-			dest = pathjoin(dpath, x)
-			hd = pathjoin(dpath, '.' + x + '_hd')
+			src = join(spath, x)
+			dest = join(dpath, x)
+			hd = join(dpath, '.' + x + '_hd')
 			#if target == 'FHD' and x == 'emc' and int(config.plugins.MyMetrixLiteOther.showEMCSelectionRows.value) > 3:  # TODO What's this ?
 			#	continue
 			if exists(dest) and not exists(hd):
@@ -1674,7 +1656,7 @@ class ActivateSkinSettings:
 			return ''.join(ret)
 		i = 0
 		for x in ret:
-			if match(r'[0-9]\d{%d,}' % (len(x) - 1), x):
+			if x.isdigit():
 				if ret[0].startswith('size="') and (self.xpos or self.ypos):
 					x = int(round_half_up(int(x) * self.picon_zoom, self.round_par))
 				else:
@@ -1864,24 +1846,19 @@ class ActivateSkinSettings:
 			fontSize = "40"
 
 		if showChannelNumber and showChannelName:
-			channelRenderer = "ServiceNumberAndName"
+			channelFormat = "%n %N"
 		elif showChannelNumber:
-			channelRenderer = "ServiceNumber"
+			channelFormat = "Number"
 		elif showChannelName:
-			channelRenderer = "ServiceName"
+			channelFormat = "%N"
 		else:
-			channelRenderer = None
+			channelFormat = None
 
-		if channelRenderer is not None:
+		if channelFormat is not None:
 			return '''<widget font="global_large;''' + fontSize + '''" backgroundColor="text-background" foregroundColor="background-text" noWrap="1" position="''' \
 				+ widgetPosition \
 				+ '''" render="Label" size="1252,105" source="session.CurrentService" transparent="1" valign="bottom" zPosition="-30">
-				<convert type="MetrixHDExtServiceInfo">''' + channelRenderer + '''</convert>
+				<convert type="ServiceName2">''' + channelFormat + '''</convert>
 			</widget>'''
 
 		return ""
-
-
-# applySkinSettings taken from OverlayHD
-def applySkinSettings(fullInit=False):
-	ActivateSkinSettings().initConfigs()

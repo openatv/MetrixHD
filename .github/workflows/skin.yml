@@ -1,0 +1,64 @@
+name: Check skin
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check skin files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get the core converters, renderers and images
+        uses: actions/checkout@v4
+        with:
+          repository: openatv/enigma2
+          path: .check/enigma2
+          sparse-checkout: |
+            data
+            lib/python/Components
+
+      - name: Get the default skin images
+        uses: actions/checkout@v4
+        with:
+          repository: openatv/oe-alliance-e2-skindefault
+          path: .check/skindefault
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
+      - name: Check Python syntax
+        run: python -m compileall -q usr
+
+      - name: Check skin
+        run: python tools/check_skin.py --enigma2 .check/enigma2 --skindefault .check/skindefault
+
+  load:
+    name: Load skin ${{ matrix.resolution }}
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container: ghcr.io/openatv/enigma2-testenv/enigma2-testenv:latest
+    strategy:
+      fail-fast: false
+      matrix:
+        resolution: [HD, FHD, WQHD]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create the skin and open the screens
+        run: bash tools/skintest/run.sh ${{ matrix.resolution }} skintest.log
+
+      - name: Upload the Enigma2 log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: enigma2-log-${{ matrix.resolution }}
+          path: skintest.log

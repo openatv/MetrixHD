@@ -33,7 +33,7 @@
 		</screen>
 
 		<screen name="T_Img_Logo">
-			<widget name="Image" position="890,170" size="256,256" font="MetrixLogos;250" noWrap="1" transparent="1" foregroundColor="logo-color" valign="center" halign="center" />
+			<widget name="Image" position="890,170" conditional="Image" size="256,256" font="MetrixLogos;250" noWrap="1" transparent="1" foregroundColor="logo-color" valign="center" halign="center" />
 		</screen>
 
 		<screen name="T_Img_Logo_305">
@@ -58,25 +58,25 @@
 
 		<!--/* NEW-Source-BUTTONS /> -->
 		<screen name="T_Col_B_R">
-			<widget source="key_red" render="Pixmap" pixmap="buttons/key_red.png" position="35,635" size="30,40" alphatest="blend" objectTypes="key_red,StaticText" transparent="1">
+			<widget source="key_red" render="Rectangle" position="59,635" size="6,40" backgroundColor="#00e61700" objectTypes="key_red,StaticText">
 				<convert type="ConditionalShowHide" />
 			</widget>
 			<widget source="key_red" render="Label" position="70,638" size="170,30" noWrap="1" zPosition="+1" valign="center" font="global_button;20" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" objectTypes="key_red,StaticText" transparent="1" />
 		</screen>
 		<screen name="T_Col_B_G">
-			<widget source="key_green" render="Pixmap" pixmap="buttons/key_green.png" position="218,635" size="30,40" alphatest="blend" objectTypes="key_green,StaticText" transparent="1">
+			<widget source="key_green" render="Rectangle" position="242,635" size="6,40" backgroundColor="#0061e500" objectTypes="key_green,StaticText">
 				<convert type="ConditionalShowHide" />
 			</widget>
 			<widget source="key_green" render="Label" position="253,638" size="170,30" noWrap="1" zPosition="+1" valign="center" font="global_button;20" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" objectTypes="key_green,StaticText" transparent="1" />
 		</screen>
 		<screen name="T_Col_B_Y">
-			<widget source="key_yellow" render="Pixmap" pixmap="buttons/key_yellow.png" position="401,635" size="30,40" alphatest="blend" objectTypes="key_yellow,StaticText" transparent="1">
+			<widget source="key_yellow" render="Rectangle" position="425,635" size="6,40" backgroundColor="#00e5dd00" objectTypes="key_yellow,StaticText">
 				<convert type="ConditionalShowHide" />
 			</widget>
 			<widget source="key_yellow" render="Label" position="436,638" size="170,30" noWrap="1" zPosition="+1" valign="center" font="global_button;20" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" objectTypes="key_yellow,StaticText" transparent="1" />
 		</screen>
 		<screen name="T_Col_B_B">
-			<widget source="key_blue" render="Pixmap" pixmap="buttons/key_blue.png" position="584,635" size="30,40" alphatest="blend" objectTypes="key_blue,StaticText" transparent="1">
+			<widget source="key_blue" render="Rectangle" position="608,635" size="6,40" backgroundColor="#000081e5" objectTypes="key_blue,StaticText">
 				<convert type="ConditionalShowHide" />
 			</widget>
 			<widget source="key_blue" render="Label" position="619,638" size="170,30" noWrap="1" zPosition="+1" valign="center" font="global_button;20" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" objectTypes="key_blue,StaticText" transparent="1" />
@@ -88,43 +88,31 @@
 			<panel name="T_Col_B_B" />
 		</screen>
 		<!--/* NEW-Automatic-BUTTONS /> -->
-		<screen name="ScreenTemplateButtonRed_template1">
+		<screen name="T_Col_B_Auto">
 			<ePixmap pixmap="buttons/key_red.png" position="35,635" size="30,40" alphatest="blend" objectTypes="key_red,Button,Label" transparent="1" />
 			<widget source="key_red" render="Pixmap" pixmap="buttons/key_red.png" position="35,635" size="30,40" alphatest="blend" objectTypes="key_red,StaticText" transparent="1">
 				<convert type="ConditionalShowHide" />
 			</widget>
 			<widget name="key_red" position="70,638" size="170,30" noWrap="1" zPosition="+1" valign="center" font="global_button;20" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" objectTypes="key_red,Button,Label" transparent="1" />
 			<widget source="key_red" render="Label" position="70,638" size="170,30" noWrap="1" zPosition="+1" valign="center" font="global_button;20" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" objectTypes="key_red,StaticText" transparent="1" />
-		</screen>
-		<screen name="ScreenTemplateButtonGreen_template1">
 			<ePixmap pixmap="buttons/key_green.png" position="218,635" size="30,40" alphatest="blend" objectTypes="key_green,Button,Label" transparent="1" />
 			<widget source="key_green" render="Pixmap" pixmap="buttons/key_green.png" position="218,635" size="30,40" alphatest="blend" objectTypes="key_green,StaticText" transparent="1">
 				<convert type="ConditionalShowHide" />
 			</widget>
 			<widget name="key_green" position="253,638" size="170,30" noWrap="1" zPosition="+1" valign="center" font="global_button;20" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" objectTypes="key_green,Button,Label" transparent="1" />
 			<widget source="key_green" render="Label" position="253,638" size="170,30" noWrap="1" zPosition="+1" valign="center" font="global_button;20" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" objectTypes="key_green,StaticText" transparent="1" />
-		</screen>
-		<screen name="ScreenTemplateButtonYellow_template1">
 			<ePixmap pixmap="buttons/key_yellow.png" position="401,635" size="30,40" alphatest="blend" objectTypes="key_yellow,Button,Label" transparent="1" />
 			<widget source="key_yellow" render="Pixmap" pixmap="buttons/key_yellow.png" position="401,635" size="30,40" alphatest="blend" objectTypes="key_yellow,StaticText" transparent="1">
 				<convert type="ConditionalShowHide" />
 			</widget>
 			<widget name="key_yellow" position="436,638" size="170,30" noWrap="1" zPosition="+1" valign="center" font="global_button;20" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" objectTypes="key_yellow,Button,Label" transparent="1" />
 			<widget source="key_yellow" render="Label" position="436,638" size="170,30" noWrap="1" zPosition="+1" valign="center" font="global_button;20" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" objectTypes="key_yellow,StaticText" transparent="1" />
-		</screen>
-		<screen name="ScreenTemplateButtonBlue_template1">
 			<ePixmap pixmap="buttons/key_blue.png" position="584,635" size="30,40" alphatest="blend" objectTypes="key_blue,Button,Label" transparent="1" />
 			<widget source="key_blue" render="Pixmap" pixmap="buttons/key_blue.png" position="584,635" size="30,40" alphatest="blend" objectTypes="key_blue,StaticText" transparent="1">
 				<convert type="ConditionalShowHide" />
 			</widget>
 			<widget name="key_blue" position="619,638" size="170,30" noWrap="1" zPosition="+1" valign="center" font="global_button;20" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" objectTypes="key_blue,Button,Label" transparent="1" />
 			<widget source="key_blue" render="Label" position="619,638" size="170,30" noWrap="1" zPosition="+1" valign="center" font="global_button;20" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" objectTypes="key_blue,StaticText" transparent="1" />
-		</screen>
-		<screen name="ScreenTemplateAllColorButtons_template1">
-			<panel name="ScreenTemplateButtonRed_template1" />
-			<panel name="ScreenTemplateButtonGreen_template1" />
-			<panel name="ScreenTemplateButtonYellow_template1" />
-			<panel name="ScreenTemplateButtonBlue_template1" />
 		</screen>
 		<screen name="rgyb-buttons_template1">
 			<ePixmap pixmap="buttons/key_red.png" position="35,635" size="30,40" alphatest="blend" />
@@ -275,7 +263,7 @@
 		<screen name="MOVIENAME">
 			<!--/* MOVIE NAME -->
 			<widget font="global_large;80" backgroundColor="text-background" foregroundColor="background-text" noWrap="1" position="30,465" render="Label" size="1252,105" source="session.CurrentService" transparent="1" valign="bottom" zPosition="-30">
-				<convert type="MetrixHDExtServiceInfo">ServiceNumberAndName</convert>
+				<convert type="ServiceName2">%N</convert>
 			</widget>
 			<!-- MOVIE NAME */-->
 		</screen>
@@ -304,7 +292,7 @@
 		<screen name="CHANNELNAME">
 			<!--/* CHANNEL NAME -->
 			<widget font="global_large;80" backgroundColor="text-background" foregroundColor="background-text" noWrap="1" position="30,455" render="Label" size="1252,105" source="session.CurrentService" transparent="1" valign="bottom" zPosition="-30">
-				<convert type="MetrixHDExtServiceInfo">ServiceNumberAndName</convert>
+				<convert type="ServiceName2">%n %N</convert>
 			</widget>
 			<!-- CHANNEL NAME */-->
 		</screen>
@@ -440,7 +428,6 @@
 			<!-- TUNERTYPE */-->
 			<!-- /* SERVICEINFO -->
 			<widget source="session.CurrentService" render="Label" position="120,4" zPosition="1" valign="center" size="350,21" font="global_small;16" backgroundColor="infobarbackground" foregroundColor="layer-a-extendedinfo1" transparent="1" halign="left">
-				<!--convert type="MetrixHDSmartInfo">ExpertInfo</convert-->
 				<convert type="ServiceName2">TpansponderInfo</convert>
 			</widget>
 			<!-- SERVICEINFO */-->
@@ -498,7 +485,6 @@
 			<!-- TUNERTYPE */-->
 			<!-- /* SERVICEINFO -->
 			<widget source="session.CurrentService" render="Label" position="500,65" zPosition="1" valign="center" size="450,21" font="global_small;16" backgroundColor="layer-a-background" foregroundColor="layer-a-extendedinfo1" transparent="1" halign="left">
-				<!--convert type="MetrixHDSmartInfo">ExpertInfo</convert-->
 				<convert type="ServiceName2">TpansponderInfo</convert>
 			</widget>
 			<!-- SERVICEINFO */-->
@@ -1477,46 +1463,6 @@
 			<eLabel backgroundColor="layer-a-background" name="NowBG" position="60,148" size="575,376" zPosition="-1"/>
 			<eLabel backgroundColor="layer-b-background" name="NextBG" position="645,148" size="575,376" zPosition="-1"/>
 		</screen>
-<!-- cf#_#rename -->
-		<screen name="INFOBAREPGWIDGET">
-			<!--/* EPGWidget -->
-			<widget backgroundColor="layer-a-background" foregroundColor="layer-a-accent1" font="epg_event;26" halign="left" noWrap="1" position="70,480" render="Label" size="555,35" source="session.Event_Now" transparent="1" valign="bottom" zPosition="2">
-				<convert type="EventName">Name</convert>
-			</widget>
-			<widget backgroundColor="layer-b-background" foregroundColor="layer-b-accent1" font="epg_event;26" halign="left" noWrap="1" position="655,458" render="Label" size="555,35" source="session.Event_Next" transparent="1" valign="bottom" zPosition="2">
-				<convert type="EventName">Name</convert>
-			</widget>
-			<panel name="RTSB_Infobarepgwidget_description"/>
-			<panel name="INFOBAREPGWIDGET_Layer" />
-			<!-- EPGWidget */-->
-		</screen>
-<!-- cf#_#rename -->
-		<screen name="INFOBAREPGWIDGET#_FHDscreen">
-			<!--/* EPGWidget FHD -->
-			<widget backgroundColor="layer-a-background" foregroundColor="layer-a-accent1" font="epg_event;40" halign="left" noWrap="1" position="105,720" render="Label" size="832,53" source="session.Event_Now" transparent="1" valign="bottom" zPosition="2">
-				<convert type="EventName">Name</convert>
-			</widget>
-			<widget backgroundColor="layer-b-background" foregroundColor="layer-b-accent1" font="epg_event;40" halign="left" noWrap="1" position="982,687" render="Label" size="832,53" source="session.Event_Next" transparent="1" valign="bottom" zPosition="2">
-				<convert type="EventName">Name</convert>
-			</widget>
-			<panel name="RTSB_Infobarepgwidget_description"/>
-			<panel name="INFOBAREPGWIDGET_Layer" />
-			<!-- EPGWidget FHD */-->
-		</screen>
-<!-- cf#_#rename -->
-		<screen name="INFOBAREPGWIDGET#_WQHDscreen">
-			<!--/* EPGWidget FHD -->
-			<widget backgroundColor="layer-a-background" foregroundColor="layer-a-accent1" font="epg_event;53" halign="left" noWrap="1" position="140,960" render="Label" size="1109,71" source="session.Event_Now" transparent="1" valign="bottom" zPosition="2">
-				<convert type="EventName">Name</convert>
-			</widget>
-			<widget backgroundColor="layer-b-background" foregroundColor="layer-b-accent1" font="epg_event;53" halign="left" noWrap="1" position="1309,916" render="Label" size="1109,71" source="session.Event_Next" transparent="1" valign="bottom" zPosition="2">
-				<convert type="EventName">Name</convert>
-			</widget>
-			<panel name="RTSB_Infobarepgwidget_description"/>
-			<panel name="INFOBAREPGWIDGET_Layer" />
-			<!-- EPGWidget FHD */-->
-		</screen>
-<!-- cf#_#start -->
 		<screen name="SCREEN_BACKGROUND_2COLUMN_FOCUSRIGHT_screen_pos0_0_size_1280_720">
 			<eLabel position="51,51" zPosition="-10" size="340,525" backgroundColor="layer-b-background" />
 			<eLabel position="416,51" zPosition="-1" size="810,619" backgroundColor="layer-a-background" />
@@ -1819,7 +1765,7 @@
 			<convert type="EventTime">Progress</convert>
 		</widget>
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="ime-buttons_template1" />
 		<panel name="SKINPART_channelselection-1"/>
 	</screen>
@@ -1828,7 +1774,7 @@
 		<panel name="CHANNELSELECTION-Title-1"/>
 <!-- cf#_#picon -->
 		<widget alphatest="blend" position="907,80" render="MetrixHDXPicon" size="220,132" source="ServiceEvent" transparent="0" zPosition="1">
-			<convert type="MetrixHDRefString">ServicelistRef</convert>
+			<convert type="ServiceName">Reference</convert>
 		</widget>
 		<widget source="ServiceEvent" render="Label" position="820,212" size="395,65" font="epg_event;24" backgroundColor="layer-b-background" foregroundColor="layer-b-foreground" transparent="0" halign="center" valign="center" >
 			<convert type="EventName">Name</convert>
@@ -1847,34 +1793,34 @@
 		</widget>
 		<panel name="template1_2layer" />
 		<panel name="ime-buttons_template1" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="SKINPART_channelselection-2"/>
 	</screen>
 
 	<screen name="CHANNELSELECTION-1">
 		<panel name="CHANNELSELECTION-Event-1"/>
 		<panel name="RTSB_ChannelSelection-1_list_plus_description"/>
-		<widget source="ServiceEvent" render="MetrixHDSingleEpgList" position="825,484" size="385,112" font="epg_info;18" backgroundColor="layer-b-background" foregroundColor="layer-b-accent1" noWrap="1" transparent="0" />
+		<widget source="ServiceEvent" render="SingleEpgList" maxEvents="9" position="825,484" size="385,112" font="epg_info;18" backgroundColor="layer-b-background" foregroundColor="layer-b-accent1" noWrap="1" transparent="0" />
 	</screen>
 	<!-- CHANNELSELECTION 1 FOCUS LEFT NO PICON 5 NEXT EVENTS */ + Primetime-->
 	<screen name="CHANNELSELECTION-1P">
 		<panel name="CHANNELSELECTION-Event-1"/>
 		<panel name="RTSB_ChannelSelection-1P_list_plus_description"/>
-		<widget source="ServiceEvent" render="MetrixHDSingleEpgList" position="825,462" size="385,112" font="epg_info;18" backgroundColor="layer-b-background" foregroundColor="layer-b-accent1" noWrap="1" transparent="0" />
-		<widget source="ServiceEvent" render="MetrixHDPrimeTime" position="825,578" size="385,28" font="epg_info;18" backgroundColor="layer-b-background" foregroundColor="layer-b-foreground" noWrap="1" transparent="0" />
+		<widget source="ServiceEvent" render="SingleEpgList" maxEvents="9" position="825,462" size="385,112" font="epg_info;18" backgroundColor="layer-b-background" foregroundColor="layer-b-accent1" noWrap="1" transparent="0" />
+		<widget source="ServiceEvent" render="PrimeTime" position="825,578" size="385,28" font="epg_info;18" backgroundColor="layer-b-background" foregroundColor="layer-b-foreground" noWrap="1" transparent="0" />
 	</screen>
 	<!-- CHANNELSELECTION 2 FOCUS LEFT PICON 1 NEXT EVENT */ -->
 	<screen name="CHANNELSELECTION-2">
 		<panel name="CHANNELSELECTION-Event-2"/>
 		<panel name="RTSB_ChannelSelection-2_list_plus_description"/>
-		<widget source="ServiceEvent" render="MetrixHDNextEvent" position="825,542" size="385,53" font="epg_info;19" backgroundColor="layer-b-background" foregroundColor="layer-b-accent1" noWrap="1" transparent="0" />
+		<widget source="ServiceEvent" render="NextEvent" position="825,542" size="385,53" font="epg_info;19" backgroundColor="layer-b-background" foregroundColor="layer-b-accent1" noWrap="1" transparent="0" />
 	</screen>
 	<!-- CHANNELSELECTION 2 FOCUS LEFT PICON 1 NEXT EVENT */ + Primetime-->
 	<screen name="CHANNELSELECTION-2P">
 		<panel name="CHANNELSELECTION-Event-2"/>
 		<panel name="RTSB_ChannelSelection-2P_list_plus_description"/>
-		<widget source="ServiceEvent" render="MetrixHDNextEvent" position="825,530" size="385,53" font="epg_info;18" backgroundColor="layer-b-background" foregroundColor="layer-b-accent1" noWrap="1" transparent="0" />
-		<widget source="ServiceEvent" render="MetrixHDPrimeTime" position="825,574" size="385,30" font="epg_info;18" backgroundColor="layer-b-background" foregroundColor="layer-b-foreground" noWrap="1" transparent="0" />
+		<widget source="ServiceEvent" render="NextEvent" position="825,530" size="385,53" font="epg_info;18" backgroundColor="layer-b-background" foregroundColor="layer-b-accent1" noWrap="1" transparent="0" />
+		<widget source="ServiceEvent" render="PrimeTime" position="825,574" size="385,30" font="epg_info;18" backgroundColor="layer-b-background" foregroundColor="layer-b-foreground" noWrap="1" transparent="0" />
 	</screen>
 	<!-- CHANNELSELECTION 3 FOCUS RIGHT 1 BIG PICON 1 NEXT EVENT */ -->
 	<screen name="CHANNELSELECTION-3">
@@ -1882,7 +1828,7 @@
 		<panel name="CHANNELSELECTION-Title-2"/>
 <!-- cf#_#picon -->
 		<widget alphatest="blend" position="112,61" render="MetrixHDXPicon" size="220,132" source="ServiceEvent" transparent="1" zPosition="1">
-			<convert type="MetrixHDRefString">ServicelistRef</convert>
+			<convert type="ServiceName">Reference</convert>
 		</widget>
 		<widget source="ServiceEvent" render="Label" position="60,196" size="322,50" font="epg_event;24" backgroundColor="layer-b-background" foregroundColor="layer-b-foreground" transparent="0" halign="center" valign="bottom" noWrap="1">
 			<convert type="EventName">Name</convert>
@@ -1900,7 +1846,7 @@
 			<convert type="EventTime">Progress</convert>
 		</widget>
 		<panel name="RTSB_ChannelSelection-3_list_plus_description"/>
-		<widget source="ServiceEvent" render="MetrixHDNextEvent" position="60,518" size="322,53" font="epg_info;19" backgroundColor="layer-b-background" foregroundColor="layer-b-accent1" noWrap="1" transparent="0">
+		<widget source="ServiceEvent" render="NextEvent" position="60,518" size="322,53" font="epg_info;19" backgroundColor="layer-b-background" foregroundColor="layer-b-accent1" noWrap="1" transparent="0">
 		</widget>
 		<panel name="SCREEN_BACKGROUND_2COLUMN_FOCUSRIGHT_screen_pos0_0_size_1280_720" />
 		<panel name="ScreenTemplateAllColorButtons_template_right" />
@@ -1927,7 +1873,7 @@
 			<convert type="EventTime">Progress</convert>
 		</widget>
 		<panel name="RTSB_ChannelSelection-4_list_plus_description"/>
-		<widget source="ServiceEvent" render="MetrixHDSingleEpgList" position="60,440" size="322,122" font="epg_info;19" backgroundColor="layer-b-background" foregroundColor="layer-b-accent1" noWrap="1" transparent="0" />
+		<widget source="ServiceEvent" render="SingleEpgList" maxEvents="9" position="60,440" size="322,122" font="epg_info;19" backgroundColor="layer-b-background" foregroundColor="layer-b-accent1" noWrap="1" transparent="0" />
 		<panel name="SCREEN_BACKGROUND_2COLUMN_FOCUSRIGHT_screen_pos0_0_size_1280_720" />
 		<panel name="ScreenTemplateAllColorButtons_template_right" />
 		<ePixmap name="new ePixmap" position="1125,630" size="81,40" pixmap="buttons/menu.png" />

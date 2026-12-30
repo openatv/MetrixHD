@@ -6,7 +6,8 @@ from Screens import Standby
 from Components.config import config
 from Components.Element import cached
 from Components.Converter.Converter import Converter
-from Plugins.Extensions.MyMetrixLite.__init__ import _, initOtherConfig
+from Plugins.Extensions.MyMetrixLite import _
+from Plugins.Extensions.MyMetrixLite.SkinConfig import initOtherConfig
 
 
 TEMPSIGN = '°C'

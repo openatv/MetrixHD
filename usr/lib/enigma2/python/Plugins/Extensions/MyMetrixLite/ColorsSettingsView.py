@@ -31,7 +31,8 @@ from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 from skin import parseColor
 
-from . import _, PLUGIN_PATH, ColorList, TransparencyList
+from . import _, PLUGIN_PATH
+from .SkinConfig import ColorList, TransparencyList
 
 #######################################################################
 

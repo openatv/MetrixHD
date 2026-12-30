@@ -16,7 +16,7 @@
 		<widget name="thumbnail" position="858,178" size="320,180" zPosition="1" transparent="1" alphatest="blend" />
 		<widget name="name" render="Label" position="825,425" size="380,175" font="screen_info;20" foregroundColor="layer-b-foreground" halign="center" backgroundColor="layer-b-background" valign="center" transparent="1"/>
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 	</screen>
 	<!-- BlurayPlayer */-->
 	<!-- Fritz! -->
@@ -38,7 +38,7 @@
 		 </convert>
 		</widget>
 		<panel name="T_Img_Logo" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template1" />
 	</screen>
 	<screen name="FritzDisplayPhonebook" position="0,0" size="1280,720" title="Fritz Display Phonebook" flags="wfNoBorder" backgroundColor="transparent">
@@ -56,7 +56,7 @@
 		</convert>
 		</widget>
 		<panel name="T_Img_Logo" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template1" />
 	</screen>
 	<screen name="FritzMenu" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="transparent">
@@ -100,7 +100,7 @@
 		<widget name="consideration" position="810,415" size="415,190" font="screen_info;20" halign="center" backgroundColor="layer-b-background" foregroundColor="layer-b-foreground" transparent="1" />
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="T_Img_Logo" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="ioe-buttons_template1" />
 	</screen>
 	<screen name="AddScreen" position="0,0" size="1280,720" title="Add entry to phonebook" flags="wfNoBorder" backgroundColor="transparent">
@@ -108,7 +108,7 @@
 		<panel name="T_Title" />
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" enableWrapAround="1" transparent="1" />
 		<panel name="T_Img_Logo" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template1" />
 	</screen>
 	<screen name="FritzAbout" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="transparent">
@@ -120,43 +120,14 @@
 		<panel name="T_Img_Logo" />
 		<panel name="_oe-buttons_template1" />
 	 </screen>
-<!-- cf#_#rename -->
-	<screen name="FritzOfferAction_FacePixmap" >
-		<widget name="FacePixmap" position="916,191" size="230,230" alphatest="blend" />
-	</screen>
-<!-- cf#_#rename -->
-	<screen name="FritzOfferAction_FacePixmap#_FHDscreen" >
-		<widget name="FacePixmap" position="1351,279" size="400,400" alphatest="blend" />
-	</screen>
-<!-- cf#_#rename -->
-	<screen name="FritzOfferAction_FacePixmap#_WQHDscreen" >
-		<widget name="FacePixmap" position="1801,372" size="533,533" alphatest="blend" />
-	</screen>
-<!-- cf#_#start -->
 	 <screen name="FritzOfferAction" position="0,0" size="1280,720" title="Do what?" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="template1_2layer" />
 		<panel name="T_Title" />
 		<widget name="text" position="70,220" size="700,300" font="screen_text;22" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
 		<panel name="FritzOfferAction_FacePixmap" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template1" />
 	</screen>
-<!-- cf#_#rename -->
-	<screen name="MessageBoxPixmap_Info" >
-		<widget name="InfoPixmap" position="10,100" size="230,230" alphatest="blend" />
-		<widget name="text" position="230,100" size="540,200" font="screen_text;22" valign="center" halign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" />
-	</screen>
-<!-- cf#_#rename -->
-	<screen name="MessageBoxPixmap_Info#_FHDscreen" >
-		<widget name="InfoPixmap" position="15,120" size="400,400" alphatest="blend" />
-		<widget name="text" position="380,130" size="780,350" font="screen_text;33" valign="center" halign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" />
-	</screen>
-<!-- cf#_#rename -->
-	<screen name="MessageBoxPixmap_Info#_WQHDscreen" >
-		<widget name="InfoPixmap" position="20,160" size="533,533" alphatest="blend" />
-		<widget name="text" position="507,173" size="1040,467" font="screen_text;44" valign="center" halign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" />
-	</screen>
-<!-- cf#_#start -->
 	<screen name="MessageBoxPixmap" position="240,160" size="800,350" zPosition="10" title="Message" flags="wfNoBorder" backgroundColor="layer-a-background" >
 		<widget source="Title" render="Label" position="67,8" foregroundColor="layer-a-title-foreground" size="623,50" noWrap="1" valign="bottom" font="global_title;34" backgroundColor="layer-a-background" transparent="1"/>
 		<ePixmap pixmap="icons/message/info-53.png" position="8,8" size="53,53" alphatest="blend" />
@@ -219,7 +190,7 @@
 		<widget name="ContentTitle" position="70,125" size="700,30" font="Regular;24" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
 		<widget name="genreList" position="70,180" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -234,7 +205,7 @@
 		<widget name="page" position="645,132" size="100,25" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" font="Regular;20" valign="center" halign="right" zPosition="0" />
 		<widget name="vPrio" position="745,132" size="25,25" backgroundColor="layer-a-background" transparent="1" font="Regular;20" valign="center" halign="right" zPosition="1" foregroundColor="#00bab329" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="__e-buttons_template1" />
 		<widget name="coverArt" backgroundColor="layer-b-background" position="880,185" size="270,200" zPosition="2" transparent="1" alphatest="blend" />
 	</screen>
@@ -263,7 +234,7 @@
 		<widget name="lab1" position="70,100" size="700,30" font="Regular;22" valign="center" halign="left" backgroundColor="layer-a-background" transparent="1" />
 		<widget name="list" position="70,150" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -282,7 +253,7 @@
 		<widget name="autostart_on" position="70,300" zPosition="2" pixmap="skin_default/icons/lock_on.png" size="32,32" alphatest="on" />
 		<widget name="lab1" position="110,300" size="360,30" font="Regular;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" valign="center" transparent="1"/>
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -301,7 +272,7 @@
 				}
 			</convert>
 		</widget>
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="template1_2layer" />
 		<panel name="_me-buttons_template1" />
 		<panel name="T_Img_Logo" />
@@ -311,7 +282,7 @@
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="T_Desc_810" />
 		<widget name="pleasewait" position="70,325" size="700,30" font="Regular;20" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="2" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="template1_2layer" />
 		<panel name="_me-buttons_template1" />
 		<panel name="T_Img_Logo" />
@@ -335,7 +306,7 @@
 			</convert>
 		</widget>
 		<widget name="pleasewait" position="70,325" size="700,30" font="Regular;20" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="2" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="template1_2layer" />
 		<panel name="_me-buttons_template1" />
 		<panel name="T_Img_Logo" />
@@ -354,7 +325,7 @@
 				}
 			</convert>
 		</widget>
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="template1_2layer" />
 		<panel name="_me-buttons_template1" />
 		<panel name="T_Img_Logo" />
@@ -373,7 +344,7 @@
 				}
 			</convert>
 		</widget>
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="template1_2layer" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
@@ -383,7 +354,7 @@
 		<widget name="pleasewait" position="70,325" size="700,30" font="Regular;20" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" zPosition="2" />
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="T_Desc_810" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="template1_2layer" />
 		<panel name="_me-buttons_template1" />
 		<panel name="T_Img_Logo" />
@@ -391,7 +362,7 @@
 	<screen name="AutoBouquetsMaker_Log" position="0,0" size="1280,720" title="AutoBouquetsMaker Log" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="T_Title" />
 		<widget name="list" font="Regular;18" position="70,100" size="700,515" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="template1_2layer" />
 		<panel name="_me-buttons_template1" />
 		<panel name="T_Img_Logo" />
@@ -400,7 +371,7 @@
 		<panel name="T_Title" />
 		<widget name="about" font="Regular;18" position="70,100" size="700,515" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" />
 		<widget name="oealogo" position="300,475" size="200,135" zPosition="4" transparent="1" alphatest="blend" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="template1_2layer" />
 		<panel name="_me-buttons_template1" />
 		<panel name="T_Img_Logo" />
@@ -421,7 +392,7 @@
 			</convert>
 		</widget>
 		<widget name="status" position="810,430" size="415,160" font="screen_info;20" foregroundColor="layer-b-foreground" backgroundColor="layer-b-background" halign="center" valign="center" transparent="1" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="template1_2layer" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
@@ -440,7 +411,7 @@
 			</convert>
 		</widget>
 		<widget name="status" position="810,430" size="415,160" font="screen_info;20" foregroundColor="layer-b-foreground" backgroundColor="layer-b-background" halign="center" valign="center" transparent="1" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="template1_2layer" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
@@ -459,7 +430,7 @@
 			</convert>
 		</widget>
 		<widget name="status" position="810,420" size="415,175" font="screen_info;18" foregroundColor="layer-b-foreground" backgroundColor="layer-b-background" halign="center" valign="center" transparent="1" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="template1_2layer" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
@@ -467,7 +438,7 @@
 	<screen name="E2m3u2b_File" position="0,0" size="1280,720" title="Select a playlist" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="T_Title" />
 		<widget name="list" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="template1_2layer" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
@@ -475,7 +446,7 @@
 	<screen name="E2m3u2b_WebInput" position="0,0" size="1280,720" title="Enter a provider with the browser" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="T_Title" />
 		<widget name="text" position="70,100" size="700,510" font="screen_text;22" halign="center" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="template1_2layer" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
@@ -487,7 +458,7 @@
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<widget source="help" render="Label" position="825,425" size="380,175" font="SetrixHD;20" foregroundColor="layer-b-foreground" halign="center" backgroundColor="layer-b-background" valign="center" transparent="1"/>
 		<panel name="template1_2layer"/>
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="T_Img_Logo" />
 	</screen>
 	<screen name="VPS_Screen_Info" position="0,0" size="1280,720" title="VPS-Plugin Information" flags="wfNoBorder" backgroundColor="transparent">
@@ -518,7 +489,7 @@
 		<eLabel position="70,155" size="700,2" backgroundColor="layer-a-accent1" />
 		<widget name="filelist" position="70,165" size="700,450" zPosition="3" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -528,7 +499,7 @@
 		<eLabel text="Virtual Zap Config" position="58,36" size="525,50" valign="bottom" font="global_title;34" foregroundColor="layer-a-title-foreground" backgroundColor="layer-a-background" transparent="1" />
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer"/>
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="T_Img_Logo" />
 	</screen>
 	<screen name="DirectoryBrowserVZ" position="0,0" size="1280,720" title=" " backgroundColor="transparent" flags="wfNoBorder">
@@ -537,7 +508,7 @@
 		<eLabel position="70,155" size="700,2" backgroundColor="layer-a-accent1" />
 		<widget name="filelist" position="70,165" size="700,450" zPosition="3" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer"/>
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -576,7 +547,7 @@
 		<eLabel position="70,155" size="700,2" backgroundColor="layer-a-accent1" />
 		<widget name="entrylist" position="70,165" size="700,450" zPosition="3" itemHeight="30" font="screen_text;24" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer"/>
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="T_Img_Logo" />
 	</screen>
 	<screen name="MSNWeatherPluginEntryConfigScreen" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="transparent">
@@ -585,7 +556,7 @@
 		<eLabel position="70,155" size="700,2" backgroundColor="layer-a-accent1" />
 		<widget name="config" position="70,165" size="700,450" zPosition="3" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer"/>
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="T_Img_Logo" />
 	</screen>
 	<screen name="MSNWeatherPluginSearch" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="transparent">
@@ -594,7 +565,7 @@
 		<eLabel position="70,155" size="700,2" backgroundColor="layer-a-accent1" />
 		<widget name="entrylist" position="70,165" size="700,450" zPosition="3" itemHeight="50" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer"/>
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="T_Img_Logo" />
 	</screen>
 	<screen name="MSNWeatherPlugin" position="0,0" size="1280,720" title="Weather Plugin" flags="wfNoBorder" backgroundColor="transpBlack" >
@@ -781,7 +752,7 @@
 		<panel name="T_Title" />
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -791,7 +762,7 @@
 		<widget source="description" render="Label" position="810,415" size="415,190" font="screen_info;20" foregroundColor="layer-b-foreground" halign="center" backgroundColor="layer-b-background" valign="center" transparent="1"/>
 		<panel name="T_HelpWindow" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="ioe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -846,7 +817,7 @@
 		<panel name="T_Title" />
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -856,7 +827,7 @@
 		<widget source="w_text" render="Label" position="70,550" size="300,30" zPosition="10" font="Regular;21" halign="left" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
 		<widget source="w_value" render="Label" position="370,550" size="400,30" zPosition="10" font="Regular;21" halign="left" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -864,7 +835,7 @@
 		<panel name="T_Title" />
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -881,7 +852,7 @@
 		<widget source="value_3" render="Label" position="370,490" size="400,30" zPosition="10" font="Regular;21" halign="right" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
 		<widget source="value_4" render="Label" position="370,520" size="400,30" zPosition="10" font="Regular;21" halign="right" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -890,7 +861,7 @@
 		<widget name="target" position="70,100" size="700,30" valign="center" font="Regular;22" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
 		<widget name="filelist" position="70,150" size="700,450" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen-->
@@ -902,7 +873,7 @@
 		<widget name="status" position="70,425" size="700,200" font="screen_text;18" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
 		<widget name="statusbar" position="810,415" size="415,190" font="screen_info;20" foregroundColor="layer-b-foreground" halign="center" backgroundColor="layer-b-background" valign="center" transparent="1"/>
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -910,7 +881,7 @@
 		<panel name="T_Title" />
 		<widget name="checkList" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen-->
@@ -922,7 +893,7 @@
 		<widget name="status" position="70,425" size="700,200" font="screen_text;18" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
 		<widget name="statusbar" position="810,415" size="415,190" font="screen_info;20" foregroundColor="layer-b-foreground" halign="center" backgroundColor="layer-b-background" valign="center" transparent="1"/>
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -931,7 +902,7 @@
 		<widget name="curdir" position="70,100" size="700,30" font="screen_text;18" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
 		<widget name="filelist" position="70,150" size="700,450" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -939,7 +910,7 @@
 		<panel name="T_Title" />
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -1019,7 +990,7 @@
 		<widget name="list" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<widget source="statusbar" render="Label" position="825,425" size="380,167" font="SetrixHD;20" foregroundColor="layer-b-foreground" halign="center" backgroundColor="layer-b-background" valign="center" transparent="1"/>
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="T_Img_Logo" />
 		<panel name="_oe-buttons_template1" />
 	</screen>
@@ -1027,7 +998,7 @@
 		<panel name="T_Title" />
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="T_Img_Logo" />
 		<panel name="_oe-buttons_template1" />
 	</screen>
@@ -1173,7 +1144,7 @@
 			<convert type="StringList" />
 		</widget>
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -1192,7 +1163,7 @@
 		<panel name="T_Title" />
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -1284,7 +1255,7 @@
 		<eLabel position="60,618" size="1160,2" backgroundColor="layer-a-accent2"/>
 		<eLabel position="800,100" size="2,450" backgroundColor="layer-a-accent2"/>
 		<eLabel position="60,548" size="1160,2" backgroundColor="layer-a-accent2"/>
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="template1_1layer" />
 	</screen>
 	<screen name="WebradioFSIcon_template">
@@ -1303,7 +1274,7 @@
 	<screen name="WebradioFSScreen_16" position="0,0" backgroundColor="transparent" flags="wfNoBorder" size="1280,720" title="webradioFS" >
 		<panel name="WebradioFSScreen_template" />
 		<widget name="buttons_abdeck" position="401,635" zPosition="12" size="388,40" valign="center" font="global_button;20" halign="center" foregroundColor="layer-a-background" backgroundColor="layer-a-background" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<ePixmap position="855,635" size="81,40" zPosition="10" pixmap="buttons/key_help.png" transparent="1" alphatest="blend" />
 		<ePixmap position="950,635" size="81,40" zPosition="10" pixmap="buttons/menu.png" transparent="1" alphatest="blend" />
 		<ePixmap position="1045,635" size="81,40" zPosition="10" pixmap="buttons/info.png" transparent="1" alphatest="blend" />
@@ -1320,7 +1291,7 @@
 	<screen name="groups_13" position="0,0" size="1280,720" title="webradioFS" backgroundColor="transparent" >
 		<panel name="WebradioFSScreen_template" />
 		<panel name="WebradioFSIcon_template" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 	</screen>
 	<screen name="wbrFS_r_site15" position="830,98" size="390,450" flags="wfNoBorder" backgroundColor="transparent" >
 		<eLabel name="layer1" position="0,0" zPosition="-10" size="390,450" backgroundColor="layer-a-background" />
@@ -1448,7 +1419,7 @@
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<widget name="help" position="810,415" size="415,190" font="SetrixHD;20" foregroundColor="layer-b-foreground" halign="center" backgroundColor="layer-b-background" valign="center" transparent="1"/>
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -1462,7 +1433,7 @@
 		<widget name="helpBack" position="400,95" size="480,480" zPosition="4" font="screen_text;20" backgroundColor="layer-b-background" transparent="0"/>
 		<widget name="helpShadow" position="398,93" size="484,484" zPosition="3" font="screen_text;20" backgroundColor="layer-a-accent1"/>
 		<panel name="template1_1layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<ePixmap position="950,635" size="81,40" zPosition="10" pixmap="buttons/ok.png" transparent="1" alphatest="blend" />
 		<ePixmap position="1045,635" size="81,40" zPosition="10" pixmap="buttons/key_help.png" transparent="1" alphatest="blend" />
 		<ePixmap position="1140,635" size="81,40" zPosition="10" pixmap="buttons/key_exit.png" transparent="1" alphatest="blend" />
@@ -1474,7 +1445,7 @@
 		<widget name="list_left" position="70,170" size="565,450" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<widget name="list_right" position="650,170" size="565,450" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_1layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<ePixmap position="950,635" size="81,40" zPosition="10" pixmap="buttons/ok.png" transparent="1" alphatest="blend" />
 		<ePixmap position="1045,635" size="81,40" zPosition="10" pixmap="buttons/key_help.png" transparent="1" alphatest="blend" />
 		<ePixmap position="1140,635" size="81,40" zPosition="10" pixmap="buttons/key_exit.png" transparent="1" alphatest="blend" />
@@ -1486,7 +1457,7 @@
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" /> 
 		<widget source="help" render="Label" position="810,415" size="415,190" font="screen_info;20" foregroundColor="layer-b-foreground" halign="center" backgroundColor="layer-b-background" valign="center" transparent="1"/> 
 		<panel name="template1_2layer" /> 
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template1" /> 
 		<panel name="T_Img_Logo" />
 	</screen> 
@@ -1494,7 +1465,7 @@
 		<panel name="T_Title" /> 
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" /> 
 		<panel name="template1_2layer" /> 
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template1" /> 
 		<panel name="T_Img_Logo" />
 	</screen> 
@@ -1502,7 +1473,7 @@
 		<panel name="T_Title" /> 
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" /> 
 		<panel name="template1_2layer" /> 
-		<panel name="ScreenTemplateAllColorButtons_template1" /> 
+		<panel name="T_Col_B_Auto" /> 
 		<panel name="_oe-buttons_template1" /> 
 		<panel name="T_Img_Logo" />
 	</screen> 
@@ -1510,7 +1481,7 @@
 		<panel name="T_Title" /> 
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" /> 
 		<panel name="template1_2layer" /> 
-		<panel name="ScreenTemplateAllColorButtons_template1" /> 
+		<panel name="T_Col_B_Auto" /> 
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen> 
@@ -1528,7 +1499,7 @@
 		<widget name="list" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<widget name="picture" position="826,84" size="384,216" alphatest="blend" />
 		<widget name="info" position="810,330" size="415,250" font="screen_info;20" foregroundColor="layer-b-foreground" backgroundColor="layer-b-background" halign="center" valign="center" transparent="1" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="template1_2layer" />
 		<panel name="moe-buttons_template1" />
 	</screen>
@@ -1540,7 +1511,7 @@
 		<widget name="left" position="0,0" size="1,1" backgroundColor="#0000ff00" zPosition="2" />
 		<widget name="right" position="0,0" size="1,1" backgroundColor="#0000ff00" zPosition="2" />
 		<widget source="info" render="Label" position="70,588" size="870,44" font="screen_text;16" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="template1_1layer" />
 		<panel name="moe-buttons_template1" />
 	</screen>
@@ -1641,7 +1612,7 @@
 		</widget>
 		<widget source="description" render="Label" position="810,415" size="415,190" font="SetrixHD;20" foregroundColor="layer-b-foreground" halign="center" backgroundColor="layer-b-background" valign="center" transparent="1"/>
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="_ie-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -1651,7 +1622,7 @@
 		<widget source="choices" render="Label"  position="810,415" size="415,190" font="SetrixHD;20" foregroundColor="layer-b-foreground" halign="center" backgroundColor="layer-b-background" valign="center" transparent="1"/>
 		<widget source="description" render="Label" position="70,390" size="700,210" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" font="screen_text;20" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" /> 
+		<panel name="T_Col_B_A" /> 
 		<panel name="_me-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -1662,7 +1633,7 @@
 		<widget name="list" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<widget name="config" position="810,415" size="415,190" font="screen_info;20" foregroundColor="layer-b-foreground" halign="center" backgroundColor="layer-b-background" valign="center" transparent="1"/>
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -1672,7 +1643,7 @@
 		<panel name="T_Title" />
 		<widget name="config" zPosition="2" position="70,100" size="700,510" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -1681,7 +1652,7 @@
 		<widget name="list" zPosition="2" position="70,100" size="700,510" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" transparent="1" />
 		<widget source="introduction" render="Label" position="825,425" size="380,175" font="screen_info;20" foregroundColor="layer-b-foreground" halign="center" backgroundColor="layer-b-background" valign="center" transparent="1"/>
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -1691,7 +1662,7 @@
 		<panel name="T_Title" />
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -1702,7 +1673,7 @@
 		<widget name="devicelist" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<widget name="ConnStatus" position="810,415" size="415,190" font="screen_info;20" foregroundColor="layer-b-foreground" halign="center" backgroundColor="layer-b-background" valign="center" transparent="1"/>
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_me-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -1728,7 +1699,7 @@
 		<widget name="Image" position="917,120" size="200,200" font="MetrixLogos;195" foregroundColor="logo-color" backgroundColor="layer-b-background" halign="center" valign="center" transparent="1" />
 		<widget source="description" render="Label" position="810,320" size="415,280" font="screen_info;18" foregroundColor="layer-b-foreground" backgroundColor="layer-b-background" halign="center" valign="center" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template1" />
 	</screen>
 	<screen name="InputDeviceSettings" position="0,0" size="1280,720" title="Input device settings" flags="wfNoBorder" backgroundColor="transparent">
@@ -1737,7 +1708,7 @@
 		<widget source="description" render="Label" position="810,425" size="415,175" font="screen_info;20" foregroundColor="layer-b-foreground" backgroundColor="layer-b-background" halign="center" valign="center" transparent="1" />
 		<panel name="T_HelpWindow" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -1758,7 +1729,7 @@
 		</widget>
 		<widget source="status" render="Label" position="810,425" size="415,175" font="screen_info;20" foregroundColor="layer-b-foreground" backgroundColor="layer-b-background" halign="center" valign="center" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="ioe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -1774,7 +1745,7 @@
 		<widget name="arrowup2" position="0,0" size="37,70" pixmap="skin_default/arrowup.png" zPosition="2" alphatest="blend" />
 <!-- cf#_#start -->
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateButtonRed_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="__e-buttons_template1" />
 	</screen>
 	<screen name="DfuFlashGuard" position="0,0" size="1280,720" title="DFU Firmware Upgrade" flags="wfNoBorder" backgroundColor="transparent">
@@ -1799,7 +1770,7 @@
 		<eLabel text="Kodi Settings" position="58,36" foregroundColor="layer-a-title-foreground" size="525,50" noWrap="1" valign="bottom" font="global_title;34" backgroundColor="layer-a-background" transparent="1" />
 		<widget name="config" position="70,100" size="700,515" itemHeight="30" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -1836,7 +1807,7 @@
 		<eLabel name="frame_a" position="888,173" size="260,260" zPosition="2" backgroundColor="layer-b-accent1" />
 		<eLabel name="frame_b" position="889,174" size="258,258" zPosition="3" backgroundColor="layer-b-background"  />
 		<widget source="label" render="Label" position="810,415" size="415,190" font="screen_info;20" foregroundColor="layer-b-foreground" halign="center" backgroundColor="layer-b-background" valign="center" transparent="1"/>
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="moe-buttons_template1" />
 	</screen>
 	<screen name="Pic_Exif" position="0,0" size="1280,720" title="Info" flags="wfNoBorder" backgroundColor="transparent">
@@ -1852,7 +1823,7 @@
 				}
 			</convert>
 		</widget>
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -1864,7 +1835,7 @@
 		<widget name="menu" position="70,110" size="700,480" itemHeight="40" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="T_Img_Logo" />
 		<widget name="status" position="815,435" size="405,165" font="screen_info;20" foregroundColor="layer-b-foreground" backgroundColor="layer-b-background" halign="center" valign="center" transparent="1" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="ioe-buttons_template1" />
 	</screen>
 	<!-- Telerising -->
@@ -1875,7 +1846,7 @@
 		<widget name="status" position="75,525" size="700,60" font="Regular;20" foregroundColor="layer-a-title-foreground" />
 		<widget name="statusbar" position="75,592" size="700,34" font="Regular;20" foregroundColor="layer-a-title-foreground" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="ime-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -1883,7 +1854,7 @@
 		<panel name="T_Title" />
 		<widget name="list" position="70,100" size="700,420" scrollbarMode="showOnDemand" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -1891,7 +1862,7 @@
 		<panel name="T_Title" />
 		<widget name="config" position="70,100" size="700,420" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -1899,7 +1870,7 @@
 		<panel name="T_Title" />
 		<widget name="list" position="70,100" size="700,420" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -1919,7 +1890,7 @@
 		</widget>
 		<widget source="introduction" render="Label" position="825,425" size="380,175" font="screen_info;20" foregroundColor="layer-b-foreground" halign="center" backgroundColor="layer-b-background" valign="center" transparent="1"/>
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -1927,7 +1898,7 @@
 		<panel name="T_Title" />
 		<widget name="list" position="70,110" size="700,470" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -1938,7 +1909,7 @@
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<widget source="text" render="Label" position="810,415" size="415,190" font="screen_info;20" foregroundColor="layer-b-foreground" halign="center" backgroundColor="layer-b-background" valign="center" transparent="1"/>
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -1951,7 +1922,7 @@
 		<eLabel text="=" position="574,638" size="10,30" noWrap="1" zPosition="1" valign="center" font="screen_info;20" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" transparent="1" />
 		<widget name="update" position="619,638" size="170,30" noWrap="1" zPosition="1" valign="center" font="screen_info;20" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="ime-buttons_template1" />
 		<panel name="T_Img_Logo" /> 
 	</screen>
@@ -1959,7 +1930,7 @@
 		<panel name="T_Title" />
 		<widget name="ListSetting" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" /> 
 	</screen>
@@ -1967,7 +1938,7 @@
 		<panel name="T_Title" />
 		<widget name="History" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground"  transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" /> 
 	</screen>
@@ -2041,7 +2012,7 @@
 		<widget name="post_action" position="810,415" size="415,190" font="screen_info;20" foregroundColor="layer-b-foreground" halign="center" backgroundColor="layer-b-background" valign="center" transparent="1"/>
 		<widget name="config" position="70,240" size="700,390" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="T_Img_Logo" />
 	</screen>
 	<!-- Blindscan -->
@@ -2077,7 +2048,7 @@
 		<ePixmap pixmap="buttons/key_0.png" position="725,602" size="30,29" alphatest="blend" />
 		<widget source="key_0" render="Label" position="410,600" zPosition="1" size="300,30" font="Regular;20" halign="right" valign="center"/>
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -2088,7 +2059,7 @@
 			<convert type="ConditionalShowHide" />
 		</widget>		
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -2097,7 +2068,7 @@
 		<widget name="url" position="70,100" size="700,30" font="screen_text;24" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" valign="center" transparent="1" />
 		<widget name="config" position="70,165" size="700,455" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -2130,7 +2101,7 @@
 	<screen name="AutomaticVolumeAdjustmentConfigScreen" position="0,0" size="1280,720" title="Automatic Volume Adjustment" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="T_Title" />
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="template1_2layer" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
@@ -2138,7 +2109,7 @@
 	<screen name="AutomaticVolumeAdjustmentEntriesListConfigScreen" position="0,0" size="1280,720" title="Automatic Volume Adjustment" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="T_Title" />
 		<widget name="entrylist" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="template1_2layer" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
@@ -2146,7 +2117,7 @@
 	<screen name="AutomaticVolumeAdjustmentEntryConfigScreen" position="0,0" size="1280,720" title="Automatic Volume Adjustment" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="T_Title" />
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="template1_2layer" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
@@ -2164,94 +2135,6 @@
 	</screen>
 	<!-- MenuSort -->
 	<!-- Foreca -->
-<!-- cf#_#rename -->
-	<screen name="ForecaPreview_list" >
-		<widget name="MainList" position="70,150" size="700,400" zPosition="3" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" 
-		font0="screen_text;22"
-		font1="screen_info;22"
-		font2="screen_info;18"
-		font3="screen_text;22"
-		itemHeight="100"
-		setTime="6,34,60,24"
-		setPict="70,12,70,70"
-		setPictScale="1"
-		setTemp="160,16,80,26"
-		setTempUnits="160,54,80,26"
-		setWindPict="232,24,28,28"
-		setWindPictScale="1"
-		setWind="266,16,95,26"
-		setWindUnits="266,54,95,26"
-		text1Pos="366,2,335,28"
-		text2Pos="366,30,335,28"
-		text3Pos="366,50,335,28"
-		text4Pos="366,70,335,28"
-		enableWrapAround="1" scrollbarMode="showOnDemand" />
-	</screen>
-<!-- cf#_#rename -->
-	<screen name="ForecaPreview_list#_FHDscreen" >
-		<widget name="MainList" position="105,230" size="1050,600" zPosition="3" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" 
-		font0="screen_text;33"
-		font1="screen_info;33"
-		font2="screen_info;27"
-		font3="screen_text;33"
-		itemHeight="150"
-		setTime="10,51,90,36"
-		setPict="120,40,105,105"
-		setPictScale="1"
-		setTemp="218,25,120,40"
-		setTempUnits="218,80,120,40"
-		setWindPict="350,36,42,42"
-		setWindPictScale="1"
-		setWind="400,25,143,40"
-		setWindUnits="400,80,143,40"
-		text1Pos="550,3,500,42"
-		text2Pos="550,45,500,42"
-		text3Pos="550,75,500,42"
-		text4Pos="550,105,500,42"
-		enableWrapAround="1" scrollbarMode="showOnDemand" />
-	</screen>
-<!-- cf#_#rename -->
-	<screen name="ForecaPreview_list#_WQHDscreen" >
-		<widget name="MainList" position="140,307" size="1400,800" zPosition="3" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" 
-		font0="screen_text;44"
-		font1="screen_info;44"
-		font2="screen_info;36"
-		font3="screen_text;44"
-		itemHeight="200"
-		setTime="13,68,120,48"
-		setPict="160,53,140,140"
-		setPictScale="1"
-		setTemp="291,33,160,53"
-		setTempUnits="291,107,160,53"
-		setWindPict="467,48,56,56"
-		setWindPictScale="1"
-		setWind="533,33,191,53"
-		setWindUnits="533,107,191,53"
-		text1Pos="733,4,667,56"
-		text2Pos="733,60,667,56"
-		text3Pos="733,100,667,56"
-		text4Pos="733,140,667,56"
-		enableWrapAround="1" scrollbarMode="showOnDemand" />
-	</screen>
-<!-- cf#_#rename -->
-	<screen name="SatPanel_list" >
-		<widget name="Mlist" position="70,100" size="700,480" zPosition="3" font="screen_text;22" itemHeight="80" setPictScale="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" 
-		textPos="230,25,470,30" 
-		enableWrapAround="1" scrollbarMode="showOnDemand" />
-	</screen>
-<!-- cf#_#rename -->
-	<screen name="SatPanel_list#_FHDscreen" >
-		<widget name="Mlist" position="105,150" size="1050,720" zPosition="3" font="screen_text;33" itemHeight="120" setPictScale="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" 
-		textPos="345,38,705,45" 
-		enableWrapAround="1" scrollbarMode="showOnDemand" />
-	</screen>
-<!-- cf#_#rename -->
-	<screen name="SatPanel_list#_WQHDscreen" >
-		<widget name="Mlist" position="140,200" size="1400,960" zPosition="3" font="screen_text;44" itemHeight="160" setPictScale="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" 
-		textPos="460,51,940,60" 
-		enableWrapAround="1" scrollbarMode="showOnDemand" />
-	</screen>
-<!-- cf#_#start --> 
 	<screen name="Foreca_common" >
 		<panel name="T_Title" />
 		<panel name="template1_2layer"/>
@@ -2280,7 +2163,7 @@
 		<eLabel name="underline" position="80,352" size="670,2" backgroundColor="layer-b-background" zPosition="5" />
 		<eLabel name="underline" position="80,452" size="670,2" backgroundColor="layer-b-background" zPosition="5" />
 		<eLabel name="underline" position="80,552" size="670,2" backgroundColor="layer-b-background" zPosition="5" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="buttons_template_foreca" />
 		<panel name="Foreca_common" />
 		<panel name="ForecaPreview_list" />
@@ -2292,7 +2175,7 @@
 	<screen name="CityPanel" position="0,0" size="1280,720" title="Select a city" backgroundColor="transparent" flags="wfNoBorder">
 		<panel name="Foreca_common" />
 		<widget name="Mlist" position="70,100" size="700,480" font="screen_text;20" itemHeight="30" column="10" zPosition="3" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" enableWrapAround="1" scrollbarMode="showOnDemand" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="ioe-buttons_template1" />
 		<!-- add lululla -->
 		<ePixmap position="855,600" size="81,40" zPosition="10" pixmap="buttons/text.png" transparent="1" alphatest="blend" />
@@ -2300,7 +2183,7 @@
 	<screen name="SatPanel" position="0,0" size="1280,720" title="Satellite photos" backgroundColor="transparent" flags="wfNoBorder" >
 		<panel name="Foreca_common" />
 		<panel name="SatPanel_list" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="_oe-buttons_template1" />
 	</screen>
 	<screen name="SatPanelb" position="0,0" size="1280,720" backgroundColor="transparent" flags="wfNoBorder" >
@@ -2313,7 +2196,7 @@
 	<screen name="PicSetup" position="0,0" size="1280,720" title= "SlideShow Settings" backgroundColor="transparent" flags="wfNoBorder" >
 		<panel name="Foreca_common" />
 		<widget name="Mlist" position="70,100" size="700,480" enableWrapAround="1" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" zPosition="1" transparent="1" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="template1_2layer"/>
 	</screen>
@@ -2323,7 +2206,7 @@
 		<panel name="T_Title" />
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -2346,7 +2229,7 @@
 		<panel name="T_Title" />
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -2356,7 +2239,7 @@
 		<panel name="T_Title" />
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -2378,7 +2261,7 @@
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<widget source="mac" render="Label" position="810,415" size="415,190" font="screen_info;20" foregroundColor="layer-b-foreground" halign="center" backgroundColor="layer-b-background" valign="center" transparent="1"/>
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -2388,7 +2271,7 @@
 		<panel name="T_Title" />
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -2402,7 +2285,7 @@
 		<eLabel position="70,229" size="700,1" backgroundColor="layer-a-accent1" />
 		<widget name="description" position="843,460" size="350,150" font="screen_text;20" halign="center" foregroundColor="layer-b-foreground" backgroundColor="layer-b-background" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -2426,7 +2309,7 @@
 				</convert>
 		</widget>
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -2443,7 +2326,7 @@
 		<widget name="txtext" position="110,495" size="220,120" zPosition="1" font="screen_text;18" halign="left"/>
 		<widget name="lrx" position="350,495" size="40,20" zPosition="1" font="screen_text;18" halign="left" foregroundColor="red"/>
 		<widget name="rxtext" position="390,495" size="320,120" zPosition="1" font="screen_text;18" halign="left"/>
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_me-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -2451,14 +2334,14 @@
 		<eLabel text="HdmiTest - incomming messages" position="58,36" foregroundColor="layer-a-title-foreground" size="525,50" noWrap="1" valign="bottom" font="global_title;34" backgroundColor="layer-a-background" transparent="1" />
 		<widget name="rxtext" position="70,100" size="700,300" itemHeight="30" font="screen_text;25" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="T_Img_Logo" />
 	</screen>
 	<screen name="HdmiTestOptions" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="transparent">
 		<eLabel text="HdmiTest - options" position="58,36" foregroundColor="layer-a-title-foreground" size="525,50" noWrap="1" valign="bottom" font="global_title;34" backgroundColor="layer-a-background" transparent="1" />
 		<widget name="config" position="70,100" size="700,300" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="T_Img_Logo" />
 	</screen>
 	<!-- HdmiTest -->
@@ -2468,7 +2351,7 @@
 		<eLabel text="ChromiumOS Settings" position="58,36" size="525,50" valign="center" font="global_title;34" foregroundColor="layer-a-title-foreground" backgroundColor="layer-a-background" transparent="1" />
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="T_Img_Logo" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="_oe-buttons_template1" />
 	</screen>
 	<screen name="ChromiumOSWindow" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="transparent">
@@ -2476,14 +2359,14 @@
 		<eLabel text="Start ChromiumOS" position="58,36" size="525,50" valign="center" font="global_title;34" foregroundColor="layer-a-title-foreground" backgroundColor="layer-a-background" transparent="1" />
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="T_Img_Logo" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="_oe-buttons_template1" />
 	</screen>
 		<screen name="ChromiumOSHelpWindow" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="template1_2layer" />
 		<eLabel text="ChromiumOS Help" position="58,36" size="525,50" valign="center" font="global_title;34" foregroundColor="layer-a-title-foreground" backgroundColor="layer-a-background" transparent="1" />
 		<panel name="T_Img_Logo" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="_oe-buttons_template1" />
 	</screen>
 	<!-- Chromium -->
@@ -2494,7 +2377,7 @@
 		<widget name="timerlist" position="70,100" size="700,500" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" itemHeight="50" rowSplit="26" iconMargin="5" satPosLeft="160" setFont="screen_text;18" setEventNameFont="screen_text;20" setServiceNameFont="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" transparent="1" />
 		<panel name="T_Desc_810" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -2503,7 +2386,7 @@
 		<panel name="T_Title" />
 		<widget name="config" position="70,100" size="700,510" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -2517,7 +2400,7 @@
 		<widget name="type" position="500,100" size="120,50" font="Regular;20" halign="left"/>
 		<widget name="entrylist" position="70,150" size="700,300" itemHeight="30" scrollbarMode="showOnDemand"/>	
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -2558,7 +2441,7 @@
 		</widget>
 		<widget source="footnote" render="Label" position="810,385" size="415,220" font="screen_info;20" foregroundColor="layer-b-foreground" halign="center" backgroundColor="layer-b-background" valign="center" transparent="1"/>
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="_oe-buttons_template1" />
 
 	</screen>	
@@ -2627,7 +2510,7 @@
 		<widget source="LCD1text" render="Label" position="800,124" size="400,50" zPosition="1" font="Regular;25" halign="center" valign="center" foregroundColor="layer-a-title-foreground" backgroundColor="layer-a-background" transparent="1" />
 		<widget source="LCD2text" render="Label" position="798,450" size="400,50" zPosition="1" font="Regular;25" halign="center" valign="center" foregroundColor="layer-a-title-foreground" backgroundColor="layer-a-background" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_me-buttons_template1" />
 	</screen>
 	<screen name="LCDdisplayFile" position="0,0" size="1280,720" title="Select File/Dir..." flags="wfNoBorder" backgroundColor="transparent">
@@ -2635,7 +2518,7 @@
 		<widget name="LCDfile" position="70,100" size="700,480" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<widget source="File" render="Label" position="40,590" size="755,30" font="screen_text;20" enableWrapAround="0" foregroundColor="layer-a-selection-foreground" halign="center" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -2643,7 +2526,7 @@
 		<panel name="T_Title" />
 		<widget name="menu" position="70,100" size="700,480" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -2825,158 +2708,13 @@
 		<eLabel position="70,505" zPosition="-1" size="535,105" backgroundColor="menusymbolbackground" transparent="0" />
 		<widget name="description" position="80,510" size="515,95" font="screen_info;20" foregroundColor="layer-b-foreground" backgroundColor="menubackground" halign="left" valign="center" transparent="1"/>
 	</screen>
-<!-- cf#_#rename -->
-	<screen name="FileCommander" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="transparent" >
-		<panel name="T_Title_L" />
-		<widget source="headleft" render="Listbox" position="70,91" size="565,80" foregroundColor="layer-a-accent1" selectionDisabled="1" backgroundColor="layer-a-background" transparent="1" >
-			<convert type="TemplatedMultiContent">
-				{"template": [
-					MultiContentEntryText(pos = (10, 0), size= (565, 50), font = 1, flags = RT_HALIGN_LEFT | RT_WRAP, text = 26),  # Index 26 is the current directory + the current file.
-					MultiContentEntryText(pos = (10, 50), size = (100, 30), font = 0, flags = RT_HALIGN_LEFT, text = 16), # index 16 is the sort
-					MultiContentEntryText(pos = (140, 50), size = (80, 30), font = 0, flags = RT_HALIGN_LEFT, text = 1), # index 1 is a symbolic mode
-					MultiContentEntryText(pos = (220, 50), size = (100, 30), font = 0, flags = RT_HALIGN_RIGHT, text = 11), # index 11 is the scaled size
-					MultiContentEntryText(pos = (320, 50), size = (240, 30), font = 0, flags = RT_HALIGN_RIGHT, text = 13), # index 13 is the modification time
-					],
-					"fonts": [gFont("screen_text", 18),gFont("screen_text", 19)],
-					"itemHeight": 80,
-					"selectionEnabled": False
-				}
-			</convert>
-		</widget>
-		<widget source="headright" render="Listbox" position="645,91" size="565,80" foregroundColor="layer-a-accent1" backgroundColor="layer-a-background" selectionDisabled="1" transparent="1" >
-			<convert type="TemplatedMultiContent">
-				{"template": [
-					MultiContentEntryText(pos= (10, 0), size= (565, 50), font = 1, flags = RT_HALIGN_LEFT | RT_WRAP , text = 26), # Index 26 is the current directory + the current file.
-					MultiContentEntryText(pos = (10, 50), size = (100, 30), font = 0, flags = RT_HALIGN_LEFT, text = 16), # index 16 is the sort
-					MultiContentEntryText(pos = (140, 50), size = (80, 30), font = 0, flags = RT_HALIGN_LEFT, text = 1), # index 1 is a symbolic mode
-					MultiContentEntryText(pos = (220, 50), size = (100, 30), font = 0, flags = RT_HALIGN_RIGHT, text = 11), # index 11 is the scaled size
-					MultiContentEntryText(pos = (320, 50), size = (240, 30), font = 0, flags = RT_HALIGN_RIGHT, text = 13), # index 13 is the modification time
-					],
-					"fonts": [gFont("screen_text", 18),gFont("screen_text", 19)],
-					"itemHeight": 80,
-					"selectionEnabled": False
-				}
-			</convert>
-		</widget>
-		<widget name="sortleft" position="75,141" size="0,0" font="screen_text;18" halign="left" foregroundColor="layer-a-accent1" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="sortright" position="650,141" size="0,0" font="screen_text;18" halign="left" foregroundColor="layer-a-accent1" backgroundColor="layer-a-background" transparent="1"/>
-		<eLabel position="70,140" size="1140,1" backgroundColor="layer-a-accent2" />
-		<eLabel position="70,165" size="1140,1" backgroundColor="layer-a-accent2" />
-		<eLabel position="640,140" size="1,480" backgroundColor="layer-a-accent2" />
-		<widget name="listleft" position="70,170" size="565,450" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
-		<widget name="listright" position="645,170" size="565,450" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
-		<panel name="template1_1layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
-		<ePixmap position="950,635" size="81,40" zPosition="1" pixmap="buttons/ok.png" transparent="1" alphatest="blend" />
-		<ePixmap position="1045,635" size="81,40" zPosition="1" pixmap="buttons/menu.png" transparent="1" alphatest="blend" />
-		<ePixmap position="1140,635" size="81,40" zPosition="1" pixmap="buttons/key_exit.png" transparent="1" alphatest="blend" />
-		<widget name="quickselect" position="50,80" size="1180,560" backgroundColor="text-background" foregroundColor="background-text" font="global_large_screen;100" halign="center" transparent="1" valign="center" zPosition="+1" />
-		<widget name="status" position="55,590" size="1166,35" font="screen_text;20" backgroundColor="#00fff000" borderColor="#00000000" borderWidth="2" foregroundColor="#00ffffff" halign="center" valign="center" zPosition="+1" />
-	</screen>
-<!-- cf#_#rename -->
-	<screen name="FileCommander#_FHDscreen" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="transparent" >
-		<widget source="Title" render="Label" position="87,54" size="1200,75" valign="bottom" font="global_title;51" foregroundColor="layer-a-title-foreground" backgroundColor="layer-a-background" transparent="1" />
-		<widget source="headleft" render="Listbox" position="105,135" size="848,120" foregroundColor="layer-a-accent1" selectionDisabled="1" backgroundColor="layer-a-background" transparent="1" >
-			<convert type="TemplatedMultiContent">
-				{"template": [
-					MultiContentEntryText(pos= (20, 0), size=(848, 75), font = 1, flags = RT_HALIGN_LEFT | RT_WRAP, text = 26), # Index 26 is the current directory + the current file.
-					MultiContentEntryText(pos = (20, 75), size = (150, 45), font = 0, flags = RT_HALIGN_LEFT, text = 16), # index 16 is the sort
-					MultiContentEntryText(pos = (210, 75), size = (120, 45), font = 0, flags = RT_HALIGN_LEFT, text = 1), # index 1 is a symbolic mode
-					MultiContentEntryText(pos = (330, 75), size = (150, 45), font = 0, flags = RT_HALIGN_RIGHT, text = 11), # index 11 is the scaled size
-					MultiContentEntryText(pos = (480, 75), size = (360, 45), font = 0, flags = RT_HALIGN_RIGHT, text = 13), # index 13 is the modification time
-					],
-					"fonts": [gFont("screen_text", 27),gFont("screen_text", 29)],
-					"itemHeight": 120,
-					"selectionEnabled": False
-				}
-			</convert>
-		</widget>
-		<widget source="headright" render="Listbox" position="968,135" size="848,120" foregroundColor="layer-a-accent1" backgroundColor="layer-a-background" selectionDisabled="1" transparent="1" >
-			<convert type="TemplatedMultiContent">
-				{"template": [
-					MultiContentEntryText(pos= (20, 0), size=(848, 75), font = 1, flags = RT_HALIGN_LEFT | RT_WRAP, text = 26), # Index 26 is the current directory + the current file.
-					MultiContentEntryText(pos = (20, 75), size = (150, 45), font = 0, flags = RT_HALIGN_LEFT, text = 16), # index 16 is the sort
-					MultiContentEntryText(pos = (210, 75), size = (120, 45), font = 0, flags = RT_HALIGN_LEFT, text = 1), # index 1 is a symbolic mode
-					MultiContentEntryText(pos = (330, 75), size = (150, 45), font = 0, flags = RT_HALIGN_RIGHT, text = 11), # index 11 is the scaled size
-					MultiContentEntryText(pos = (480, 75), size = (360, 45), font = 0, flags = RT_HALIGN_RIGHT, text = 13), # index 13 is the modification time
-					],
-					"fonts": [gFont("screen_text", 27),gFont("screen_text", 29)],
-					"itemHeight": 120,
-					"selectionEnabled": False
-				}
-			</convert>
-		</widget>
-		<widget name="sortleft" position="113,213" size="0,0" font="screen_text;27" halign="left" foregroundColor="layer-a-accent1" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="sortright" position="975,213" size="0,0" font="screen_text;27" halign="left" foregroundColor="layer-a-accent1" backgroundColor="layer-a-background" transparent="1"/>
-		<eLabel position="105,210" size="1710,2" backgroundColor="layer-a-accent2" />
-		<eLabel position="105,248" size="1710,2" backgroundColor="layer-a-accent2" />
-		<eLabel position="960,210" size="2,720" backgroundColor="layer-a-accent2" />
-		<widget name="listleft" position="105,255" size="848,675" itemHeight="45" font="screen_text;30" scrollbarSliderBorderWidth="0" scrollbarWidth="5" scrollbarSliderForegroundColor="scrollbarSlidercolor" scrollbarSliderBorderColor="scrollbarSliderbordercolor" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
-		<widget name="listright" position="968,255" size="848,675" itemHeight="45" font="screen_text;30" scrollbarSliderBorderWidth="0" scrollbarWidth="5" scrollbarSliderForegroundColor="scrollbarSlidercolor" scrollbarSliderBorderColor="scrollbarSliderbordercolor" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
-		<panel name="template1_1layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
-		<ePixmap position="1425,953" size="122,60" zPosition="1" pixmap="buttons/ok.png" transparent="1" alphatest="blend" />
-		<ePixmap position="1568,953" size="122,60" zPosition="1" pixmap="buttons/menu.png" transparent="1" alphatest="blend" />
-		<ePixmap position="1710,953" size="122,60" zPosition="1" pixmap="buttons/key_exit.png" transparent="1" alphatest="blend" />
-		<widget name="quickselect" position="100,120" size="1720,840" backgroundColor="text-background" foregroundColor="background-text" font="global_large_screen;100" halign="center" transparent="1" valign="center" zPosition="+1" />
-		<widget name="status" position="100,880" size="1740,50" font="screen_text;30" backgroundColor="#00fff000" borderColor="#00000000" borderWidth="2" foregroundColor="#00ffffff" halign="center" valign="center" zPosition="+1" />
-	</screen>
-<!-- cf#_#rename -->
-	<screen name="FileCommander#_WQHDscreen" position="0,0" size="2560,1440" flags="wfNoBorder" backgroundColor="transparent" >
-		<widget source="Title" render="Label" position="116,72" size="1600,100" valign="bottom" font="global_title;68" foregroundColor="layer-a-title-foreground" backgroundColor="layer-a-background" transparent="1" />
-		<widget source="headleft" render="Listbox" position="140,180" size="1131,160" foregroundColor="layer-a-accent1" selectionDisabled="1" backgroundColor="layer-a-background" transparent="1" >
-			<convert type="TemplatedMultiContent">
-				{"template": [
-					MultiContentEntryText(pos= (27, 0), size=(1131, 100), font = 1, flags = RT_HALIGN_LEFT | RT_WRAP, text = 26), # Index 26 is the current directory + the current file.
-					MultiContentEntryText(pos = (27, 100), size = (200, 60), font = 0, flags = RT_HALIGN_LEFT, text = 16), # index 16 is the sort
-					MultiContentEntryText(pos = (280, 100), size = (160, 60), font = 0, flags = RT_HALIGN_LEFT, text = 1), # index 1 is a symbolic mode
-					MultiContentEntryText(pos = (440, 100), size = (200, 60), font = 0, flags = RT_HALIGN_RIGHT, text = 11), # index 11 is the scaled size
-					MultiContentEntryText(pos = (640, 100), size = (480, 60), font = 0, flags = RT_HALIGN_RIGHT, text = 13), # index 13 is the modification time
-					],
-					"fonts": [gFont("screen_text", 36),gFont("screen_text", 39)],
-					"itemHeight": 160,
-					"selectionEnabled": False
-				}
-			</convert>
-		</widget>
-		<widget source="headright" render="Listbox" position="1291,180" size="1131,160" foregroundColor="layer-a-accent1" backgroundColor="layer-a-background" selectionDisabled="1" transparent="1" >
-			<convert type="TemplatedMultiContent">
-				{"template": [
-					MultiContentEntryText(pos= (27, 0), size=(1131, 100), font = 1, flags = RT_HALIGN_LEFT | RT_WRAP, text = 26), # Index 26 is the current directory + the current file.
-					MultiContentEntryText(pos = (27, 100), size = (200, 60), font = 0, flags = RT_HALIGN_LEFT, text = 16), # index 16 is the sort
-					MultiContentEntryText(pos = (280, 100), size = (160, 60), font = 0, flags = RT_HALIGN_LEFT, text = 1), # index 1 is a symbolic mode
-					MultiContentEntryText(pos = (440, 100), size = (200, 60), font = 0, flags = RT_HALIGN_RIGHT, text = 11), # index 11 is the scaled size
-					MultiContentEntryText(pos = (640, 100), size = (480, 60), font = 0, flags = RT_HALIGN_RIGHT, text = 13), # index 13 is the modification time
-					],
-					"fonts": [gFont("screen_text", 36),gFont("screen_text", 39)],
-					"itemHeight": 160,
-					"selectionEnabled": False
-				}
-			</convert>
-		</widget>
-		<widget name="sortleft" position="151,284" size="0,0" font="screen_text;36" halign="left" foregroundColor="layer-a-accent1" backgroundColor="layer-a-background" transparent="1"/>
-		<widget name="sortright" position="1300,284" size="0,0" font="screen_text;36" halign="left" foregroundColor="layer-a-accent1" backgroundColor="layer-a-background" transparent="1"/>
-		<eLabel position="140,280" size="2280,3" backgroundColor="layer-a-accent2" />
-		<eLabel position="140,331" size="2280,3" backgroundColor="layer-a-accent2" />
-		<eLabel position="1280,280" size="3,960" backgroundColor="layer-a-accent2" />
-		<widget name="listleft" position="140,340" size="1131,900" itemHeight="60" font="screen_text;40" scrollbarSliderBorderWidth="0" scrollbarWidth="5" scrollbarSliderForegroundColor="scrollbarSlidercolor" scrollbarSliderBorderColor="scrollbarSliderbordercolor" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
-		<widget name="listright" position="1291,340" size="1131,900" itemHeight="60" font="screen_text;40" scrollbarSliderBorderWidth="0" scrollbarWidth="5" scrollbarSliderForegroundColor="scrollbarSlidercolor" scrollbarSliderBorderColor="scrollbarSliderbordercolor" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
-		<panel name="template1_1layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
-		<ePixmap position="1900,1271" size="163,80" zPosition="1" pixmap="buttons/ok.png" transparent="1" alphatest="blend" />
-		<ePixmap position="2091,1271" size="163,80" zPosition="1" pixmap="buttons/menu.png" transparent="1" alphatest="blend" />
-		<ePixmap position="2280,1271" size="163,80" zPosition="1" pixmap="buttons/key_exit.png" transparent="1" alphatest="blend" />
-		<widget name="quickselect" position="133,160" size="2293,1120" backgroundColor="text-background" foregroundColor="background-text" font="global_large_screen;133" halign="center" transparent="1" valign="center" zPosition="+1" />
-		<widget name="status" position="133,1173" size="2320,67" font="screen_text;40" backgroundColor="#00fff000" borderColor="#00000000" borderWidth="3" foregroundColor="#00ffffff" halign="center" valign="center" zPosition="+1" />
-	</screen>
-<!-- cf#_#start -->
 	<screen name="FileCommanderTextEditor" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="T_Title_L" />
 		<widget name="path" position="70,90" size="1040,50" font="screen_text;18" valign="center" foregroundColor="layer-a-accent1" backgroundColor="layer-a-background" transparent="1" />
 		<widget name="data" position="70,140" size="1140,480" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1"/>
 		<widget name="location" position="1110,90" size="100,50" font="screen_text;18" valign="center" foregroundColor="layer-a-accent1" backgroundColor="layer-a-background" transparent="1" />
 		<panel name="template1_1layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<ePixmap position="1045,635" size="81,40" zPosition="10" pixmap="buttons/ok.png" transparent="1" alphatest="blend" />
 		<ePixmap position="1140,635" size="81,40" zPosition="10" pixmap="buttons/key_exit.png" transparent="1" alphatest="blend" />
 	</screen>
@@ -2984,7 +2722,7 @@
 		<panel name="T_Title_L" />
 		<widget name="data" position="70,90" size="1140,520" font="screen_text;20" splitPosition="250" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1"/>
 		<panel name="template1_1layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<ePixmap position="1045,635" size="81,40" zPosition="10" pixmap="buttons/ok.png" transparent="1" alphatest="blend" />
 		<ePixmap position="1140,635" size="81,40" zPosition="10" pixmap="buttons/key_exit.png" transparent="1" alphatest="blend" />
 	</screen>
@@ -3003,21 +2741,21 @@
 		<widget name="path" position="70,90" size="1040,50" font="screen_text;18" valign="center" foregroundColor="layer-a-accent1" backgroundColor="layer-a-background" transparent="1"/>
 		<widget name="data" position="70,140" size="1140,480" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1"/>
 		<panel name="template1_1layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<ePixmap position="1045,635" size="81,40" zPosition="10" pixmap="buttons/ok.png" transparent="1" alphatest="blend" />
 		<ePixmap position="1140,635" size="81,40" zPosition="10" pixmap="buttons/key_exit.png" transparent="1" alphatest="blend" />
 	</screen>
 	<!-- File Commander -->
 	<screen name="RadioTimesEmulatorGUIScreen" position="0,0" size="1280,720" title="Setup" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="Setup"/>
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 	</screen>
 	<!-- Netflix -->
 	<screen name="NetflixEd" position="center,center" size="1280,720" title="Stalker Setup" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="T_Title" />
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -3027,7 +2765,7 @@
 		<panel name="T_Title" />
 		<widget name="config" position="70,100" size="700,510" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="__e-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -3039,7 +2777,7 @@
 		<panel name="T_Desc_810" />
 		<panel name="T_HelpWindow" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<widget source="VKeyIcon" render="FixedLabel" text="Keyboard" position="619,638" size="170,30" noWrap="1" zPosition="1" valign="center" font="global_button;20" halign="left" backgroundColor="layer-a-background" foregroundColor="layer-a-button-foreground" transparent="1">
 			<convert type="ConditionalShowHide" />
 		</widget>
@@ -3060,7 +2798,7 @@
 			</convert>
 		</widget>
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="moe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -3080,7 +2818,7 @@
 		</widget>
 		<widget name="thumbnail" position="0,0" size="100,72" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="moe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -3094,7 +2832,7 @@
 		<widget name="dislikes" position="220,350" size="210,20" font="screen_text;20" />
 		<widget name="published" position="70,380" size="300,20" font="screen_text;20" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -3118,7 +2856,7 @@
 					}
 				</convert>
 			</widget>
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="template1_2layer" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
@@ -3128,7 +2866,7 @@
 		<panel name="template1_2layer" />
 		<panel name="T_Title" />
 		<widget name="config" position="70,100" size="700,484" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" zPosition="3" itemHeight="30" font="screen_text;20" scrollbarMode="showNever" transparent="1" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="T_Img_Logo" />
 		<panel name="_oe-buttons_template1" />
 		<widget name="footnote" position="70,610" size="700,25" font="screen_text;16" halign="right" valign="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" />
@@ -3156,7 +2894,7 @@
 		<widget name="spinner_2" zPosition="1" position="784,282" size="16,16" transparent="1" alphatest="blend" />
 		<widget name="spinner_3" zPosition="1" position="800,282" size="16,16" transparent="1" alphatest="blend" />
 		<widget name="spinner_4" zPosition="1" position="816,282" size="16,16" transparent="1" alphatest="blend" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="template1_1layer" />
 		<panel name="T_Title" />
 	</screen>
@@ -3178,7 +2916,7 @@
 			</convert>
 		</widget>
 		<panel name="template1_1layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="T_Title" />
 		<ePixmap position="1045,635" size="81,40" zPosition="10" pixmap="MetrixHD/buttons/ok.png" transparent="1" alphatest="on" />
 		<ePixmap position="1140,635" size="81,40" zPosition="10" pixmap="MetrixHD/buttons/key_exit.png" transparent="1" alphatest="on" />
@@ -3215,7 +2953,7 @@
 		<widget name="spinner_2" zPosition="1" position="628,300" size="16,16" transparent="1" alphatest="blend" />
 		<widget name="spinner_3" zPosition="1" position="644,300" size="16,16" transparent="1" alphatest="blend" />
 		<widget name="spinner_4" zPosition="1" position="660,300" size="16,16" transparent="1" alphatest="blend" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="template1_1layer" />
 		<panel name="T_Title" />
 		<panel name="_oe-buttons_template2" />
@@ -3224,7 +2962,7 @@
 	<screen name="IPTVDirectorySelectorScreen" position="0,0" size="1280,720" title="" flags="wfNoBorder" backgroundColor="transparent">
 		<widget name="list" position="60,150" zPosition="2" size="1160,280" itemHeight="32" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" enableWrapAround="1" transparent="1" />
 		<widget name="curr_dir" position="60,100" zPosition="10" size="1160,50" halign="left" valign="center" font="screen_text; 20" backgroundColor="layer-a-background" foregroundColor="#66ccff" transparent="1" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="template1_1layer" />
 		<panel name="T_Title" />
 		<panel name="_oe-buttons_template2" />
@@ -3266,79 +3004,6 @@ except Exception:
 ]]></applet>
 	</screen>
 
-<!-- cf#_#rename --> 
-	<screen name="PlayerSelectorGrid" position="0,0" size="1280,720"  title="E2iPlayer" flags="wfNoBorder" backgroundColor="transparent">
-		<widget source="grid" render="Listbox" position="70,124" size="1140,476" conditional="grid" listOrientation="grid" scrollbarMode="showOnDemand" itemSpacing="20,20" itemAlignment="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground">
-			<templates>
-				<template name="Default" fonts="epg_text;19,epg_text;22,epg_text;25">
-					<mode name="default" itemHeight="145" itemWidth="145">
-						<pixmap index="0" position="22,22" size="100,100" alpha="blend"  scale="centerScaled" />
-						<text index="4" position="24,72" size="98,50" font="0" horizontalAlignment="center" verticalAlignment="bottom" wrap="wrap" foregroundColor="#000000" foregroundColorSelected="#000000" />
-						<text index="4" position="22,70" size="100,50" font="0" horizontalAlignment="center" verticalAlignment="bottom" wrap="wrap" foregroundColor="#ffffff" foregroundColorSelected="#ffffff" />
-					</mode>
-					<mode name="120" itemHeight="165" itemWidth="165">
-						<pixmap index="0" position="22,22" size="120,120" alpha="blend" scale="centerScaled" />
-						<text index="4" position="24,84" size="118,58" font="1" horizontalAlignment="center" verticalAlignment="bottom" wrap="wrap" foregroundColor="#000000" foregroundColorSelected="#000000" />
-						<text index="4" position="22,82" size="120,58" font="1" horizontalAlignment="center" verticalAlignment="bottom" wrap="wrap" foregroundColor="#ffffff" foregroundColorSelected="#ffffff" />
-					</mode>
-					<mode name="135" itemHeight="180" itemWidth="180">
-						<pixmap index="0" position="22,22" size="135,135" alpha="blend" scale="centerScaled" />
-						<text index="4" position="24,93" size="133,64" font="2" horizontalAlignment="center" verticalAlignment="bottom" wrap="wrap" foregroundColor="#000000" foregroundColorSelected="#000000" />
-						<text index="4" position="22,91" size="135,64" font="2" horizontalAlignment="center" verticalAlignment="bottom" wrap="wrap" foregroundColor="#ffffff" foregroundColorSelected="#ffffff" />
-					</mode>
-				</template>
-			</templates>
-		</widget>
-	</screen>
-<!-- cf#_#rename --> 
-	<screen name="PlayerSelectorGrid#_FHDscreen" position="0,0" size="1920,1080"  title="E2iPlayer" flags="wfNoBorder" backgroundColor="transparent">
-		<widget source="grid" render="Listbox" position="105,186" size="1710,714" conditional="grid" listOrientation="grid" scrollbarMode="showOnDemand" itemSpacing="30,30" itemAlignment="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground">
-			<templates>
-				<template name="Default" fonts="epg_text;19,epg_text;22,epg_text;25">
-					<mode name="default" itemHeight="145" itemWidth="145">
-						<pixmap index="0" position="22,22" size="100,100" alpha="blend"  scale="centerScaled" />
-						<text index="4" position="24,72" size="98,50" font="0" horizontalAlignment="center" verticalAlignment="bottom" wrap="wrap" foregroundColor="#000000" foregroundColorSelected="#000000" />
-						<text index="4" position="22,70" size="100,50" font="0" horizontalAlignment="center" verticalAlignment="bottom" wrap="wrap" foregroundColor="#ffffff" foregroundColorSelected="#ffffff" />
-					</mode>
-					<mode name="120" itemHeight="165" itemWidth="165">
-						<pixmap index="0" position="22,22" size="120,120" alpha="blend" scale="centerScaled" />
-						<text index="4" position="24,84" size="118,58" font="1" horizontalAlignment="center" verticalAlignment="bottom" wrap="wrap" foregroundColor="#000000" foregroundColorSelected="#000000" />
-						<text index="4" position="22,82" size="120,58" font="1" horizontalAlignment="center" verticalAlignment="bottom" wrap="wrap" foregroundColor="#ffffff" foregroundColorSelected="#ffffff" />
-					</mode>
-					<mode name="135" itemHeight="180" itemWidth="180">
-						<pixmap index="0" position="22,22" size="135,135" alpha="blend" scale="centerScaled" />
-						<text index="4" position="24,93" size="133,64" font="2" horizontalAlignment="center" verticalAlignment="bottom" wrap="wrap" foregroundColor="#000000" foregroundColorSelected="#000000" />
-						<text index="4" position="22,91" size="135,64" font="2" horizontalAlignment="center" verticalAlignment="bottom" wrap="wrap" foregroundColor="#ffffff" foregroundColorSelected="#ffffff" />
-					</mode>
-				</template>
-			</templates>
-		</widget>
-	</screen>
-<!-- cf#_#rename -->
-	<screen name="PlayerSelectorGrid#_WQHDscreen" position="0,0" size="2560,1440" title="E2iPlayer" flags="wfNoBorder" backgroundColor="transparent">
-		<widget source="grid" render="Listbox" position="140,248" size="2280,952" conditional="grid" listOrientation="grid" scrollbarMode="showOnDemand" itemSpacing="40,40" itemAlignment="center" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground">
-			<templates>
-				<template name="Default" fonts="epg_text;19,epg_text;22,epg_text;25">
-					<mode name="default" itemHeight="145" itemWidth="145">
-						<pixmap index="0" position="22,22" size="100,100" alpha="blend" scale="centerScaled" />
-						<text index="4" position="24,72" size="98,50" font="0" horizontalAlignment="center" verticalAlignment="bottom" wrap="wrap" foregroundColor="#000000" foregroundColorSelected="#000000" />
-						<text index="4" position="22,70" size="100,50" font="0" horizontalAlignment="center" verticalAlignment="bottom" wrap="wrap" foregroundColor="#ffffff" foregroundColorSelected="#ffffff" />
-					</mode>
-					<mode name="120" itemHeight="165" itemWidth="165">
-						<pixmap index="0" position="22,22" size="120,120" alpha="blend" scale="centerScaled" />
-						<text index="4" position="24,84" size="118,58" font="1" horizontalAlignment="center" verticalAlignment="bottom" wrap="wrap" foregroundColor="#000000" foregroundColorSelected="#000000" />
-						<text index="4" position="22,82" size="120,58" font="1" horizontalAlignment="center" verticalAlignment="bottom" wrap="wrap" foregroundColor="#ffffff" foregroundColorSelected="#ffffff" />
-					</mode>
-					<mode name="135" itemHeight="180" itemWidth="180">
-						<pixmap index="0" position="22,22" size="135,135" alpha="blend" scale="centerScaled" />
-						<text index="4" position="24,93" size="133,64" font="2" horizontalAlignment="center" verticalAlignment="bottom" wrap="wrap" foregroundColor="#000000" foregroundColorSelected="#000000" />
-						<text index="4" position="22,91" size="135,64" font="2" horizontalAlignment="center" verticalAlignment="bottom" wrap="wrap" foregroundColor="#ffffff" foregroundColorSelected="#ffffff" />
-					</mode>
-				</template>
-			</templates>
-		</widget>
-	</screen>
-<!-- cf#_#start -->
 	<screen name="PlayerSelectorScreen" position="0,0" size="1280,720"  title="E2iPlayer" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="T_Title_L" />
 		<widget name="statustext" position="458,36" size="450,50" font="epg_text;22" valign="center" halign="center" foregroundColor="layer-a-foreground" zPosition="0" />
@@ -3347,7 +3012,7 @@ except Exception:
 		<panel name="PlayerSelectorGrid" />
 		<panel name="template1_1layer" />
 		<panel name="moe-buttons_template2" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 	</screen>
 	
 
@@ -3358,7 +3023,7 @@ except Exception:
 		<widget name="playerlogo" position="60,110" size="200,90" zPosition="4" alphatest="blend" transparent="1" />
 		<widget name="title" position="300,92" size="920,32" font="screen_text;22" halign="left" valign="center" foregroundColor="#66ccff" backgroundColor="layer-a-background" zPosition="1" transparent="1" />
 		<widget name="list" position="300,136" size="920,474" itemHeight="36" font="screen_text;20" scrollbarMode="showOnDemand" scrollbarSliderBorderWidth="1" scrollbarForegroundColor="layer-a-selection-background" scrollbarBorderColor="layer-a-accent2" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="_oe-buttons_template2" />
 	</screen>
 
@@ -3368,7 +3033,7 @@ except Exception:
 		<panel name="T_Title" />
 		<widget name="status" position="70,92" size="1140,32" font="screen_text;22" halign="left" valign="center" foregroundColor="#66ccff" backgroundColor="layer-a-background" zPosition="1" transparent="1" />
 		<widget name="list" position="70,136" size="1140,474" itemHeight="36" font="screen_text;20" scrollbarMode="showOnDemand" scrollbarSliderBorderWidth="1" scrollbarForegroundColor="layer-a-selection-background" scrollbarBorderColor="layer-a-accent2" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="moe-buttons_template2" />
 	</screen>
 
@@ -3379,7 +3044,7 @@ except Exception:
 		<widget name="playerlogo" position="60,110" size="200,90" zPosition="4" alphatest="blend" transparent="1" />
 		<widget name="status" position="300,92" size="920,32" font="screen_text;22" halign="left" valign="center" foregroundColor="#66ccff" backgroundColor="layer-a-background" zPosition="1" transparent="1" />
 		<widget name="list" position="300,136" size="920,454" itemHeight="36" font="screen_text;20" scrollbarMode="showOnDemand" scrollbarSliderBorderWidth="1" scrollbarForegroundColor="layer-a-selection-background" scrollbarBorderColor="layer-a-accent2" enableWrapAround="1" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="_oe-buttons_template2" />
 	</screen>
 
@@ -3409,7 +3074,7 @@ except Exception:
 			</templates>
 		</widget>
 		<widget name="statustext" position="70,606" size="1140,26" font="screen_text;18" halign="center" valign="center" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1" />
-		<panel name="ScreenTemplateButtonBlue_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="_oe-buttons_template2" />
 	</screen>
 
@@ -3421,7 +3086,7 @@ except Exception:
 		<widget name="grid" position="150,132" size="980,440" conditional="grid" scrollbarMode="showAlways" scrollbarSliderBorderWidth="1" scrollbarForegroundColor="layer-a-selection-background" scrollbarBorderColor="layer-a-accent2" enableWrapAround="1" transparent="1" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" />
 		<widget name="statustext" position="70,576" size="1140,26" font="screen_text;18" halign="center" valign="center" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1" />
 		<widget name="hostinfo" position="70,604" size="1140,24" font="screen_text;16" halign="center" valign="center" noWrap="1" foregroundColor="layer-a-accent1" backgroundColor="layer-a-background" transparent="1" conditional="hostinfo" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="moe-buttons_template2" />
 	</screen>
 
@@ -3506,7 +3171,7 @@ except Exception:
 		<widget source="progsubline" render="Label" position="825,416" size="385,64" font="screen_info;20" valign="top" foregroundColor="layer-b-foreground" backgroundColor="layer-b-background" transparent="0" />
 		<widget source="progstatus" render="Label" position="825,488" size="385,92" font="screen_info;20" valign="top" foregroundColor="layer-b-foreground" backgroundColor="layer-b-background" transparent="0" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="_me-buttons_template1" />
 	</screen>
 
@@ -3570,7 +3235,7 @@ except Exception:
 		<widget source="e2mdb_cover" render="Pixmap" position="667,445" size="128,190" alphatest="blend" zPosition="35" scaleFlags="fill" />
 
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_Auto" />
 		<panel name="ime-buttons_template1" />
 	</screen>
 
@@ -3579,7 +3244,7 @@ except Exception:
 		<widget source="summary" render="Label" position="70,92" size="700,26" font="screen_info;18" halign="left" valign="center" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1" />
 		<widget name="pattern_list" position="70,124" size="700,478" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -3589,7 +3254,7 @@ except Exception:
 		<widget source="summary" render="Label" position="70,92" size="700,26" font="screen_info;18" halign="left" valign="center" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1" />
 		<widget name="source_list" position="70,124" size="700,478" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -3600,7 +3265,7 @@ except Exception:
 		<widget source="summary" render="Label" position="70,118" size="700,24" font="screen_info;18" halign="left" valign="center" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1" />
 		<widget name="service_list" position="70,148" size="700,454" font="screen_text;20" scrollbarMode="showOnDemand" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -3609,7 +3274,7 @@ except Exception:
 		<panel name="T_Title" />
 		<widget source="info" render="Label" position="70,100" size="700,502" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -3619,7 +3284,7 @@ except Exception:
 		<widget source="info" render="Label" position="70,100" size="700,502" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1" />
 		<panel name="_oe-buttons_template1" />
 		<panel name="template1_2layer" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="T_Img_Logo" />
 	</screen>
 
@@ -3627,7 +3292,7 @@ except Exception:
 		<panel name="T_Title" />
 		<widget source="info" render="Label" position="70,100" size="700,502" font="screen_text;20" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1" />
 		<panel name="_oe-buttons_template1" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="template1_2layer" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -3644,14 +3309,14 @@ except Exception:
 		<widget name="linkwarning" position="70,530" size="700,75" font="screen_text;18" foregroundColor="red" backgroundColor="layer-a-background" transparent="1" />
 		<widget name="qrcode" position="828,95" size="380,380" />
 		<widget name="qrhint" position="815,485" size="405,55" font="screen_info;20" horizontalAlignment="center" verticalAlignment="top" foregroundColor="layer-b-foreground" backgroundColor="layer-b-background" transparent="1" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="_he-buttons_template1" />
 	</screen>
 	<screen name="RemoteSupportLogs" title="Session Logs" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="template1_2layer" />
 		<panel name="T_Title" />
 		<widget name="list" position="70,100" size="700,480" itemHeight="30" font="screen_text;20" scrollbarMode="showOnDemand" enableWrapAround="1" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" foregroundColorSelected="layer-a-selection-foreground" backgroundColorSelected="layer-a-selection-background" transparent="1" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="_he-buttons_template1" />
 		<panel name="T_Img_Logo" />
 	</screen>
@@ -3720,7 +3385,7 @@ except Exception:
 		<widget source="key_page" render="Label" position="843,638" size="160,30" noWrap="1" valign="center" halign="left" font="global_button;18" foregroundColor="layer-a-button-foreground" backgroundColor="layer-a-background" transparent="1" />
 		<widget name="button_keypad" position="1005,642" size="35,25" alphatest="blend" zPosition="1" />
 		<widget source="key_keypad" render="Label" position="1045,638" size="170,30" noWrap="1" valign="center" halign="left" font="global_button;18" foregroundColor="layer-a-button-foreground" backgroundColor="layer-a-background" transparent="1" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="template1_1layer" />
 	</screen>
 	<screen name="openATVPost" position="0,0" size="1280,720" title="OpenATV Reader" flags="wfNoBorder" backgroundColor="transparent">
@@ -3776,7 +3441,7 @@ except Exception:
 		<widget name="vidlabel4" position="75,232" size="160,32" font="Regular;18" halign="center" valign="center" foregroundColor="layer-b-foreground" backgroundColor="layer-b-background" zPosition="2" />
 		<widget name="vidlabel5" position="75,232" size="160,32" font="Regular;18" halign="center" valign="center" foregroundColor="layer-b-foreground" backgroundColor="layer-b-background" zPosition="2" />
 		<widget name="button_green" pixmap="buttons/key_green.png" position="218,635" size="30,40" alphatest="blend" transparent="1" />
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="template1_1layer" />
 	</screen>
 	<screen name="openATVImage" position="0,0" size="1280,720" title="OpenATV Reader" flags="wfNoBorder" backgroundColor="transparent">
@@ -3805,7 +3470,7 @@ except Exception:
 				}
 			</convert>
 		</widget>
-		<panel name="ScreenTemplateAllColorButtons_template1" />
+		<panel name="T_Col_B_A" />
 		<panel name="template1_1layer" />
 	</screen>
 	<screen name="getNumber" position="center,center" size="260,80" title="OpenATV Reader" flags="wfNoBorder" backgroundColor="transparent">
