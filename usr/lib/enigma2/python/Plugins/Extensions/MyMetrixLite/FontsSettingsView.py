@@ -19,8 +19,10 @@
 #
 #######################################################################
 
+from os import remove
 from os.path import exists
-from enigma import ePicLoad
+
+from PIL import Image, ImageDraw, ImageFont
 
 from Components.ActionMap import ActionMap
 from Components.config import config, configfile, getConfigListEntry
@@ -31,6 +33,7 @@ from Components.Sources.StaticText import StaticText
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 from Tools.Directories import fileExists, resolveFilename, SCOPE_CURRENT_SKIN
+from Tools.LoadPixmap import LoadPixmap
 
 from . import _, PLUGIN_PATH
 
@@ -38,7 +41,8 @@ from . import _, PLUGIN_PATH
 
 
 class FontsSettingsView(ConfigListScreen, Screen):
-	FONT_IMAGE_PATH = PLUGIN_PATH + "/images/fonts/%s.png"
+	LABEL_FONT = "/usr/share/enigma2/MetrixHD/fonts/OpenSans-Regular.ttf"
+	PREVIEW_IMAGE = "/tmp/fontpreview.png"
 	MAIN_IMAGE_PATH = PLUGIN_PATH + "/images/%s.png"
 
 	skin = """
@@ -60,8 +64,7 @@ class FontsSettingsView(ConfigListScreen, Screen):
 	def __init__(self, session, args=None):
 		Screen.__init__(self, session)
 		self.skinName = "MetrixSettingsView"
-		self.picPath = self.FONT_IMAGE_PATH % "FFFFFF"
-		self.PicLoad = ePicLoad()
+		self.preview = None
 		self["Image"] = Pixmap()
 		self["description"] = Label()
 
@@ -101,7 +104,8 @@ class FontsSettingsView(ConfigListScreen, Screen):
 			"cancel": self.keyCancel
 		}, -1)
 
-		self.onLayoutFinish.append(self.UpdatePicture)
+		self.onLayoutFinish.append(self.ShowPicture)
+		self.onClose.append(self.removePreview)
 
 	def getMenuItemList(self):
 		char = 150
@@ -592,31 +596,73 @@ class FontsSettingsView(ConfigListScreen, Screen):
 			config.plugins.MyMetrixLiteFonts.infobartext_type.value = "/usr/share/enigma2/MetrixHD/fonts/HandelGotD.ttf"
 			config.plugins.MyMetrixLiteFonts.infobartext_scale.value = 100
 
+	def getPreviewFont(self):
+		# The font type is always followed by its scale.
+		result = None
+		current = self["config"].getCurrent()
+		if current and len(current) > 1:
+			items = self["config"].list
+			index = self["config"].getCurrentIndex()
+			if isinstance(current[1].value, int):
+				result = (items[index - 1][1].value, current[1].value)
+			elif current[1].value.endswith(".ttf"):
+				result = (current[1].value, items[index + 1][1].value)
+		return result
+
+	def createPreview(self, fontFile, scale, width, height):
+		def drawText(y, text, font, x=128, anchor="mm"):
+			draw.text((x * factor, y * factor), text, font=font, fill="#F0F0F0", anchor=anchor)
+
+		def getFont(fileName, size):
+			# The raqm layout can conflict with the libraries of Enigma2, the basic one is enough here.
+			return ImageFont.truetype(fileName, round(size * factor), layout_engine=ImageFont.Layout.BASIC)
+
+		# All positions are for a size of 256x256.
+		factor = min(width, height) / 256
+		image = Image.new("RGB", (width, height), "black")
+		draw = ImageDraw.Draw(image)
+		titleFont = getFont(self.LABEL_FONT, 14)
+		labelFont = getFont(self.LABEL_FONT, 11)
+		smallFont = getFont(fontFile, 20 * scale / 100)
+		largeFont = getFont(fontFile, 22 * scale / 100)
+		drawText(15, fontFile.split("/")[-1], titleFont)
+		draw.line((0, 27 * factor, width, 27 * factor), fill="#A0A0A0", width=round(factor))
+		drawText(40, "size: 20", labelFont, 9, "lm")
+		drawText(40, f"scale: {scale}%", labelFont, 247, "rm")
+		drawText(64, "abcdefghijklm", smallFont)
+		drawText(94, "nopqrstuvwxyz", smallFont)
+		drawText(124, "1234567890", smallFont)
+		drawText(150, "size: 22", labelFont, 9, "lm")
+		draw.rectangle((10 * factor, 162 * factor, 246 * factor, 246 * factor), outline="#A0A0A0", width=round(factor))
+		drawText(184, "openATV", largeFont)
+		drawText(224, "MetrixHD", largeFont)
+		image.save(self.PREVIEW_IMAGE, compress_level=1)
+
+	def removePreview(self):
+		if exists(self.PREVIEW_IMAGE):
+			remove(self.PREVIEW_IMAGE)
+
 	def GetPicturePath(self):
-		returnValue = str(self["config"].getCurrent()[1].value).split('/')[-1]
-		if len(returnValue) <= 3:
-			returnValue = "scale_75-100-125"
-		picturepath = resolveFilename(SCOPE_CURRENT_SKIN, f"mymetrixlite/fonts/{returnValue}.png")
+		picturepath = resolveFilename(SCOPE_CURRENT_SKIN, "mymetrixlite/MyMetrixLiteFont.png")
 		if not fileExists(picturepath):
-			picturepath = self.FONT_IMAGE_PATH % returnValue
-			if not fileExists(picturepath):
-				picturepath = resolveFilename(SCOPE_CURRENT_SKIN, "mymetrixlite/MyMetrixLiteFont.png")
-				if not fileExists(picturepath):
-					picturepath = self.MAIN_IMAGE_PATH % "MyMetrixLiteFont"
+			picturepath = self.MAIN_IMAGE_PATH % "MyMetrixLiteFont"
 		return picturepath
 
-	def UpdatePicture(self):
-		self.PicLoad.PictureData.get().append(self.DecodePicture)
-		self.onLayoutFinish.append(self.ShowPicture)
-
 	def ShowPicture(self):
-		self.PicLoad.setPara([self["Image"].instance.size().width(), self["Image"].instance.size().height(), 1, 1, 0, 1, "#00000000"])
-		self.PicLoad.startDecode(self.GetPicturePath())
+		preview = self.getPreviewFont()
+		if preview is None or preview != self.preview:
+			self.preview = preview
+			picturepath = self.GetPicturePath()
+			if preview:
+				size = self["Image"].instance.size()
+				try:
+					self.createPreview(*preview, size.width(), size.height())
+					picturepath = self.PREVIEW_IMAGE
+				except (OSError, ValueError) as err:
+					print(f"[MyMetrixLite] Error: Unable to create the preview for '{preview[0]}'!  ({err})")
+			# The preview always has the same file name, so it must not be cached.
+			self["Image"].instance.setPixmap(LoadPixmap(picturepath, cached=False))
 		self.showHelperText()
-
-	def DecodePicture(self, PicInfo=""):
-		ptr = self.PicLoad.getData()
-		self["Image"].instance.setPixmap(ptr)
 
 	def keyDown(self):
 		self["config"].instance.moveSelection(self["config"].instance.moveDown)
