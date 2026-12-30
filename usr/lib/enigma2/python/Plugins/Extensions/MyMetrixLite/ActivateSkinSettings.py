@@ -178,6 +178,12 @@ class ActivateSkinSettings:
 			SKIN_DESIGN_TARGET = ROOTPATH + "skin_design.mySkin.xml"
 			SKIN_DESIGN_TARGET_TMP = SKIN_DESIGN_TARGET + ".tmp"
 
+			# Screens with fixed values for each resolution. skin_base.xml always includes the HD file.
+			SKIN_RESOLUTION_HD_SOURCE = ROOTPATH + "skin_resolution_HD.xml"
+			SKIN_RESOLUTION_SOURCE = ROOTPATH + f"skin_resolution_{self.EHDres}.xml"
+			SKIN_RESOLUTION_TARGET = ROOTPATH + "skin_resolution.mySkin.xml"
+			SKIN_RESOLUTION_TARGET_TMP = SKIN_RESOLUTION_TARGET + ".tmp"
+
 			skinfiles = [(SKIN_SOURCE, SKIN_TARGET, SKIN_TARGET_TMP),
 						(SKIN_TEMPLATES_SOURCE, SKIN_TEMPLATES_TARGET, SKIN_TEMPLATES_TARGET_TMP),
 						(SKIN_INFOBAR_SOURCE, SKIN_INFOBAR_TARGET, SKIN_INFOBAR_TARGET_TMP),
@@ -190,7 +196,8 @@ class ActivateSkinSettings:
 						(SKIN_OPENATV_SOURCE, SKIN_OPENATV_TARGET, SKIN_OPENATV_TARGET_TMP),
 						(SKIN_PLUGINS_SOURCE, SKIN_PLUGINS_TARGET, SKIN_PLUGINS_TARGET_TMP),
 						(SKIN_UNCHECKED_SOURCE, SKIN_UNCHECKED_TARGET, SKIN_UNCHECKED_TARGET_TMP),
-						(SKIN_DESIGN_SOURCE, SKIN_DESIGN_TARGET, SKIN_DESIGN_TARGET_TMP)]
+						(SKIN_DESIGN_SOURCE, SKIN_DESIGN_TARGET, SKIN_DESIGN_TARGET_TMP),
+						(SKIN_RESOLUTION_SOURCE, SKIN_RESOLUTION_TARGET, SKIN_RESOLUTION_TARGET_TMP)]
 			buttons = [
 						('info.png', _('INFO')),
 						('key_audio.png', _('AUDIO')),
@@ -1141,6 +1148,7 @@ class ActivateSkinSettings:
 			skinSearchAndReplace.append([SKIN_UNCHECKED_SOURCE, SKIN_UNCHECKED_TARGET])
 			skinSearchAndReplace.append([SKIN_TEMPLATES_SOURCE, SKIN_TEMPLATES_TARGET])
 			skinSearchAndReplace.append([SKIN_DESIGN_SOURCE, SKIN_DESIGN_TARGET])
+			skinSearchAndReplace.append([SKIN_RESOLUTION_HD_SOURCE, SKIN_RESOLUTION_TARGET])
 
 			# rootContent: skin.xml und skin.MySkin.xml werden zu dünnen Include-Stubs.
 			# Enigma2 verarbeitet den <include>-Tag in loadSingleSkinData (skin.py) und lädt
@@ -1241,6 +1249,8 @@ class ActivateSkinSettings:
 				self.EHDtxt = 'Standard HD'
 				skinline_error = self.skinline_error
 				self.skinline_error = False
+				# Use the HD values, not the ones of the failed resolution.
+				skinfiles = [(SKIN_RESOLUTION_HD_SOURCE, x[1], x[2]) if x[0] == SKIN_RESOLUTION_SOURCE else x for x in skinfiles]
 				for file in skinfiles:
 					if exists(file[2]):
 						self.optionEHD(file[2], file[1])
