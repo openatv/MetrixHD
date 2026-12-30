@@ -38,7 +38,7 @@ from Tools.Directories import SCOPE_CONFIG, SCOPE_SKINS, resolveFilename
 from Tools.Weatherinfo import Weatherinfo
 
 from . import _
-from .ActivateSkinSettings import applySkinSettings
+from .SkinConfig import initConfigs
 
 #############################################################
 config.plugins.MetrixWeather = ConfigSubsection()
@@ -428,7 +428,7 @@ def sessionmain(reason, session, **kwargs):
 
 def autostart(reason, **kwargs):
 	if reason == 0:
-		applySkinSettings(fullInit=True)
+		initConfigs()
 
 
 def info(reason, session, **kwargs):

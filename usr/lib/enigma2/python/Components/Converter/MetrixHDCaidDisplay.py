@@ -24,7 +24,7 @@ from Components.Element import cached
 from Components.Converter.Poll import Poll
 from Components.config import config
 import six
-from Plugins.Extensions.MyMetrixLite.__init__ import initOtherConfig
+from Plugins.Extensions.MyMetrixLite.SkinConfig import initOtherConfig
 
 
 class MetrixHDCaidDisplay(Poll, Converter, object):

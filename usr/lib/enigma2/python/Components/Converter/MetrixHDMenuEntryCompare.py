@@ -2,7 +2,7 @@ from Components.Converter.Converter import Converter
 from Components.Element import cached
 from Components.config import config
 
-from Plugins.Extensions.MyMetrixLite.__init__ import initOtherConfig
+from Plugins.Extensions.MyMetrixLite.SkinConfig import initOtherConfig
 
 
 class MetrixHDMenuEntryCompare(Converter, object):

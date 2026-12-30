@@ -11,7 +11,7 @@ from enigma import ePixmap, eServiceReference, getDesktop, iServiceInformation
 from Components.config import config
 from Components.Renderer.Picon import getPiconName
 from Components.Renderer.Renderer import Renderer
-from Plugins.Extensions.MyMetrixLite.__init__ import initOtherConfig
+from Plugins.Extensions.MyMetrixLite.SkinConfig import initOtherConfig
 from Tools.Directories import SCOPE_CURRENT_SKIN, SCOPE_SKIN_IMAGE, resolveFilename
 from Tools.LoadPixmap import LoadPixmap
 

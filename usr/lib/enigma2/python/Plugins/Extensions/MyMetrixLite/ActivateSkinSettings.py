@@ -32,7 +32,8 @@ from PIL import Image, ImageDraw, ImageFont
 from Components.config import config, configfile
 from Components.NimManager import nimmanager
 
-from . import _, appendSkinFile, initColorsConfig, initFontsConfig, initOtherConfig, initWeatherConfig
+from . import _, appendSkinFile
+from .SkinConfig import initConfigs
 
 
 #############################################################
@@ -76,7 +77,7 @@ class ActivateSkinSettings:
 #				print('MetrixHD is not the primary skin or runs with default settings. No restore action needed!')
 #				return 0
 			from Components.PluginComponent import plugins  # need for fast restore in skin.py
-		self.initConfigs()
+		initConfigs()
 		self.CheckSettings()
 		if self.ErrorCode is None:
 			if self.silent:
@@ -85,12 +86,6 @@ class ActivateSkinSettings:
 				self.ErrorCode = 'unknown', _('Error, unknown Result!')
 		print("WriteSkin:", self.ErrorCode)
 		return self.ErrorCode
-
-	def initConfigs(self):
-		initOtherConfig()
-		initColorsConfig()
-		initWeatherConfig()
-		initFontsConfig()
 
 	def getEHDSettings(self, onlyCheck=False):
 		EHDtested = True
@@ -1867,8 +1862,3 @@ class ActivateSkinSettings:
 			</widget>'''
 
 		return ""
-
-
-# applySkinSettings taken from OverlayHD
-def applySkinSettings(fullInit=False):
-	ActivateSkinSettings().initConfigs()

@@ -38,7 +38,7 @@ from .ColorsSettingsView import ColorsSettingsView
 from .WeatherSettingsView import WeatherSettingsView
 from .OtherSettingsView import OtherSettingsView
 from .FontsSettingsView import FontsSettingsView
-from .ActivateSkinSettings import ActivateSkinSettings
+from .SkinConfig import initConfigs
 
 #############################################################
 
@@ -242,7 +242,7 @@ class BackupSettingsView(ConfigListScreen, Screen):
 		self.writeFile()
 		configfile.save()
 		self.message(_("Settings successfully restored."), MessageBox.TYPE_INFO)
-		ActivateSkinSettings().initConfigs()
+		initConfigs()
 		self.close()
 
 	def message(self, text, type):
