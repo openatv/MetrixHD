@@ -1529,7 +1529,7 @@ for x in self.additionalWidgets:
 	<screen name="Volume" position="40,40" size="335,71" title="Volume" flags="wfNoBorder" backgroundColor="transparent" zPosition="99" ignoreWidgets="VolumeText">
 		<widget name="Volume" position="78,33" size="178,5" zPosition="3" foregroundColor="layer-a-progress" transparent="1" />
 		<ePixmap position="8,4" size="64,64" zPosition="1" pixmap="icons/volume.png" transparent="1" alphatest="blend" />
-		<widget font="screen_info;40" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" halign="center" valign="bottom" render="MetrixHDVolumeText" source="global.CurrentTime" position="250,12" size="85,50" zPosition="20" transparent="1" />
+		<widget font="screen_info;40" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" halign="center" valign="bottom" render="VolumeText" source="global.CurrentTime" position="250,12" size="85,50" zPosition="20" transparent="1" />
 		<eLabel position="78,35" size="178,1" backgroundColor="layer-a-accent1" foregroundColor="layer-a-accent1" />
 		<eLabel position="1,1" size="333,69" backgroundColor="layer-a-background" zPosition="-1" transparent="0" />
 		<eLabel position="0,0" size="335,71" backgroundColor="layer-b-background" zPosition="-2" transparent="0" />
@@ -1698,7 +1698,7 @@ if len(listitems.list) &gt; 2:
 		<widget source="ServiceEvent" render="Label" position="810,125" size="395,65" font="epg_event;24" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="0" halign="center" valign="center">
 			<convert type="EventName">Name</convert>
 		</widget>
-		<widget source="ServiceEvent" render="MetrixHDSingleEpgList" position="815,460" size="385,50" font="epg_info;19" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" noWrap="1" transparent="0" />
+		<widget source="ServiceEvent" render="SingleEpgList" maxEvents="9" position="815,460" size="385,50" font="epg_info;19" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" noWrap="1" transparent="0" />
 		<panel name="RTSB_ChannelSelectionRadio_list_plus_description" />
 	</screen>
 	<screen name="ChannelSelectionRadioDABWithEPG" position="0,0" size="1280,720" title="Radio Channel Selection" zPosition="-10" flags="wfNoBorder" backgroundColor="transparent">
@@ -2360,7 +2360,7 @@ if len(listitems.list) &gt; 2:
 		<widget source="ServiceEvent" render="Label" position="785,345" size="420,30" font="epg_text;22" zPosition="2" backgroundColor="layer-b-background" foregroundColor="layer-b-foreground" transparent="0" halign="left" >
 			<convert type="EventName">Name</convert>
 		</widget>
-		<widget source="ServiceEvent" render="MetrixHDPrimeTime" position="785,602" size="420,30" font="epg_text;19" zPosition="2" backgroundColor="layer-b-background" foregroundColor="layer-b-foreground" noWrap="1" transparent="1" />
+		<widget source="ServiceEvent" render="PrimeTime" position="785,602" size="420,30" font="epg_text;19" zPosition="2" backgroundColor="layer-b-background" foregroundColor="layer-b-foreground" noWrap="1" transparent="1" />
 		<widget source="ServiceEvent" render="Label" position="815,638" size="120,30" font="epg_event;20" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" transparent="1" halign="right" valign="center"> 
 			<convert type="EventTime">Remaining</convert> 
 			<convert type="RemainingToText"></convert> 
