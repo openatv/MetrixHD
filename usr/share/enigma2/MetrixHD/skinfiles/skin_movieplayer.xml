@@ -210,6 +210,11 @@
 		<eLabel position="60,90" size="1160,1" backgroundColor="layer-a-title-foreground" />
 		<panel name="T_Col_B_Auto" />
 	</screen>
+	<screen name="AMLButtons">
+		<ePixmap position="950,635" size="81,40" zPosition="10" pixmap="buttons/info.png" transparent="1" alphatest="blend" />
+		<ePixmap position="1045,635" size="81,40" zPosition="10" pixmap="buttons/menu.png" transparent="1" alphatest="blend" />
+		<ePixmap position="1140,635" size="81,40" zPosition="10" pixmap="buttons/key_exit.png" transparent="1" alphatest="blend" />
+	</screen>
 	<screen name="AMLAdvanced">
 		<panel name="AMLFrame" />
 		<widget name="list" position="60,110" size="750,490" scrollbarMode="showOnDemand" font="epg_text;20" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
@@ -217,40 +222,44 @@
 		<widget name="waitingtext" position="60,110" size="750,490" font="epg_text;24" halign="center" valign="center" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1" zPosition="2" />
 		<widget source="MovieBackdrop" render="Pixmap" position="840,110" size="380,214" scaleFlags="centerScaled" alphatest="blend" transparent="1" />
 		<widget source="MoviePoster" render="Pixmap" position="850,120" size="106,159" scaleFlags="centerScaled" alphatest="blend" transparent="1" />
-		<widget source="MovieTitle" render="Label" position="840,338" size="380,62" font="epg_event;26" foregroundColor="layer-a-title-foreground" transparent="1" />
+		<widget source="MovieTitle" render="Label" position="840,338" size="380,74" font="epg_event;26" foregroundColor="layer-a-title-foreground" transparent="1" />
 		<widget source="MovieDetails" render="Label" position="840,412" size="380,44" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" />
 		<widget source="MovieDescription" render="Label" position="840,472" size="380,128" font="epg_info;20" foregroundColor="layer-a-foreground" transparent="1" scrollText="direction=top, startDelay=3000, endDelay=4000, stepDelay=100, stepSize=1, repeat=-1, mode=cached" />
 		<eLabel position="60,616" size="1160,1" backgroundColor="layer-a-title-foreground" />
 	</screen>
 	<screen name="MovieSelectionAdvanced" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent" simpleScreen="MovieSelectionAdvancedSimple" base="MovieSelection" label="Metrix: artwork and information" libraryScreen="MovieLibrarySelection">
 		<panel name="AMLAdvanced" />
-		<widget name="freeDiskSpace" position="820,638" size="400,30" font="epg_text;18" halign="right" foregroundColor="layer-a-foreground" transparent="1" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget name="freeDiskSpace" position="60,680" size="400,26" font="epg_text;18" halign="left" foregroundColor="layer-a-foreground" transparent="1" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="MovieLibrarySelection" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent" simpleScreen="MovieSelectionAdvancedSimple">
 		<panel name="AMLAdvanced" />
-		<widget source="status" render="Label" position="820,638" size="400,30" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget source="status" render="Label" position="60,680" size="400,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="left" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="AMLAdvancedSimple">
 		<panel name="AMLFrame" />
 		<widget name="list" position="60,110" size="750,490" scrollbarMode="showOnDemand" font="epg_text;20" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<widget name="chosenletter" position="60,110" size="750,490" font="epg_text;100" halign="center" valign="center" foregroundColor="layer-a-title-foreground" transparent="1" zPosition="3" />
 		<widget name="waitingtext" position="60,110" size="750,490" font="epg_text;24" halign="center" valign="center" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1" zPosition="2" />
-		<widget source="MovieTitle" render="Label" position="840,110" size="380,62" font="epg_event;26" foregroundColor="layer-a-title-foreground" transparent="1" />
+		<widget source="MovieTitle" render="Label" position="840,110" size="380,74" font="epg_event;26" foregroundColor="layer-a-title-foreground" transparent="1" />
 		<widget source="MovieDetails" render="Label" position="840,184" size="380,44" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" />
 		<widget source="MovieDescription" render="Label" position="840,244" size="380,356" font="epg_info;20" foregroundColor="layer-a-foreground" transparent="1" scrollText="direction=top, startDelay=3000, endDelay=4000, stepDelay=100, stepSize=1, repeat=-1, mode=cached" />
 		<eLabel position="60,616" size="1160,1" backgroundColor="layer-a-title-foreground" />
 	</screen>
 	<screen name="MovieSelectionAdvancedSimple" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="AMLAdvancedSimple" />
-		<widget name="freeDiskSpace" position="820,638" size="400,30" font="epg_text;18" halign="right" foregroundColor="layer-a-foreground" transparent="1" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget name="freeDiskSpace" position="60,680" size="400,26" font="epg_text;18" halign="left" foregroundColor="layer-a-foreground" transparent="1" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="MovieLibrarySelectionSimple" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="AMLAdvancedSimple" />
-		<widget source="status" render="Label" position="820,638" size="400,30" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget source="status" render="Label" position="60,680" size="400,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="left" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="AMLWide">
 		<panel name="AMLFrame" />
@@ -261,13 +270,15 @@
 	</screen>
 	<screen name="MovieSelectionWide" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent" simpleScreen="MovieSelectionWideSimple" base="MovieSelection" label="Metrix: wide movie list" libraryScreen="MovieLibraryWide">
 		<panel name="AMLWide" />
-		<widget name="freeDiskSpace" position="820,638" size="400,30" font="epg_text;18" halign="right" foregroundColor="layer-a-foreground" transparent="1" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget name="freeDiskSpace" position="60,680" size="400,26" font="epg_text;18" halign="left" foregroundColor="layer-a-foreground" transparent="1" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="MovieLibraryWide" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent" simpleScreen="MovieSelectionWideSimple">
 		<panel name="AMLWide" />
-		<widget source="status" render="Label" position="820,638" size="400,30" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget source="status" render="Label" position="60,680" size="400,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="left" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="AMLWideSimple">
 		<panel name="AMLFrame" />
@@ -278,13 +289,15 @@
 	</screen>
 	<screen name="MovieSelectionWideSimple" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="AMLWideSimple" />
-		<widget name="freeDiskSpace" position="820,638" size="400,30" font="epg_text;18" halign="right" foregroundColor="layer-a-foreground" transparent="1" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget name="freeDiskSpace" position="60,680" size="400,26" font="epg_text;18" halign="left" foregroundColor="layer-a-foreground" transparent="1" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="MovieLibraryWideSimple" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="AMLWideSimple" />
-		<widget source="status" render="Label" position="820,638" size="400,30" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget source="status" render="Label" position="60,680" size="400,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="left" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="AMLClassicLeft">
 		<panel name="AMLFrame" />
@@ -292,40 +305,44 @@
 		<widget name="chosenletter" position="450,110" size="770,490" font="epg_text;100" halign="center" valign="center" foregroundColor="layer-a-title-foreground" transparent="1" zPosition="3" />
 		<widget name="waitingtext" position="450,110" size="770,490" font="epg_text;24" halign="center" valign="center" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1" zPosition="2" />
 		<widget source="MoviePoster" render="Pixmap" position="60,110" size="130,195" scaleFlags="centerScaled" alphatest="blend" transparent="1" />
-		<widget source="MovieTitle" render="Label" position="60,322" size="360,62" font="epg_event;26" foregroundColor="layer-a-title-foreground" transparent="1" />
+		<widget source="MovieTitle" render="Label" position="60,322" size="360,74" font="epg_event;26" foregroundColor="layer-a-title-foreground" transparent="1" />
 		<widget source="MovieDetails" render="Label" position="60,396" size="360,44" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" />
 		<widget source="MovieDescription" render="Label" position="60,456" size="360,144" font="epg_info;20" foregroundColor="layer-a-foreground" transparent="1" scrollText="direction=top, startDelay=3000, endDelay=4000, stepDelay=100, stepSize=1, repeat=-1, mode=cached" />
 		<eLabel position="60,616" size="1160,1" backgroundColor="layer-a-title-foreground" />
 	</screen>
 	<screen name="MovieSelectionClassicLeft" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent" simpleScreen="MovieSelectionClassicLeftSimple" base="MovieSelection" label="Metrix: classic details on the left (EMC)" libraryScreen="MovieLibraryClassicLeft">
 		<panel name="AMLClassicLeft" />
-		<widget name="freeDiskSpace" position="820,638" size="400,30" font="epg_text;18" halign="right" foregroundColor="layer-a-foreground" transparent="1" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget name="freeDiskSpace" position="60,680" size="400,26" font="epg_text;18" halign="left" foregroundColor="layer-a-foreground" transparent="1" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="MovieLibraryClassicLeft" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent" simpleScreen="MovieSelectionClassicLeftSimple">
 		<panel name="AMLClassicLeft" />
-		<widget source="status" render="Label" position="820,638" size="400,30" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget source="status" render="Label" position="60,680" size="400,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="left" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="AMLClassicLeftSimple">
 		<panel name="AMLFrame" />
 		<widget name="list" position="450,110" size="770,490" scrollbarMode="showOnDemand" font="epg_text;20" backgroundColor="layer-a-background" foregroundColor="layer-a-foreground" backgroundColorSelected="layer-a-selection-background" foregroundColorSelected="layer-a-selection-foreground" transparent="1" />
 		<widget name="chosenletter" position="450,110" size="770,490" font="epg_text;100" halign="center" valign="center" foregroundColor="layer-a-title-foreground" transparent="1" zPosition="3" />
 		<widget name="waitingtext" position="450,110" size="770,490" font="epg_text;24" halign="center" valign="center" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1" zPosition="2" />
-		<widget source="MovieTitle" render="Label" position="60,110" size="360,62" font="epg_event;26" foregroundColor="layer-a-title-foreground" transparent="1" />
+		<widget source="MovieTitle" render="Label" position="60,110" size="360,74" font="epg_event;26" foregroundColor="layer-a-title-foreground" transparent="1" />
 		<widget source="MovieDetails" render="Label" position="60,184" size="360,44" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" />
 		<widget source="MovieDescription" render="Label" position="60,244" size="360,356" font="epg_info;20" foregroundColor="layer-a-foreground" transparent="1" scrollText="direction=top, startDelay=3000, endDelay=4000, stepDelay=100, stepSize=1, repeat=-1, mode=cached" />
 		<eLabel position="60,616" size="1160,1" backgroundColor="layer-a-title-foreground" />
 	</screen>
 	<screen name="MovieSelectionClassicLeftSimple" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="AMLClassicLeftSimple" />
-		<widget name="freeDiskSpace" position="820,638" size="400,30" font="epg_text;18" halign="right" foregroundColor="layer-a-foreground" transparent="1" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget name="freeDiskSpace" position="60,680" size="400,26" font="epg_text;18" halign="left" foregroundColor="layer-a-foreground" transparent="1" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="MovieLibraryClassicLeftSimple" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="AMLClassicLeftSimple" />
-		<widget source="status" render="Label" position="820,638" size="400,30" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget source="status" render="Label" position="60,680" size="400,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="left" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="AMLClassicBottom">
 		<panel name="AMLFrame" />
@@ -340,13 +357,15 @@
 	</screen>
 	<screen name="MovieSelectionClassicBottom" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent" simpleScreen="MovieSelectionClassicBottomSimple" base="MovieSelection" label="Metrix: classic details below the list (EMC)" libraryScreen="MovieLibraryClassicBottom">
 		<panel name="AMLClassicBottom" />
-		<widget name="freeDiskSpace" position="820,638" size="400,30" font="epg_text;18" halign="right" foregroundColor="layer-a-foreground" transparent="1" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget name="freeDiskSpace" position="60,680" size="400,26" font="epg_text;18" halign="left" foregroundColor="layer-a-foreground" transparent="1" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="MovieLibraryClassicBottom" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent" simpleScreen="MovieSelectionClassicBottomSimple">
 		<panel name="AMLClassicBottom" />
-		<widget source="status" render="Label" position="820,638" size="400,30" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget source="status" render="Label" position="60,680" size="400,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="left" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="AMLClassicBottomSimple">
 		<panel name="AMLFrame" />
@@ -360,13 +379,15 @@
 	</screen>
 	<screen name="MovieSelectionClassicBottomSimple" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="AMLClassicBottomSimple" />
-		<widget name="freeDiskSpace" position="820,638" size="400,30" font="epg_text;18" halign="right" foregroundColor="layer-a-foreground" transparent="1" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget name="freeDiskSpace" position="60,680" size="400,26" font="epg_text;18" halign="left" foregroundColor="layer-a-foreground" transparent="1" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="MovieLibraryClassicBottomSimple" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="AMLClassicBottomSimple" />
-		<widget source="status" render="Label" position="820,638" size="400,30" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget source="status" render="Label" position="60,680" size="400,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="left" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="AMLClassicLeftPreview">
 		<panel name="AMLFrame" />
@@ -375,20 +396,22 @@
 		<widget name="waitingtext" position="450,110" size="770,490" font="epg_text;24" halign="center" valign="center" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1" zPosition="2" />
 		<widget source="session.VideoPicture" render="Pig" position="60,110" size="360,203" zPosition="1" />
 		<widget source="MoviePoster" render="Pixmap" position="60,328" size="100,150" scaleFlags="centerScaled" alphatest="blend" transparent="1" />
-		<widget source="MovieTitle" render="Label" position="174,328" size="246,60" font="epg_event;26" foregroundColor="layer-a-title-foreground" transparent="1" />
+		<widget source="MovieTitle" render="Label" position="174,328" size="246,72" font="epg_event;26" foregroundColor="layer-a-title-foreground" transparent="1" />
 		<widget source="MovieDetails" render="Label" position="174,400" size="246,68" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" />
 		<widget source="MovieDescription" render="Label" position="60,488" size="360,112" font="epg_info;20" foregroundColor="layer-a-foreground" transparent="1" scrollText="direction=top, startDelay=3000, endDelay=4000, stepDelay=100, stepSize=1, repeat=-1, mode=cached" />
 		<eLabel position="60,616" size="1160,1" backgroundColor="layer-a-title-foreground" />
 	</screen>
 	<screen name="MovieSelectionClassicLeftPreview" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent" simpleScreen="MovieSelectionClassicLeftPreviewSimple" base="MovieSelection" label="Metrix: classic left preview (EMC)" libraryScreen="MovieLibraryClassicLeftPreview">
 		<panel name="AMLClassicLeftPreview" />
-		<widget name="freeDiskSpace" position="820,638" size="400,30" font="epg_text;18" halign="right" foregroundColor="layer-a-foreground" transparent="1" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget name="freeDiskSpace" position="60,680" size="400,26" font="epg_text;18" halign="left" foregroundColor="layer-a-foreground" transparent="1" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="MovieLibraryClassicLeftPreview" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent" simpleScreen="MovieSelectionClassicLeftPreviewSimple">
 		<panel name="AMLClassicLeftPreview" />
-		<widget source="status" render="Label" position="820,638" size="400,30" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget source="status" render="Label" position="60,680" size="400,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="left" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="AMLClassicLeftPreviewSimple">
 		<panel name="AMLFrame" />
@@ -396,20 +419,22 @@
 		<widget name="chosenletter" position="450,110" size="770,490" font="epg_text;100" halign="center" valign="center" foregroundColor="layer-a-title-foreground" transparent="1" zPosition="3" />
 		<widget name="waitingtext" position="450,110" size="770,490" font="epg_text;24" halign="center" valign="center" foregroundColor="layer-a-foreground" backgroundColor="layer-a-background" transparent="1" zPosition="2" />
 		<widget source="session.VideoPicture" render="Pig" position="60,110" size="360,203" zPosition="1" />
-		<widget source="MovieTitle" render="Label" position="60,328" size="360,60" font="epg_event;26" foregroundColor="layer-a-title-foreground" transparent="1" />
+		<widget source="MovieTitle" render="Label" position="60,328" size="360,72" font="epg_event;26" foregroundColor="layer-a-title-foreground" transparent="1" />
 		<widget source="MovieDetails" render="Label" position="60,400" size="360,68" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" />
 		<widget source="MovieDescription" render="Label" position="60,488" size="360,112" font="epg_info;20" foregroundColor="layer-a-foreground" transparent="1" scrollText="direction=top, startDelay=3000, endDelay=4000, stepDelay=100, stepSize=1, repeat=-1, mode=cached" />
 		<eLabel position="60,616" size="1160,1" backgroundColor="layer-a-title-foreground" />
 	</screen>
 	<screen name="MovieSelectionClassicLeftPreviewSimple" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="AMLClassicLeftPreviewSimple" />
-		<widget name="freeDiskSpace" position="820,638" size="400,30" font="epg_text;18" halign="right" foregroundColor="layer-a-foreground" transparent="1" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget name="freeDiskSpace" position="60,680" size="400,26" font="epg_text;18" halign="left" foregroundColor="layer-a-foreground" transparent="1" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="MovieLibraryClassicLeftPreviewSimple" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="AMLClassicLeftPreviewSimple" />
-		<widget source="status" render="Label" position="820,638" size="400,30" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget source="status" render="Label" position="60,680" size="400,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="left" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="AMLClassicBottomPreview">
 		<panel name="AMLFrame" />
@@ -425,13 +450,15 @@
 	</screen>
 	<screen name="MovieSelectionClassicBottomPreview" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent" simpleScreen="MovieSelectionClassicBottomPreviewSimple" base="MovieSelection" label="Metrix: classic bottom preview (EMC)" libraryScreen="MovieLibraryClassicBottomPreview">
 		<panel name="AMLClassicBottomPreview" />
-		<widget name="freeDiskSpace" position="820,638" size="400,30" font="epg_text;18" halign="right" foregroundColor="layer-a-foreground" transparent="1" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget name="freeDiskSpace" position="60,680" size="400,26" font="epg_text;18" halign="left" foregroundColor="layer-a-foreground" transparent="1" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="MovieLibraryClassicBottomPreview" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent" simpleScreen="MovieSelectionClassicBottomPreviewSimple">
 		<panel name="AMLClassicBottomPreview" />
-		<widget source="status" render="Label" position="820,638" size="400,30" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget source="status" render="Label" position="60,680" size="400,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="left" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="AMLClassicBottomPreviewSimple">
 		<panel name="AMLFrame" />
@@ -446,13 +473,15 @@
 	</screen>
 	<screen name="MovieSelectionClassicBottomPreviewSimple" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="AMLClassicBottomPreviewSimple" />
-		<widget name="freeDiskSpace" position="820,638" size="400,30" font="epg_text;18" halign="right" foregroundColor="layer-a-foreground" transparent="1" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget name="freeDiskSpace" position="60,680" size="400,26" font="epg_text;18" halign="left" foregroundColor="layer-a-foreground" transparent="1" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="MovieLibraryClassicBottomPreviewSimple" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="AMLClassicBottomPreviewSimple" />
-		<widget source="status" render="Label" position="820,638" size="400,30" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget source="status" render="Label" position="60,680" size="400,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="left" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="AMLOverview">
 		<panel name="AMLFrame" />
@@ -467,13 +496,15 @@
 	</screen>
 	<screen name="MovieSelectionOverview" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent" simpleScreen="MovieSelectionOverviewSimple" base="MovieSelection" label="Metrix: cover overview (AMS)" libraryScreen="MovieLibraryOverview">
 		<panel name="AMLOverview" />
-		<widget name="freeDiskSpace" position="820,638" size="400,30" font="epg_text;18" halign="right" foregroundColor="layer-a-foreground" transparent="1" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget name="freeDiskSpace" position="60,680" size="400,26" font="epg_text;18" halign="left" foregroundColor="layer-a-foreground" transparent="1" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="MovieLibraryOverview" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent" simpleScreen="MovieSelectionOverviewSimple">
 		<panel name="AMLOverview" />
-		<widget source="status" render="Label" position="820,638" size="400,30" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget source="status" render="Label" position="60,680" size="400,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="left" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="AMLOverviewSimple">
 		<panel name="AMLFrame" />
@@ -487,13 +518,15 @@
 	</screen>
 	<screen name="MovieSelectionOverviewSimple" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="AMLOverviewSimple" />
-		<widget name="freeDiskSpace" position="820,638" size="400,30" font="epg_text;18" halign="right" foregroundColor="layer-a-foreground" transparent="1" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget name="freeDiskSpace" position="60,680" size="400,26" font="epg_text;18" halign="left" foregroundColor="layer-a-foreground" transparent="1" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="MovieLibraryOverviewSimple" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="AMLOverviewSimple" />
-		<widget source="status" render="Label" position="820,638" size="400,30" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget source="status" render="Label" position="60,680" size="400,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="left" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="AMLOverviewPreview">
 		<panel name="AMLFrame" />
@@ -510,13 +543,15 @@
 	</screen>
 	<screen name="MovieSelectionOverviewPreview" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent" simpleScreen="MovieSelectionOverviewPreviewSimple" base="MovieSelection" label="Metrix: overview with mini TV (AMS)" libraryScreen="MovieLibraryOverviewPreview">
 		<panel name="AMLOverviewPreview" />
-		<widget name="freeDiskSpace" position="820,638" size="400,30" font="epg_text;18" halign="right" foregroundColor="layer-a-foreground" transparent="1" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget name="freeDiskSpace" position="60,680" size="400,26" font="epg_text;18" halign="left" foregroundColor="layer-a-foreground" transparent="1" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="MovieLibraryOverviewPreview" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent" simpleScreen="MovieSelectionOverviewPreviewSimple">
 		<panel name="AMLOverviewPreview" />
-		<widget source="status" render="Label" position="820,638" size="400,30" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget source="status" render="Label" position="60,680" size="400,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="left" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="AMLOverviewPreviewSimple">
 		<panel name="AMLFrame" />
@@ -532,13 +567,15 @@
 	</screen>
 	<screen name="MovieSelectionOverviewPreviewSimple" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="AMLOverviewPreviewSimple" />
-		<widget name="freeDiskSpace" position="820,638" size="400,30" font="epg_text;18" halign="right" foregroundColor="layer-a-foreground" transparent="1" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget name="freeDiskSpace" position="60,680" size="400,26" font="epg_text;18" halign="left" foregroundColor="layer-a-foreground" transparent="1" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="MovieLibraryOverviewPreviewSimple" position="0,0" size="1280,720" title="Advance Movie List" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="AMLOverviewPreviewSimple" />
-		<widget source="status" render="Label" position="820,638" size="400,30" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
-		<widget source="MovieSelectionStatus" render="Label" position="60,680" size="1160,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<widget source="status" render="Label" position="60,680" size="400,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="left" />
+		<widget source="MovieSelectionStatus" render="Label" position="480,680" size="740,26" font="epg_info;18" foregroundColor="layer-a-foreground" transparent="1" halign="right" />
+		<panel name="AMLButtons" />
 	</screen>
 	<screen name="AMLDetailsCinema">
 		<panel name="AMLFrame" />
